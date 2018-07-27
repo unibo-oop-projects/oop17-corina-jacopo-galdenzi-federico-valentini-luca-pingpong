@@ -18,16 +18,17 @@ public class Utility {
 		     	font = font.deriveFont(Font.PLAIN,20);
 		     	
 		} catch (IOException|FontFormatException e) {
-			JOptionPane.showMessageDialog(null,e.getMessage());
+			//JOptionPane.showMessageDialog(null,e.getMessage());
 		}
 		return font;
 	}
 	public static Dimension getFrameDimension(Component c) {
-		JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(c);
+		JFrame topFrame = (JFrame)SwingUtilities.getWindowAncestor(c);
 		if(topFrame != null) {
 			return topFrame.getSize();
 		}
 		else {
+			System.out.println("shhshshs");
 			return null;
 		}
 	}

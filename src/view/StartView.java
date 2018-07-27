@@ -23,7 +23,7 @@ public class StartView extends JPanel{
 		JButton playButton =  new RoundedCornerButton("Start the match");
 		playButton.addActionListener(e -> {
 			
-			controllerGame.goToPanel(this.getName(),"STATISTICSVIEW");
+			controllerGame.goToPanel(this.getName(),"GAMEVIEW");
 
 		});
 		JButton statisticsButton = new RoundedCornerButton("Statistics");
@@ -42,19 +42,18 @@ public class StartView extends JPanel{
 		this.add(playButton);
 		this.add(statisticsButton);
 		this.add(creditsButton);
-		
 	}
 	public String getName() {
 		return "STARTVIEW";
 	}
-	private void Dodrawing(Graphics g, int w, int h, int x, int y){
+/*	private void Dodrawing(Graphics g, int w, int h, int x, int y){
         g.fillRect(x, y, w, h);
     }
-	@Override
+	*/@Override
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);	
 		final Dimension screenSize = Utility.getFrameDimension(this);
-	    Dodrawing(g,(int)(screenSize.getWidth()*0.5),(int)(screenSize.getHeight()*0.5), 0, 0);
+	   // Dodrawing(g,(int)(screenSize.getWidth()*0.5),(int)(screenSize.getHeight()*0.5), 0, 0);
 	}
 	
 	

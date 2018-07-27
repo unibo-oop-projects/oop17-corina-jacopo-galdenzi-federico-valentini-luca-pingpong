@@ -33,6 +33,7 @@ public class Application {
 		mainPane.setLayout(new CardLayout());
 		controllerGame = new GameController(this);
 		mainPane.add(new StartView(controllerGame),"STARTVIEW");
+		mainPane.add(new GameView(controllerGame),"GAMEVIEW");
 		mainPane.add(new StatisticsView(controllerGame), "STATISTICSVIEW");
 		mainPane.add(new StatisticsView(controllerGame), "OPTIONSVIEW");
 	//	controllerGame.changePanel("STARTVIEW","STARTVIEW");
