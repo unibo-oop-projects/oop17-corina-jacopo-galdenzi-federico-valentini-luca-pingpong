@@ -10,13 +10,10 @@ import controller.GameController;
 import utilities.Utility;
 
 public class GameView extends JPanel{
-	private GameController controllerGame;
 	private Rectangle racket1;
 	int width;
 	int height;
-	public GameView(GameController controllerGame) {
-		this.controllerGame = controllerGame;
-	}
+	
 	@Override
 	public void paintComponent(Graphics g) {
 		Graphics2D g2 = (Graphics2D) g;
@@ -27,8 +24,6 @@ public class GameView extends JPanel{
 		g2.fill(racket1);
 
 	}
-	public String getName() {
-		return "GAMEVIEW";
-	}
+	
 }
 

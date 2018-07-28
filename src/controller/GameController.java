@@ -16,9 +16,15 @@ public class GameController {
 	public GameController(Application theView) {
 		this.theView = theView;
 		this.theModel = new GameModel();
+		theView.getStartView().addPlayButtonListener(e ->{
+		    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
+		});
+		theView.getStartView().addStatisticsButtonListener(e ->{
+		    goToPanel(theView.getStartView().getName(),theView.getStatisticsView().getName());
+		});
 	}
 	
-	public void goToPanel(String oldPanel,String newPanel) {
+	private void goToPanel(String oldPanel,String newPanel) {
 		CardLayout cl = (CardLayout)(theView.getMainPane().getLayout());
 		theModel.savePreviousPanelName(oldPanel);
 		checkBarAndUpdateIt(newPanel);
@@ -30,7 +36,7 @@ public class GameController {
 	    cl.show(theView.getMainPane(),newPanel);
 	}
 	private void checkBarAndUpdateIt(String newPanel) {
-		if(newPanel.equals("STARTVIEW")) {
+		if(newPanel.equals(theView.getStartView().getName())) {
 			theView.getMenuBar().setVisible(false);
 		}
 		else {	

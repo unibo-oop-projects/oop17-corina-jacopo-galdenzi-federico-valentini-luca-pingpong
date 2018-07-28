@@ -15,7 +15,9 @@ public class Application {
 	private static final long serialVersionUID = 2936225451510853838L;
 
 	private JFrame mainFrame;
-	private GameController controllerGame;
+	private StartView startView;
+	private JPanel gameView;
+	private JPanel statisticsView;
     private static final double WIDTH_PERC = 0.5;
 	private static final double HEIGHT_PERC = 0.5;
 	public Application() {
@@ -31,11 +33,17 @@ public class Application {
 		mainFrame.setJMenuBar(bar);
 		JPanel mainPane = this.getMainPane();
 		mainPane.setLayout(new CardLayout());
-		controllerGame = new GameController(this);
-		mainPane.add(new StartView(controllerGame),"STARTVIEW");
-		mainPane.add(new GameView(controllerGame),"GAMEVIEW");
-		mainPane.add(new StatisticsView(controllerGame), "STATISTICSVIEW");
-		mainPane.add(new StatisticsView(controllerGame), "OPTIONSVIEW");
+		startView = new StartView();
+		startView.setName("STARTVIEW");
+		mainPane.add(startView,startView.getName());
+		gameView = new GameView();
+		gameView.setName("GAMEVIEW");
+		mainPane.add(gameView,gameView.getName());
+		statisticsView = new StatisticsView();
+		statisticsView.setName("STATISTICSVIEW");
+		mainPane.add(new StatisticsView(),statisticsView.getName());
+		//mainPane.add(, "OPTIONSVIEW");
+		new GameController(this);
 	//	controllerGame.changePanel("STARTVIEW","STARTVIEW");
 	
 
@@ -71,5 +79,15 @@ public class Application {
 	 public JMenuBar getMenuBar() {
 		 return this.mainFrame.getJMenuBar();
 	 }
+    public StartView getStartView() {
+        return startView;
+    }
+    public JPanel getGameView() {
+        return gameView;
+    }
+    public JPanel getStatisticsView() {
+        return statisticsView;
+    }
+	 
 
 }

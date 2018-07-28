@@ -54,7 +54,7 @@ public class MementoPanelChange {
 	   private List<Memento> mementoList = new ArrayList<Memento>();
 
 	   public void add(Memento state){
-	      mementoList.add(state);
+	      mementoList.add(0,state);
 	   }
 
 	   public Memento get(int index){
