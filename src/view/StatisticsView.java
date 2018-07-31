@@ -1,3 +1,4 @@
+
 package view;
 import javax.swing.*;
 
@@ -9,4 +10,8 @@ public class StatisticsView extends JPanel{
 		this.add(new JLabel("switched"));
 	}
 	
+	public String getName() {
+		return "STATISTICSVIEW";
+	}
 }
+
