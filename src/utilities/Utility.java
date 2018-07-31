@@ -28,7 +28,6 @@ public class Utility {
 			return topFrame.getSize();
 		}
 		else {
-			System.out.println("shhshshs");
 			return null;
 		}
 	}

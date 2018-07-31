@@ -4,7 +4,7 @@ import java.io.*;
 import javax.swing.*;
 
 import controller.GameController;
-import model.KeyEvent;
+import model.MyKeyEvent;
 
 public class Application {
 
@@ -17,7 +17,7 @@ public class Application {
 
 	private JFrame mainFrame;
 	private StartView startView;
-	private JPanel gameView;
+	private GameView gameView;
 	private JPanel statisticsView;
     private static final double WIDTH_PERC = 0.5;
 	private static final double HEIGHT_PERC = 0.5;
@@ -83,7 +83,7 @@ public class Application {
     public StartView getStartView() {
         return startView;
     }
-    public JPanel getGameView() {
+    public GameView getGameView() {
         return gameView;
     }
     public JPanel getStatisticsView() {

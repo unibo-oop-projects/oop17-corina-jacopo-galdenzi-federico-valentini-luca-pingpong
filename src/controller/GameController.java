@@ -7,12 +7,17 @@ import java.awt.event.KeyEvent;
 import javax.swing.*;
 
 import model.GameModel;
+import model.MyKeyEvent;
+import model.Racket;
+import model.RacketImpl;
 import view.Application;
 
 
 public class GameController {
 	private Application theView;
 	private GameModel theModel;
+	private model.MyKeyEvent event;
+	private Racket player1;
 	
 	public GameController(Application theView) {
 		this.theView = theView;
@@ -23,6 +28,9 @@ public class GameController {
 		theView.getStartView().addStatisticsButtonListener(e ->{
 		    goToPanel(theView.getStartView().getName(),theView.getStatisticsView().getName());
 		});
+		this.event = new MyKeyEvent(this);
+		this.theView.getGameView().addMovePlayerListener(event);
+		this.player1 = new RacketImpl();
 	}
 	
 	private void goToPanel(String oldPanel,String newPanel) {
@@ -56,11 +64,11 @@ public class GameController {
 		}
 
 	}
-	private void movePlayer(KeyEvent event) {
-		if(event.getKeyChar() == KeyEvent.VK_UP) {	//UP
-			
-		}else if(event.getKeyChar() == KeyEvent.VK_DOWN) {	//DOWN
-			
+	public void movePlayer(int key) {
+		
+		if(key == KeyEvent.VK_DOWN) {
+			theView.getGameView().movePlayer();
+			System.out.println("ooo");
 		}
 	}
 
