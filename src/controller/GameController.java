@@ -2,6 +2,8 @@ package controller;
 
 import java.awt.CardLayout;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
 import javax.swing.*;
 
@@ -47,6 +49,12 @@ public class GameController {
 			
 			
 		}
-
+	}
+	private void movePlayer(KeyEvent event) {
+		if(event.getKeyChar() == KeyEvent.VK_UP) {	//UP
+			
+		}else if(event.getKeyChar() == KeyEvent.VK_DOWN) {	//DOWN
+			
+		}
 	}
 }

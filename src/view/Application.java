@@ -4,6 +4,7 @@ import java.io.*;
 import javax.swing.*;
 
 import controller.GameController;
+import model.KeyEvent;
 
 public class Application {
 

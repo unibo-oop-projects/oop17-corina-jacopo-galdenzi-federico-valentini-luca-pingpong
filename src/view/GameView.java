@@ -3,13 +3,15 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
 import javax.swing.*;
 
 import controller.GameController;
 import utilities.Utility;
 
-public class GameView extends JPanel{
+public class GameView extends JPanel {
 	private GameController controllerGame;
 	private Rectangle racket1;
 	int width;
@@ -29,6 +31,9 @@ public class GameView extends JPanel{
 	}
 	public String getName() {
 		return "GAMEVIEW";
+	}
+	public void moveRacket(){
+		
 	}
 }
 
