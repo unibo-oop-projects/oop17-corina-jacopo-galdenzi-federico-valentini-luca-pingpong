@@ -6,6 +6,7 @@ import java.awt.event.KeyEvent;
 import javax.swing.*;
 import model.GameModel;
 import model.TimerObserver;
+import resources.ResourcesManagement;
 import utilities.Utility;
 import view.Application;
 
@@ -18,12 +19,14 @@ public class GameController implements TimerObserver{
 		this.theView = theView;
 		this.theModel = new GameModel(this);
 		theView.getStartView().addPlayButtonListener(e ->{
+			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSound());
 		    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 		    theModel.resetScore();
 		    theModel.startMatch();
 			theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
+			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSound());
 		    goToPanel(theView.getStartView().getName(),theView.getStatisticsView().getName());
 		});
 	}

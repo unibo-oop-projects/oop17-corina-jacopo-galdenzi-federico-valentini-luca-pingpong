@@ -9,6 +9,9 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
 public class Utility {
+	private Utility() {
+		
+	}
 	public static final int MSEC_CONST = 1000;
 	public static Font fontLoader(String fontPath) {
 		Font font = null;
