@@ -19,6 +19,7 @@ public class GameController {
 		this.theModel = new GameModel();
 		theView.getStartView().addPlayButtonListener(e ->{
 		    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
+		    theModel.startMatchTimer(5);
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
 		    goToPanel(theView.getStartView().getName(),theView.getStatisticsView().getName());

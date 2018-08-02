@@ -29,9 +29,7 @@ public class GameView extends JPanel {
 
 	}
 
-	public String getName() {
-		return "GAMEVIEW";
-	}
+	
 	public void moveRacket(){
 		
 	}
