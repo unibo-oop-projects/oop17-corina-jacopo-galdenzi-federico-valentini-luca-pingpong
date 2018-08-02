@@ -14,11 +14,13 @@ import utilities.Utility;
 public class GameView extends JPanel {
 	private GameController controllerGame;
 	private JLabel time=new JLabel("");
+	private JLabel score = new JLabel("");
 	private Rectangle racket1;
 	int width;
 	int height;
 	public GameView() {
 		this.add(time);
+		this.add(score);
 	}
 	@Override
 	public void paintComponent(Graphics g) {
@@ -36,6 +38,9 @@ public class GameView extends JPanel {
 	}
 	public void showRemainingTime(int n) {
 		time.setText(String.valueOf(n));
+	}
+	public void setScore(int p1, int p2) {
+		score.setText(String.valueOf(p1)+" - "+String.valueOf(p2));
 	}
 }
 

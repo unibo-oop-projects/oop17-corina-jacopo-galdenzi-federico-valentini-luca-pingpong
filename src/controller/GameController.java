@@ -19,7 +19,9 @@ public class GameController implements TimerObserver{
 		this.theModel = new GameModel(this);
 		theView.getStartView().addPlayButtonListener(e ->{
 		    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
-		    theModel.startMatchTimer(5);
+		    theModel.resetScore();
+		    theModel.startMatch();
+			theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
 		    goToPanel(theView.getStartView().getName(),theView.getStatisticsView().getName());
