@@ -13,11 +13,13 @@ import utilities.Utility;
 
 public class GameView extends JPanel {
 	private GameController controllerGame;
-
+	private JLabel time=new JLabel("");
 	private Rectangle racket1;
 	int width;
 	int height;
-	
+	public GameView() {
+		this.add(time);
+	}
 	@Override
 	public void paintComponent(Graphics g) {
 		Graphics2D g2 = (Graphics2D) g;
@@ -26,12 +28,14 @@ public class GameView extends JPanel {
 		height = (int) Utility.getFrameDimension(this).getHeight();
 		this.racket1 = DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*30)/100);
 		g2.fill(racket1);
-
 	}
 
 	
 	public void moveRacket(){
 		
+	}
+	public void showRemainingTime(int n) {
+		time.setText(String.valueOf(n));
 	}
 }
 

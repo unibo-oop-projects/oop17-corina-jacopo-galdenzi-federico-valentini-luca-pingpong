@@ -17,8 +17,8 @@ public class Application {
 
 	private JFrame mainFrame;
 	private StartView startView;
-	private JPanel gameView;
-	private JPanel statisticsView;
+	private GameView gameView;
+	private StatisticsView statisticsView;
     private static final double WIDTH_PERC = 0.5;
 	private static final double HEIGHT_PERC = 0.5;
 	public Application() {
@@ -83,10 +83,10 @@ public class Application {
     public StartView getStartView() {
         return startView;
     }
-    public JPanel getGameView() {
+    public GameView getGameView() {
         return gameView;
     }
-    public JPanel getStatisticsView() {
+    public StatisticsView getStatisticsView() {
         return statisticsView;
     }
 	 

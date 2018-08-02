@@ -58,9 +58,8 @@ public abstract class Timer {
 			public void run() {
 				onTick();
 				elapsedTime += Timer.this.interval;
-				System.out.println("elapsed time:"+elapsedTime);
 				if (duration > 0) {
-					if(elapsedTime >=duration){
+					if(elapsedTime > duration){
 						onFinish();
 						future.cancel(false);
 					}

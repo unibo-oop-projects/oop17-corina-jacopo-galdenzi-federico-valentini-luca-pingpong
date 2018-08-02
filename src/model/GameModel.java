@@ -1,16 +1,19 @@
 package model;
 
-import java.util.Timer;
-import java.util.TimerTask;
-
 import memento.MementoPanelChange;
-import utilities.MatchTimer;
+import utilities.Utility;
+
 
 public class GameModel {
 	private MementoPanelChange memento;
 	private model.Timer timer;
+	private TimerObserver obs;
 	public GameModel() {
 		this.memento = new MementoPanelChange();
+	}
+	public GameModel(TimerObserver obs) {
+		this();
+		this.obs = obs;
 	}
 	
 	public void savePreviousPanelName(String panelName) {
@@ -20,9 +23,9 @@ public class GameModel {
 		return new String(memento.getPreviousPanelName());
 	}
 	public void startMatchTimer(int seconds) {
-		timer = new TimerImpl(1000,1000*seconds);
+		timer = new TimerImpl(Utility.MSEC_CONST,Utility.MSEC_CONST*seconds,obs);
 		timer.start();	
-		Timer t = new Timer();
+		/*Timer t = new Timer();
 		t.schedule(new TimerTask() {
 			
 			@Override
@@ -36,10 +39,7 @@ public class GameModel {
 				}
 				timer.resume();
 			}
-		}, 3000);
-	}
-	public int getRemainingTime() {
-		return (int)timer.getRemainingTime();
+		}, 3000);*/
 	}
 	/*public void startMatchTimer(int seconds) {
 		if(timerThread== null || !timerThread.isAlive()) {

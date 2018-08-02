@@ -3,20 +3,20 @@ package controller;
 import java.awt.CardLayout;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
-
 import javax.swing.*;
-
 import model.GameModel;
+import model.TimerObserver;
+import utilities.Utility;
 import view.Application;
 
 
-public class GameController {
+public class GameController implements TimerObserver{
 	private Application theView;
 	private GameModel theModel;
 	
 	public GameController(Application theView) {
 		this.theView = theView;
-		this.theModel = new GameModel();
+		this.theModel = new GameModel(this);
 		theView.getStartView().addPlayButtonListener(e ->{
 		    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 		    theModel.startMatchTimer(5);
@@ -63,6 +63,11 @@ public class GameController {
 		}else if(event.getKeyChar() == KeyEvent.VK_DOWN) {	//DOWN
 			
 		}
+	}
+
+	@Override
+	public void update(long remainingTime) {
+		theView.getGameView().showRemainingTime((int)(remainingTime/Utility.MSEC_CONST));
 	}
 
 }
