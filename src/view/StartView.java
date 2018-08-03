@@ -23,12 +23,12 @@ public class StartView extends JPanel{
 	private JButton statisticsButton;
 	private JButton creditsButton;
 	public  StartView() {
-		Optional<Font> appFont = Optional.ofNullable(Utility.fontLoader(ResourcesManagement.getCustomFont()));
+		Optional<Font> appFont = Optional.ofNullable(Utility.fontLoader(ResourcesManagement.getCustomFontPath()));
 		this.setLayout(new GridLayout(4,1,0,50));
 	    playButton =  new RoundedCornerButton("Start the match");
 		statisticsButton = new RoundedCornerButton("Statistics");
 		creditsButton = new RoundedCornerButton("Credits");
-		System.out.println(ResourcesManagement.getCustomFont());
+		System.out.println(ResourcesManagement.getCustomFontPath());
 		appFont.ifPresent(x ->{
 			playButton.setFont(x);
 			statisticsButton.setFont(x);

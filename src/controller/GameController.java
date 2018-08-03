@@ -19,14 +19,14 @@ public class GameController implements TimerObserver{
 		this.theView = theView;
 		this.theModel = new GameModel(this);
 		theView.getStartView().addPlayButtonListener(e ->{
-			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSound());
-		    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
+			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+			goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 		    theModel.resetScore();
 		    theModel.startMatch();
 			theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
-			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSound());
+			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
 		    goToPanel(theView.getStartView().getName(),theView.getStatisticsView().getName());
 		});
 	}

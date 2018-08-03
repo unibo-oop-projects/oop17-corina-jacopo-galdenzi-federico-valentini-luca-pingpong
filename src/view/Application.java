@@ -42,7 +42,7 @@ public class Application {
 		mainPane.add(gameView,gameView.getName());
 		statisticsView = new StatisticsView();
 		statisticsView.setName("STATISTICSVIEW");
-		mainPane.add(new StatisticsView(),statisticsView.getName());
+		mainPane.add(statisticsView,statisticsView.getName());
 		//mainPane.add(, "OPTIONSVIEW");
 		new GameController(this);
 	//	controllerGame.changePanel("STARTVIEW","STARTVIEW");

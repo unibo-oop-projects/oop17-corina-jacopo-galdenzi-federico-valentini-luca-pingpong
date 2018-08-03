@@ -1,10 +1,12 @@
 package resources;
 
 import java.io.File;
-
+import java.util.List;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+
+import model.Score;
 
 public class ResourcesManagement {
 	private ResourcesManagement() {
@@ -12,28 +14,38 @@ public class ResourcesManagement {
 	}
 	
 	private final static String CUSTOM_FONT= "Capture_it.ttf";
-	private final static String menuButtonsSound = "menuButtons.wav";
-	private final static String resourcesDirectory = "resources";
-	private final static String mainDirectory = System.getProperty("user.dir");
-	private final static String fileSeparator = System.getProperty("file.separator");
+	private final static String MENU_BUTTONS_SOUND = "menuButtons.wav";
+	private final static String RESOURCES_DIRECTORY = "resources";
+	private final static String MAIN_DIRECTORY = System.getProperty("user.dir");
+	private final static String FILE_SEPARATOR = System.getProperty("file.separator");
+	private final static String MATCH_SCORES = "matchScores.obj";
 	
+	private static String getResourceDirectoryPath() {
+		return MAIN_DIRECTORY+
+			   FILE_SEPARATOR+
+			   RESOURCES_DIRECTORY+
+			   FILE_SEPARATOR;
+	}
 	
-	
-	public static String getCustomFont() {
-		return mainDirectory+
-			   fileSeparator+
-			   resourcesDirectory+
-			   fileSeparator+
+	public static String getCustomFontPath() {
+		return getResourceDirectoryPath()+
 			   CUSTOM_FONT;
 	}
-	public static String getMenuButtonSound() {
-		return mainDirectory+
-			   fileSeparator+
-			   resourcesDirectory+
-			   fileSeparator+
-			   menuButtonsSound;
+	public static String getMenuButtonSoundPath() {
+		return getResourceDirectoryPath()+
+			   MENU_BUTTONS_SOUND;
+	}
+	public static String getScoreHistoryPath() {
+		return getResourceDirectoryPath()+
+			   MATCH_SCORES;
+	}
+	public static void saveScore(Score obj) {
+		new Serializer().saveScore(obj, getScoreHistoryPath());
 	}
 	
+	public static List<Score> getScoreHistory(){
+		return new Serializer().getScoreHistory(getScoreHistoryPath());
+	}
 	
 					
 	public static void playSound(String path){

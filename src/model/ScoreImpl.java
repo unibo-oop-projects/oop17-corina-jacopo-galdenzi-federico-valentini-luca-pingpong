@@ -1,16 +1,36 @@
 package model;
 
-import java.util.Optional;
-
-public class ScoreImpl implements Score {
+public class ScoreImpl implements Score{
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -3930055289816320974L;
+	public static final int NOT_SET_MAX = -1;
+	public static final String DEFAULT_P1_NAME = "P1";
+	public static final String DEFAULT_P2_NAME = "P2";
+	private String player1Name;
+	private String player2Name;
 	private int score1;
 	private int score2;
-	Optional<Integer> max;
+	private int max;
+	
 	public ScoreImpl() {
-		max = Optional.empty();
+		max = NOT_SET_MAX;
+		player1Name = DEFAULT_P1_NAME;
+		player2Name = DEFAULT_P2_NAME;
+	}
+	public ScoreImpl(String n1,String n2) {
+		this();
+		player1Name = new String(n1);
+		player2Name = new String(n2);
+	}
+	public ScoreImpl(String n1,String n2,int n) {
+		this(n1,n2);
+		max = n;
 	}
 	public ScoreImpl(int n) {
-		max = Optional.of(n);
+		this();
+		max = n;
 	}
 	public int getScore1() {
 		return score1;
@@ -46,25 +66,29 @@ public class ScoreImpl implements Score {
 	 * if maximum score limit is set,checks if somebody has reached it
 	 */
 	public int getWinnerWithMaximum() {
-		if(max.isPresent()) {
-			if(score1 == max.get() || score2 == max.get()) {
+		if(max != NOT_SET_MAX) {
+			if(score1 == max || score2 == max) {
 				return getWinner();
 			}
 		}
 		return -1;
 	}
 
-	@Override
-	public void setMaximumScore(int n) {
-		if(!max.isPresent()) {
-			max = Optional.of(n);
-		}
-	}
 
 	@Override
 	public void reset() {
 		score1 = 0;
 		score2 = 0;
+	}
+	@Override
+	public String toString() {
+		return this.getPlayer1Name()+":"+this.getScore1() + " - " + this.getPlayer2Name()+":"+this.getScore2();
+	}
+	public String getPlayer1Name() {
+		return player1Name;
+	}
+	public String getPlayer2Name() {
+		return player2Name;
 	}
 
 }
