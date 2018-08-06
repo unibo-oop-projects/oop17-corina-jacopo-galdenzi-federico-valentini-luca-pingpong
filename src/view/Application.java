@@ -17,12 +17,13 @@ public class Application {
 
 	private JFrame mainFrame;
 	private StartView startView;
-	private JPanel gameView;
+	private GameView gameView;
 	private JPanel statisticsView;
     private static final double WIDTH_PERC = 0.5;
 	private static final double HEIGHT_PERC = 0.5;
 	public Application() {
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+                System.out.println("PARTITO.");
 		mainFrame = new JFrame("PingPongGame");
 		mainFrame.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
 		mainFrame.setLocationRelativeTo(null);
@@ -83,7 +84,7 @@ public class Application {
     public StartView getStartView() {
         return startView;
     }
-    public JPanel getGameView() {
+    public GameView getGameView() {
         return gameView;
     }
     public JPanel getStatisticsView() {

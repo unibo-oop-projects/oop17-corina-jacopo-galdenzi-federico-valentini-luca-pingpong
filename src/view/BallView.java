@@ -1,0 +1,22 @@
+package view;
+
+import java.awt.geom.Ellipse2D;
+
+public class BallView {
+    private Ellipse2D ball;
+    private GameView game;
+    
+    public BallView(GameView game) {
+        this.ball = new Ellipse2D.Double();
+        this.game = game;
+    }
+    
+    public void drawBall(int ballX,int ballY, int radius) {
+        this.ball.setFrame(ballX, ballY, radius, radius);
+        game.moveBall();
+    }
+    public Ellipse2D getInstance() {
+        return this.ball;
+    }
+}
+

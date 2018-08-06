@@ -1,6 +1,7 @@
 package controller;
 
 import java.awt.CardLayout;
+import java.awt.Dimension;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 
@@ -8,21 +9,32 @@ import javax.swing.*;
 
 import model.GameModel;
 import view.Application;
+import view.BallView;
+import model.BallAgent;
+import model.BallImpl;
 
-
-public class GameController {
+public class GameController extends Thread {
 	private Application theView;
 	private GameModel theModel;
-	
+	private BallImpl ballModel;
+	private boolean hasStopped;
+	private BallAgent ball;
 	public GameController(Application theView) {
 		this.theView = theView;
 		this.theModel = new GameModel();
+		this.ballModel = new BallImpl(new Dimension(800,600),450,250);
+		
+		
 		theView.getStartView().addPlayButtonListener(e ->{
 		    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
+		    ball = new BallAgent(ballModel,theView.getGameView().getBall());
+		    ball.start();
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
 		    goToPanel(theView.getStartView().getName(),theView.getStatisticsView().getName());
 		});
+		
+		
 	}
 	
 	private void goToPanel(String oldPanel,String newPanel) {
@@ -56,6 +68,9 @@ public class GameController {
 		}
 
 	}
+	
+	
+	
 	private void movePlayer(KeyEvent event) {
 		if(event.getKeyChar() == KeyEvent.VK_UP) {	//UP
 			
@@ -63,5 +78,8 @@ public class GameController {
 			
 		}
 	}
-
+	
+	
+	
+	
 }
