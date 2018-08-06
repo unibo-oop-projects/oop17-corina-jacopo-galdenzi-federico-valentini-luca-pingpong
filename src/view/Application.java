@@ -17,12 +17,10 @@ public class Application {
 	private JFrame mainFrame;
 	private StartView startView;
 	private GameView gameView;
-    
-
 	private StatisticsView statisticsView;
+	private PauseView pauseView;
 	public Application() {
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-                System.out.println("PARTITO.");
 		mainFrame = new JFrame("PingPongGame");
 		mainFrame.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
 		mainFrame.setLocationRelativeTo(null);
@@ -31,7 +29,6 @@ public class Application {
 		JMenuBar bar = new JMenuBar();
 		bar.add(new JButton("Go back"));
 		bar.setVisible(false);
-		//bar.getMenu(0).add(new JMenuItem("Go back",new ImageIcon("/home/jacopo/Scaricati/go-back-left-arrow.png")));
 		mainFrame.setJMenuBar(bar);
 		JPanel mainPane = this.getMainPane();
 		mainPane.setLayout(new CardLayout());
@@ -44,6 +41,9 @@ public class Application {
 		statisticsView = new StatisticsView();
 		statisticsView.setName("STATISTICSVIEW");
 		mainPane.add(statisticsView,statisticsView.getName());
+		pauseView = new PauseView();
+		pauseView.setName("PAUSEVIEW");
+		mainPane.add(pauseView,pauseView.getName());
 		//mainPane.add(, "OPTIONSVIEW");
 		new GameController(this);
 	//	controllerGame.changePanel("STARTVIEW","STARTVIEW");
@@ -89,6 +89,9 @@ public class Application {
     }
     public StatisticsView getStatisticsView() {
         return statisticsView;
+    }
+    public PauseView getPauseView() {
+    	return pauseView;
     }
 	 
 

@@ -22,24 +22,24 @@ public class GameController implements TimerObserver{
 	private Application theView;
 	private GameModel theModel;
 	private BallImpl ballModel;
-        private boolean hasStopped;
-        private BallAgent ball;
+    private boolean hasStopped;
+    private BallAgent ball;
 	private MyKeyEvent event;
 	private Racket player1;
 	
 	public GameController(Application theView) {
 		this.theView = theView;
 		this.theModel = new GameModel(this);
-		this.ballModel = new BallImpl(new Dimension(800,600),450,250);
 		theView.getStartView().addPlayButtonListener(e ->{
 			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
-			goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 			this.event = new MyKeyEvent();
 			this.theView.getGameView().addMovePlayerListener(event);
 		    theModel.resetScore();
-		    theModel.startMatch();
+			this.ballModel = new BallImpl(new Dimension(800,600),450,250);
 		    ball = new BallAgent(ballModel,theView.getGameView().getBall());
-                    ball.start();
+		    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
+            ball.start();
+			theModel.startMatch();
 			theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
@@ -85,21 +85,57 @@ public class GameController implements TimerObserver{
 		}
 
 	}
-
-	public void movePlayer(int key) {
+	@Override
+	public void update(long remainingTime) {
+		theView.getGameView().showRemainingTime((int)(remainingTime/Utility.MSEC_CONST));
+	}
+	
+	private void movePlayer(int key) {
 		if(key == KeyEvent.VK_DOWN) {
 			theView.getGameView().movePlayer(-1);
 		}else if(key == KeyEvent.VK_UP) {
 			theView.getGameView().movePlayer(1);
 		}
+		
 	}
-	@Override
-	public void update(long remainingTime) {
-		theView.getGameView().showRemainingTime((int)(remainingTime/Utility.MSEC_CONST));
+	private class PauseManager{
+		private PauseManager() {
+			theView.getPauseView().addQuitButtonListener(e ->{
+				quit();
+			});
+			theView.getPauseView().addResumeButtonListener(e ->{
+				resume();
+			});
+		}
+		private void quit() {
+			ball.stopAgent();
+			theModel.resetMatchTimer();
+			goToPanel(theView.getStartView().getName());
+		}
+		private void pause() {
+			ball.pauseAgent();
+			theModel.pauseMatchTimer();
+			goToPanel(theView.getPauseView().getName());
+		}
+		private void resume() {
+			goToPanel(theView.getGameView().getName());
+			ball.resumeAgent();	
+			theModel.resumeMatchTimer();
+		}
+		public void invokePauseMenu(int key) {
+			if(key == KeyEvent.VK_ESCAPE) {
+				if(!ball.hasStopped()) {
+					pause();
+				}
+			}
+		}
 	}
-	public class MyKeyEvent implements KeyListener {
+	
+	private class MyKeyEvent implements KeyListener {
+		PauseManager pm = new PauseManager();
 		@Override
 		public void keyPressed(java.awt.event.KeyEvent e) {
+			pm.invokePauseMenu(e.getKeyCode());
 			movePlayer(e.getKeyCode());
 			/*if(e.getKeyCode() == java.awt.event.KeyEvent.VK_UP){
 		    }
@@ -107,14 +143,15 @@ public class GameController implements TimerObserver{
 		    }*/
 		}
 
+
 		@Override
 		public void keyReleased(java.awt.event.KeyEvent e) {
-			System.out.println("released");
+			
 		}
 
 		@Override
 		public void keyTyped(java.awt.event.KeyEvent e) {
-			System.out.println("typed");
+			
 		}
 	}
 }

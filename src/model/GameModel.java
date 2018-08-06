@@ -50,58 +50,23 @@ public class GameModel {
 		}
 	}
 	public void startMatchTimer(int seconds) {
-		timer = new TimerImpl(Utility.MSEC_CONST,Utility.MSEC_CONST*seconds,obs.get());
-		timer.start();	
-		/*Timer t = new Timer();
-		t.schedule(new TimerTask() {
-			
-			@Override
-			public void run() {
-				timer.pause();
-				try {
-					Thread.sleep(5000);
-				} catch (InterruptedException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-				timer.resume();
-			}
-		}, 3000);*/
+			timer = new TimerImpl(Utility.MSEC_CONST,Utility.MSEC_CONST*seconds,obs.get());
+			timer.start();		
 	}
-	/*public void startMatchTimer(int seconds) {
-		if(timerThread== null || !timerThread.isAlive()) {
-			if(timerThread== null ) {
-				System.out.println("era null");
-			}else if(!timerThread.isAlive()) {
-				System.out.println("non era vivo");
-			}
-			timerThread = new MatchTimer(seconds);
-			timerThread.start();
-			if(i==0) {
-				i=1;
-				Timer t = new Timer();
-				t.schedule(new TimerTask() {
-					
-					@Override
-					public void run() {
-						pauseMatchTimer();
-						
-					}
-				}, 3000);
-			}
-			
-			
-		}
-		else {
-			System.out.println("svegliati");
-			timerThread.notify();
-		}
-	}*/
 	public void pauseMatchTimer() {
-		timer.pause();
+		if(timer!=null) {
+			timer.pause();
+		}
 	}
 	public void resumeMatchTimer() {
-		timer.resume();
+		if(timer!=null) {
+			timer.resume();
+		}
+	}
+	public void resetMatchTimer() {
+		if(timer!=null) {
+			timer.cancel();
+		}
 	}
 	
 		

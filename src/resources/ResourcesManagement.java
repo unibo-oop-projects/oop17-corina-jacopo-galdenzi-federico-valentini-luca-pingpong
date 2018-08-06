@@ -19,7 +19,9 @@ public class ResourcesManagement {
 	private final static String MAIN_DIRECTORY = System.getProperty("user.dir");
 	private final static String FILE_SEPARATOR = System.getProperty("file.separator");
 	private final static String MATCH_SCORES = "matchScores.obj";
-	
+	private final static String POOL_BALL = "pool-ball.png";
+	private final static String TENNIS_BALL = "tennis-ball.png";		
+	private final static String BEACH_BALL = "beach-ball.png";
 	private static String getResourceDirectoryPath() {
 		return MAIN_DIRECTORY+
 			   FILE_SEPARATOR+
@@ -30,6 +32,18 @@ public class ResourcesManagement {
 	public static String getCustomFontPath() {
 		return getResourceDirectoryPath()+
 			   CUSTOM_FONT;
+	}
+	public static String getPoolBallImagePath() {
+		return getResourceDirectoryPath() + 
+			   POOL_BALL;
+	}
+	public static String getTennisBallImagePath() {
+		return getResourceDirectoryPath() + 
+			   TENNIS_BALL;
+	}
+	public static String getBeachBallImagePath() {
+		return getResourceDirectoryPath() + 
+			   BEACH_BALL;
 	}
 	public static String getMenuButtonSoundPath() {
 		return getResourceDirectoryPath()+

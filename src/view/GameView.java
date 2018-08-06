@@ -5,13 +5,18 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 import javax.swing.*;
 
 import controller.GameController;
+import javafx.scene.image.Image;
+import resources.ResourcesManagement;
 import utilities.Utility;
+
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
 public class GameView extends JPanel {
 
@@ -24,6 +29,9 @@ public class GameView extends JPanel {
     private BallView ball;
     private boolean start = true;
     private Rectangle hitbox;
+    private java.awt.Image ballImage = Toolkit.getDefaultToolkit().getImage(ResourcesManagement.getPoolBallImagePath());
+
+
     public GameView() {
 		this.add(time);
 		this.add(score);
@@ -41,11 +49,19 @@ public class GameView extends JPanel {
 	            racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*30)/100);
 	            start=false;
 	            this.hitbox = new Rectangle(0, height, width, height);
-	            this.ball.drawBall((width/2) - (28 / 2), (height/2) - (28 / 2), 28);
+	         
             }
             g2.setColor(Color.blue);
             g2.fill(racket1);
-            g2.fill(this.ball.getInstance());
+            AffineTransform t = new AffineTransform();
+            t.translate(this.ball.getInstance().getX(), this.ball.getInstance().getY()); // x/y set here, ball.x/y = double, ie: 10.33
+            t.scale(1, 1); // scale = 1 
+            g2.draw(this.ball.getInstance());
+            g2.drawImage(ballImage, t, null);
+            
+           
+         
+       
     }
 
 	public String getName() {

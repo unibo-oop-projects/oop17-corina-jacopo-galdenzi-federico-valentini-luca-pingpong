@@ -12,7 +12,7 @@ public class BallImpl{
     
     public BallImpl (Dimension sizeWindow, int x, int y) {
         boundaries = new Boundary(sizeWindow);
-        this.state = new Proprierty(1,0);
+        this.state = new Proprierty(5,0);
         this.directionBall = Direction.LEFT;
         this.hasScore = false;
         this.positionX = x;
@@ -78,7 +78,7 @@ public class BallImpl{
     private void checkCollision() {
         //if(positionX)
     }
-    public boolean getHasScore() {
+    public boolean hasScore() {
         return this.hasScore;
     }
     public int getX() {
