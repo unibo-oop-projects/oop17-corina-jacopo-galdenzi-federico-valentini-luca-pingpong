@@ -5,12 +5,14 @@ import java.awt.Font;
 import java.awt.FontFormatException;
 import java.io.File;
 import java.io.IOException;
-
 import javax.swing.JFrame;
-import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 public class Utility {
+	private Utility() {
+		
+	}
+	public static final int MSEC_CONST = 1000;
 	public static Font fontLoader(String fontPath) {
 		Font font = null;
 		try {
@@ -28,7 +30,6 @@ public class Utility {
 			return topFrame.getSize();
 		}
 		else {
-			System.out.println("shhshshs");
 			return null;
 		}
 	}

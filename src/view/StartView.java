@@ -4,11 +4,13 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.GridLayout;
 import java.awt.event.ActionListener;
+import java.util.Optional;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import controller.GameController;
+import resources.ResourcesManagement;
 import utilities.Utility;
 import view.template.RoundedCornerButton;
 public class StartView extends JPanel{
@@ -21,27 +23,17 @@ public class StartView extends JPanel{
 	private JButton statisticsButton;
 	private JButton creditsButton;
 	public  StartView() {
-		Font appFont = Utility.fontLoader("/home/jacopo/Scrivania/Capture_it.ttf");
+		Optional<Font> appFont = Optional.ofNullable(Utility.fontLoader(ResourcesManagement.getCustomFontPath()));
 		this.setLayout(new GridLayout(4,1,0,50));
-	        playButton =  new RoundedCornerButton("Start the match");
-		/*playButton.addActionListener(e -> {
-			
-			controllerGame.goToPanel(this.getName(),"GAMEVIEW");
-
-		});*/
+	    playButton =  new RoundedCornerButton("Start the match");
 		statisticsButton = new RoundedCornerButton("Statistics");
-		/*statisticsButton.addActionListener(e -> {
-			controllerGame.goToPanel(this.getName(),"STATISTICSVIEW");
-		});*/
 		creditsButton = new RoundedCornerButton("Credits");
-		
-	     if(appFont!=null) 
-		{
-			playButton.setFont(appFont);
-			statisticsButton.setFont(appFont);
-			creditsButton.setFont(appFont);
-		}
-	
+		System.out.println(ResourcesManagement.getCustomFontPath());
+		appFont.ifPresent(x ->{
+			playButton.setFont(x);
+			statisticsButton.setFont(x);
+			creditsButton.setFont(x);
+		});	
 		this.add(playButton);
 		this.add(statisticsButton);
 		this.add(creditsButton);

@@ -2,9 +2,7 @@ package view;
 import java.awt.*;
 import java.io.*;
 import javax.swing.*;
-
 import controller.GameController;
-import model.KeyEvent;
 
 public class Application {
 
@@ -14,13 +12,14 @@ public class Application {
 	
 	@SuppressWarnings("unused")
 	private static final long serialVersionUID = 2936225451510853838L;
-
+	private static final double WIDTH_PERC = 1;
+        private static final double HEIGHT_PERC = 1;
 	private JFrame mainFrame;
 	private StartView startView;
 	private GameView gameView;
-	private JPanel statisticsView;
-    private static final double WIDTH_PERC = 1;
-	private static final double HEIGHT_PERC = 1;
+    
+
+	private StatisticsView statisticsView;
 	public Application() {
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
                 System.out.println("PARTITO.");
@@ -44,7 +43,7 @@ public class Application {
 		mainPane.add(gameView,gameView.getName());
 		statisticsView = new StatisticsView();
 		statisticsView.setName("STATISTICSVIEW");
-		mainPane.add(new StatisticsView(),statisticsView.getName());
+		mainPane.add(statisticsView,statisticsView.getName());
 		//mainPane.add(, "OPTIONSVIEW");
 		new GameController(this);
 	//	controllerGame.changePanel("STARTVIEW","STARTVIEW");
@@ -88,7 +87,7 @@ public class Application {
     public GameView getGameView() {
         return gameView;
     }
-    public JPanel getStatisticsView() {
+    public StatisticsView getStatisticsView() {
         return statisticsView;
     }
 	 
