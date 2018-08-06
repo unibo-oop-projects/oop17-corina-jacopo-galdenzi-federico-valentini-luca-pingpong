@@ -2,9 +2,7 @@ package view;
 import java.awt.*;
 import java.io.*;
 import javax.swing.*;
-
 import controller.GameController;
-
 
 public class Application {
 
@@ -27,7 +25,7 @@ public class Application {
 		mainFrame.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
 		mainFrame.setLocationRelativeTo(null);
 		mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		JMenuBar bar = new JMenuBar();
+		JMenuBar bar = new JMenuBar();			
 		bar.add(new JButton("Go back"));
 		bar.setVisible(false);
 		//bar.getMenu(0).add(new JMenuItem("Go back",new ImageIcon("/home/jacopo/Scaricati/go-back-left-arrow.png")));
