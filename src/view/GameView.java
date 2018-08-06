@@ -28,12 +28,11 @@ public class GameView extends JPanel {
             Graphics2D g2 = (Graphics2D) g;
             super.paintComponent(g2);
             if(start) {
-                  width = this.getWidth();
-                  height = this.getHeight();
-                    racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*30)/100);
-                    start=false;
-                    System.out.println(height);
-                    this.hitbox = new Rectangle(0, height, width, height);
+				width = this.getWidth();
+				height = this.getHeight();
+	            racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*30)/100);
+	            start=false;
+	            this.hitbox = new Rectangle(0, height, width, height);
             }
             g2.setColor(Color.blue);
             g2.fill(racket1);
@@ -45,27 +44,28 @@ public class GameView extends JPanel {
 	public void addMovePlayerListener(KeyListener l) {
 	        this.addKeyListener(l);
 	    }
-	        public void movePlayer(int dir) {
-	                Point p = new Point();
-	                if(dir == -1) {
-	                        if(this.hitbox.intersects(this.racket1)) {
-	                                //p.setLocation(racket1.getX(), height-((height*30)/100));
-	                        	System.out.println("ci entra");
-	                        }else {
-	                                p.setLocation(racket1.getX(), racket1.getY()+height/100);
-	                                this.racket1.setLocation(p);
-	                        }
-	                }else {
-	                        if(racket1.getY()-height/100 < 0) {
-	                                //p.setLocation(racket1.getX(), 0);
-	                        }else {
-	                                p.setLocation(racket1.getX(), racket1.getY()-height/100);
-	                                this.racket1.setLocation(p);
-	                        }
-	                }
-	                //this.racket1.setLocation(p);
-	                repaint();
-	        }
+    public void movePlayer(int dir) {
+            Point p = new Point();
+            if(dir == -1) {
+                    if(this.hitbox.intersects(this.racket1)) {
+                    }else {
+                            p.setLocation(racket1.getX(), racket1.getY()+height/100);
+                            this.racket1.setLocation(p);
+                    }
+            }else {
+                    if(racket1.getY()-height/100 < 0) {
+                            //p.setLocation(racket1.getX(), 0);
+                    }else {
+                            p.setLocation(racket1.getX(), racket1.getY()-height/100);
+                            this.racket1.setLocation(p);
+                    }
+            }
+            repaint();
+    }
+
+	public Rectangle getRacket1() {
+		return racket1;
+	}
 }
 
 

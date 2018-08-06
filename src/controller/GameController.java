@@ -32,13 +32,15 @@ public class GameController {
 		this.event = new MyKeyEvent();
 		this.theView.getGameView().addMovePlayerListener(event);
 		//this.player1 = new RacketImpl(this.theView.getGameView().getX(),this.theView.getGameView().getY());
-		this.player1 = new RacketImpl();
 	}
 	
 	private void goToPanel(String oldPanel,String newPanel) {
 		CardLayout cl = (CardLayout)(theView.getMainPane().getLayout());
 		theModel.savePreviousPanelName(oldPanel);
 		checkBarAndUpdateIt(newPanel);
+		if(newPanel.equals("GAMEVIEW")) {
+			this.player1 = new RacketImpl(this.theView.getGameView().getWidth()/100,(this.theView.getGameView().getHeight()*30)/100);
+		}
 	    cl.show(theView.getMainPane(),newPanel);
 	   System.out.println(newPanel);
 	}

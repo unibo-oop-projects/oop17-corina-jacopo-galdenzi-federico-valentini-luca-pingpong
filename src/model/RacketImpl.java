@@ -4,7 +4,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 public class RacketImpl implements Racket {
-	private int width;		/* properties of racket*/
+	private int width;		// properties of the paddle
 	private int height;		
 	
     private int yMove;  // y == 1 upward movement ; y == -1 downward movement
@@ -12,14 +12,10 @@ public class RacketImpl implements Racket {
     private int down;
     private int x;
     private int y;
-    public RacketImpl() {
-        this.yMove=0;
-    }
     public RacketImpl(int width,int height) {
     	this.width = width;
     	this.height = height;
     	this.yMove = 0;
-    	System.out.println(this.width);
     }
     /*public RacketImpl(int x,int y) {
     	this.yMove = 0;
