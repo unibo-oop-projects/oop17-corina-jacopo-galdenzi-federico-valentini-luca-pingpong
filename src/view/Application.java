@@ -19,8 +19,8 @@ public class Application {
 	private StartView startView;
 	private GameView gameView;
 	private JPanel statisticsView;
-    private static final double WIDTH_PERC = 0.5;
-	private static final double HEIGHT_PERC = 0.5;
+    private static final double WIDTH_PERC = 1;
+	private static final double HEIGHT_PERC = 1;
 	public Application() {
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
                 System.out.println("PARTITO.");
@@ -28,6 +28,7 @@ public class Application {
 		mainFrame.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
 		mainFrame.setLocationRelativeTo(null);
 		mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		mainFrame.setResizable(false);
 		JMenuBar bar = new JMenuBar();
 		bar.add(new JButton("Go back"));
 		bar.setVisible(false);
