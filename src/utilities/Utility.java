@@ -17,7 +17,7 @@ public class Utility {
 		Font font = null;
 		try {
 		     	font = Font.createFont(Font.TRUETYPE_FONT, new File(fontPath));
-		     	font = font.deriveFont(Font.PLAIN,20);
+		     	font = font.deriveFont(Font.PLAIN,50);
 		     	
 		} catch (IOException|FontFormatException e) {
 			//JOptionPane.showMessageDialog(null,e.getMessage());

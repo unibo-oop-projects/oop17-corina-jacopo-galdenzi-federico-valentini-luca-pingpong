@@ -13,6 +13,7 @@ import javax.swing.*;
 
 import controller.GameController;
 import javafx.scene.image.Image;
+import model.OptionsValues;
 import resources.ResourcesManagement;
 import utilities.Utility;
 
@@ -29,6 +30,7 @@ public class GameView extends JPanel {
     private BallView ball;
     private boolean start = true;
     private Rectangle hitbox;
+    private OptionsValues opt;
     private java.awt.Image ballImage = Toolkit.getDefaultToolkit().getImage(ResourcesManagement.getPoolBallImagePath());
 
 
@@ -37,8 +39,10 @@ public class GameView extends JPanel {
 		this.add(score);
 		this.ball = new BallView(this);
 	}
+    
 	@Override
 	public void paintComponent(Graphics g) {
+		
             this.setFocusable(true);
             this.requestFocus();
             Graphics2D g2 = (Graphics2D) g;
@@ -51,22 +55,23 @@ public class GameView extends JPanel {
 	            this.hitbox = new Rectangle(0, height, width, height);
 	         
             }
-            g2.setColor(Color.blue);
+            
+            setBackground(opt.getBackgroundColor());
+            g2.setColor(opt.getRacket1Color());
             g2.fill(racket1);
-            AffineTransform t = new AffineTransform();
+            g2.setColor(opt.getBallColor());
+            g2.draw(this.ball.getInstance());
+            /*AffineTransform t = new AffineTransform();
             t.translate(this.ball.getInstance().getX(), this.ball.getInstance().getY()); // x/y set here, ball.x/y = double, ie: 10.33
             t.scale(1, 1); // scale = 1 
-            g2.draw(this.ball.getInstance());
-            g2.drawImage(ballImage, t, null);
             
+            g2.drawImage(ballImage, t, null);*/
+         
            
          
        
     }
 
-	public String getName() {
-		return "GAMEVIEW";
-	}
 	public void addMovePlayerListener(KeyListener l) {
 	        this.addKeyListener(l);
 	    }
@@ -103,6 +108,9 @@ public class GameView extends JPanel {
         }
 	public BallView getBall() {
 	    return this.ball;
+	}
+	public void setOptionsValues(OptionsValues opt) {
+		this.opt = opt;
 	}
 }
 

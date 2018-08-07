@@ -4,13 +4,19 @@ import java.awt.Color;
 
 import javafx.scene.image.Image;
 
-public class Options {
+public class OptionsValues {
 	private Color backgroundColor;
 	private Color racket1Color;
 	private Color racket2Color;
 	private Image ballImage;
 	private Color ballColor;
-	
+	public OptionsValues(){
+		backgroundColor = Color.WHITE;
+		racket1Color = Color.BLACK;
+		racket2Color = Color.BLACK;
+		ballImage = null;
+		ballColor = Color.RED;
+	}
 	public Color getBackgroundColor() {
 		return backgroundColor;
 	}

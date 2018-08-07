@@ -22,21 +22,27 @@ public class StartView extends JPanel{
 	private JButton playButton;
 	private JButton statisticsButton;
 	private JButton creditsButton;
+	private JButton optionsButton;
 	public  StartView() {
 		Optional<Font> appFont = Optional.ofNullable(Utility.fontLoader(ResourcesManagement.getCustomFontPath()));
 		this.setLayout(new GridLayout(4,1,0,50));
 	    playButton =  new RoundedCornerButton("Start the match");
-		statisticsButton = new RoundedCornerButton("Statistics");
+		statisticsButton = new RoundedCornerButton("Scores");
 		creditsButton = new RoundedCornerButton("Credits");
-		System.out.println(ResourcesManagement.getCustomFontPath());
+		optionsButton = new RoundedCornerButton("Options");
+		//System.out.println(ResourcesManagement.getCustomFontPath());
+		this.add(playButton);
+		this.add(statisticsButton);
+		this.add(optionsButton);
+		this.add(creditsButton);
 		appFont.ifPresent(x ->{
+			//x = x.deriveFont(Font.PLAIN,(int)Utility.getFrameDimension(this).getWidth());
 			playButton.setFont(x);
 			statisticsButton.setFont(x);
 			creditsButton.setFont(x);
+			optionsButton.setFont(x);
+			//System.out.println(Utility.getFrameDimension(this).getWidth());
 		});	
-		this.add(playButton);
-		this.add(statisticsButton);
-		this.add(creditsButton);
 	}
 	
 	public void addPlayButtonListener(ActionListener l) {
@@ -48,6 +54,9 @@ public class StartView extends JPanel{
 	public void addCreditsButtonListener(ActionListener l) {
             creditsButton.addActionListener(l);
         }
+	public void addOptionsButtonListener(ActionListener l) {
+        optionsButton.addActionListener(l);
+    }
 /*	private void Dodrawing(Graphics g, int w, int h, int x, int y){
         g.fillRect(x, y, w, h);
     }

@@ -13,11 +13,12 @@ public class Application {
 	@SuppressWarnings("unused")
 	private static final long serialVersionUID = 2936225451510853838L;
 	private static final double WIDTH_PERC = 1;
-        private static final double HEIGHT_PERC = 1;
+        private static final double HEIGHT_PERC = 0.9;
 	private JFrame mainFrame;
 	private StartView startView;
 	private GameView gameView;
 	private StatisticsView statisticsView;
+	private OptionsView optionsView;
 	private PauseView pauseView;
 	public Application() {
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -45,6 +46,9 @@ public class Application {
 		pauseView.setName("PAUSEVIEW");
 		mainPane.add(pauseView,pauseView.getName());
 		//mainPane.add(, "OPTIONSVIEW");
+		optionsView = new OptionsView();
+		optionsView.setName("OPTIONSVIEW");
+		mainPane.add(optionsView,optionsView.getName());
 		new GameController(this);
 	//	controllerGame.changePanel("STARTVIEW","STARTVIEW");
 	
@@ -92,6 +96,9 @@ public class Application {
     }
     public PauseView getPauseView() {
     	return pauseView;
+    }
+    public OptionsView getOptionsView() {
+    	return optionsView;
     }
 	 
 

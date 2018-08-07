@@ -1,28 +1,55 @@
 
 package view;
+import java.awt.GridLayout;
+import java.util.List;
+import java.util.stream.Collectors;
 import javax.swing.*;
-import controller.GameController;
+import javax.swing.table.DefaultTableModel;
 import model.Score;
-import model.ScoreImpl;
 import resources.ResourcesManagement;
 public class StatisticsView extends JPanel{
-	private GameController controllerGame;
+	JTable table ;
+	DefaultTableModel model;
+	JScrollPane scrollPane;
 	public StatisticsView() {
-		this.add(new JLabel("switched"));
-		/*Score s; //esempio di serializzaizone
-		s = new ScoreImpl();
-		s.addScorePlayer1();
-		s.addScorePlayer2();
-		ResourcesManagement.saveScore(s);
-		s = new ScoreImpl();
-		s.addScorePlayer2();
-		s.addScorePlayer2();
-		ResourcesManagement.saveScore(s);
-	    ResourcesManagement.getScoreHistory().forEach(x -> System.out.println(x));*/
+		this.setLayout(new GridLayout(1,1));
+	}
+	public void fillTableModel() {
+		List<Score> l = ResourcesManagement.getScoreHistory();
+	    List<Object[]> l2 = l.stream().map(e -> new Object[] {e.getPlayer1Name(),e.getScore1(),e.getPlayer2Name(),e.getScore2()}).collect(Collectors.toList());
+	    l2.iterator().forEachRemaining(e -> {
+	    	model.addRow(e);
+	    	System.out.println(e);
+	    });
+	}
+	public void setColumnsName() {
+		model = new MyModel();
+		model.addColumn(model.getColumnName(0));
+		model.addColumn(model.getColumnName(1));
+		model.addColumn(model.getColumnName(2));
+		model.addColumn(model.getColumnName(3));
+	}
+	public void applyFilling() {
+			table = new JTable(model);
+		    scrollPane = new JScrollPane(table);
+		    scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+			//table.setFillsViewportHeight(true);
+			this.add(scrollPane);
+	}
+	public void removeTable() {
+		this.remove(scrollPane);
+	}
+	private class MyModel extends DefaultTableModel{
+		String[] names = {"Player1 name", "Player1 score","Player2 name", "Player2 score"};
+		@Override
+	    public boolean isCellEditable(int row, int col) {
+	         return false;
+	    }
+	    @Override
+		    public String getColumnName(int index) {
+		        return names[index];
+	    }
 	}
 	
-	public String getName() {
-		return "STATISTICSVIEW";
-	}
 }
 

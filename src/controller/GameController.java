@@ -5,9 +5,11 @@ import java.awt.Dimension;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.util.Optional;
 
 import javax.swing.*;
 import model.GameModel;
+import model.OptionsValues;
 import model.Racket;
 import model.RacketImpl;
 import model.TimerObserver;
@@ -26,10 +28,12 @@ public class GameController implements TimerObserver{
     private BallAgent ball;
 	private MyKeyEvent event;
 	private Racket player1;
-	
+	private OptionsValues options;
 	public GameController(Application theView) {
 		this.theView = theView;
 		this.theModel = new GameModel(this);
+		this.options = new OptionsValues();
+		theView.getGameView().setOptionsValues(options);
 		theView.getStartView().addPlayButtonListener(e ->{
 			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
 			this.event = new MyKeyEvent();
@@ -44,7 +48,17 @@ public class GameController implements TimerObserver{
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
 			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+			theView.getStatisticsView().setColumnsName();
+			theView.getStatisticsView().fillTableModel();
+			theView.getStatisticsView().applyFilling();
 		    goToPanel(theView.getStartView().getName(),theView.getStatisticsView().getName());
+		});
+		theView.getStartView().addOptionsButtonListener(e ->{
+			 goToPanel(theView.getStartView().getName(),theView.getOptionsView().getName());
+		});
+		theView.getOptionsView().addChangeListener(e ->{
+			options.setRacket1Color(theView.getOptionsView().getChoosenColor());
+			theView.getGameView().setOptionsValues(options);
 		});
 		
 		
@@ -66,7 +80,9 @@ public class GameController implements TimerObserver{
 	    cl.show(theView.getMainPane(),newPanel);
 	}
 	private void checkBarAndUpdateIt(String newPanel) {
-		if(newPanel.equals(theView.getStartView().getName()) || newPanel.equals(theView.getGameView().getName())) {
+		if(newPanel.equals(theView.getStartView().getName())
+		   || newPanel.equals(theView.getGameView().getName())
+		   || newPanel.equals(theView.getPauseView().getName())) {
 			theView.getMenuBar().setVisible(false);
 		}
 		else {	
@@ -76,6 +92,9 @@ public class GameController implements TimerObserver{
 				    }
 				b.addActionListener(e ->{
 					String s = 	theModel.getPreviousPanelName();
+					if(newPanel.equals(theView.getStatisticsView().getName())) {
+						theView.getStatisticsView().removeTable();
+					}
 					System.out.println("il precedente e' :"+s);
 					this.goToPanel(s);
 				});	
@@ -137,10 +156,6 @@ public class GameController implements TimerObserver{
 		public void keyPressed(java.awt.event.KeyEvent e) {
 			pm.invokePauseMenu(e.getKeyCode());
 			movePlayer(e.getKeyCode());
-			/*if(e.getKeyCode() == java.awt.event.KeyEvent.VK_UP){
-		    }
-		    if(e.getKeyCode() == java.awt.event.KeyEvent.VK_DOWN){ 
-		    }*/
 		}
 
 
@@ -154,4 +169,10 @@ public class GameController implements TimerObserver{
 			
 		}
 	}
+	private class OptionsManager{
+		private OptionsManager() {
+			
+		}
+	}
+
 }

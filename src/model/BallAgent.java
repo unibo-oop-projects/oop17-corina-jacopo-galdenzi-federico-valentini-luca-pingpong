@@ -33,7 +33,7 @@ public class BallAgent extends Thread {
 	        stopped = false;
 	        while(!hasStopped()) {
 	            if(!ballModel.hasScore()) {
-	              //  System.out.println("Model pallina: " + ballModel.getX() + ";" + ballModel.getY());
+	                //System.out.println("Model pallina: " + ballModel.getX() + ";" + ballModel.getY());
 	                ballModel.move();
 	                this.ballView.drawBall(ballModel.getX(), ballModel.getY(), 24);
 	                
