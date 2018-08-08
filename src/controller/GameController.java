@@ -1,7 +1,10 @@
 package controller;
 
 import java.awt.CardLayout;
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -17,6 +20,8 @@ import resources.ResourcesManagement;
 import utilities.Utility;
 import view.Application;
 import view.BallView;
+import view.OptionsView.COLORSTRINGS;
+import view.OptionsView.IMAGESSTRINGS;
 import model.BallAgent;
 import model.BallImpl;
 
@@ -29,13 +34,16 @@ public class GameController implements TimerObserver{
 	private MyKeyEvent event;
 	private Racket player1;
 	private OptionsValues options;
+	private OptionsManager optManager;
 	public GameController(Application theView) {
 		this.theView = theView;
 		this.theModel = new GameModel(this);
 		this.options = new OptionsValues();
+		this.optManager = new OptionsManager();
 		theView.getGameView().setOptionsValues(options);
 		theView.getStartView().addPlayButtonListener(e ->{
-			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+			
+			playSound(ResourcesManagement.getMenuButtonSoundPath());
 			this.event = new MyKeyEvent();
 			this.theView.getGameView().addMovePlayerListener(event);
 		    theModel.resetScore();
@@ -47,19 +55,26 @@ public class GameController implements TimerObserver{
 			theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
-			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+			playSound(ResourcesManagement.getMenuButtonSoundPath());
 			theView.getStatisticsView().setColumnsName();
 			theView.getStatisticsView().fillTableModel();
 			theView.getStatisticsView().applyFilling();
 		    goToPanel(theView.getStartView().getName(),theView.getStatisticsView().getName());
 		});
 		theView.getStartView().addOptionsButtonListener(e ->{
-			 goToPanel(theView.getStartView().getName(),theView.getOptionsView().getName());
+			playSound(ResourcesManagement.getMenuButtonSoundPath());
+			goToPanel(theView.getStartView().getName(),theView.getOptionsView().getName());
 		});
-		theView.getOptionsView().addChangeListener(e ->{
-			options.setRacket1Color(theView.getOptionsView().getChoosenColor());
-			theView.getGameView().setOptionsValues(options);
+		theView.getOptionsView().addColorChangeListener(e ->{
+			optManager.applyColorOptions();
 		});
+		theView.getOptionsView().addSoundStateChangeListener(e ->{
+			optManager.applySoundOptions();
+		});
+		theView.getOptionsView().addImageChangeListener(e ->{
+			optManager.applyImagesOptions();
+		});
+		
 		
 		
 	}
@@ -96,9 +111,10 @@ public class GameController implements TimerObserver{
 						theView.getStatisticsView().removeTable();
 					}
 					System.out.println("il precedente e' :"+s);
+					playSound(ResourcesManagement.getMenuButtonSoundPath());
 					this.goToPanel(s);
 				});	
-				theView.getMenuBar().setVisible(true);;
+				theView.getMenuBar().setVisible(true);
 			
 			
 		}
@@ -120,9 +136,11 @@ public class GameController implements TimerObserver{
 	private class PauseManager{
 		private PauseManager() {
 			theView.getPauseView().addQuitButtonListener(e ->{
+				playSound(ResourcesManagement.getMenuButtonSoundPath());
 				quit();
 			});
 			theView.getPauseView().addResumeButtonListener(e ->{
+				playSound(ResourcesManagement.getMenuButtonSoundPath());
 				resume();
 			});
 		}
@@ -169,9 +187,52 @@ public class GameController implements TimerObserver{
 			
 		}
 	}
-	private class OptionsManager{
-		private OptionsManager() {
-			
+	private class OptionsManager {
+		
+		public void applyColorOptions() {
+			COLORSTRINGS s = theView.getOptionsView().changingColor();
+			Color c = theView.getOptionsView().getChoosenColor();
+			if(COLORSTRINGS.BallColor.equals(s)){
+				options.setBallColor(c);
+			}else if(COLORSTRINGS.Player1Color.equals(s)){
+				options.setRacket1Color(c);
+			}
+			else if(COLORSTRINGS.Player2Color.equals(s)) {
+				options.setRacket2Color(c);
+			}
+			else if(COLORSTRINGS.BackgroundColor.equals(s)) {
+				options.setBackgroundColor(c);
+			}
+			theView.getGameView().setOptionsValues(options);
+		}
+		public void applyImagesOptions() {
+			IMAGESSTRINGS s = theView.getOptionsView().changingImage();
+			Image m = null;
+			if(IMAGESSTRINGS.BeachBall.equals(s)) {
+				m = getImage(ResourcesManagement.getBeachBallImagePath());
+			}else if(IMAGESSTRINGS.PoolBall.equals(s)){
+				m = getImage(ResourcesManagement.getPoolBallImagePath());
+			}
+			else if(IMAGESSTRINGS.TennisBall.equals(s)) {
+				m = getImage(ResourcesManagement.getTennisBallImagePath());
+			}
+			else {
+				m = null;
+			}
+			options.setBallImage(m);
+			theView.getGameView().setOptionsValues(options);
+		}
+		public void applySoundOptions() {
+			options.setSoundEnabled(theView.getOptionsView().isSoundEnabled());
+			theView.getGameView().setOptionsValues(options);
+		}
+		private Image getImage(String path) {
+			return Toolkit.getDefaultToolkit().getImage(path);
+		}
+	}
+	private void playSound(String path) {
+		if(options.isSoundEnabled()) {
+			ResourcesManagement.playSound(path);
 		}
 	}
 

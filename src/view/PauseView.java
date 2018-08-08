@@ -1,6 +1,7 @@
 package view;
 
 import java.awt.Color;
+import java.awt.GridLayout;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
@@ -10,7 +11,8 @@ public class PauseView extends JPanel {
 	private JButton resumeButton = new JButton("RESUME");
 	private JButton quitButton = new JButton("QUIT");
 	public PauseView() {
-		this.setBackground(Color.BLACK);
+		this.setBackground(Color.WHITE);
+		this.setLayout(new GridLayout(2, 1, 0, 100));
 		this.add(resumeButton);
 		this.add(quitButton);
 	}

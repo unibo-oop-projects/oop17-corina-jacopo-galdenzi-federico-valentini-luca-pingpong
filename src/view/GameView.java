@@ -31,7 +31,6 @@ public class GameView extends JPanel {
     private boolean start = true;
     private Rectangle hitbox;
     private OptionsValues opt;
-    private java.awt.Image ballImage = Toolkit.getDefaultToolkit().getImage(ResourcesManagement.getPoolBallImagePath());
 
 
     public GameView() {
@@ -51,21 +50,28 @@ public class GameView extends JPanel {
 				width = this.getWidth();
 				height = this.getHeight();
 	            racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*30)/100);
-	            start=false;
 	            this.hitbox = new Rectangle(0, height, width, height);
-	         
+	            start=false;	         
             }
             
             setBackground(opt.getBackgroundColor());
             g2.setColor(opt.getRacket1Color());
             g2.fill(racket1);
-            g2.setColor(opt.getBallColor());
-            g2.draw(this.ball.getInstance());
-            /*AffineTransform t = new AffineTransform();
-            t.translate(this.ball.getInstance().getX(), this.ball.getInstance().getY()); // x/y set here, ball.x/y = double, ie: 10.33
-            t.scale(1, 1); // scale = 1 
-            
-            g2.drawImage(ballImage, t, null);*/
+            if(opt.getBallImage() == null) {
+                g2.setColor(opt.getBallColor());
+                g2.fill(this.ball.getInstance());
+            }
+            else {
+            	System.out.println("blabla");
+                AffineTransform t = new AffineTransform();
+                t.translate(this.ball.getInstance().getX(), this.ball.getInstance().getY()); // x/y set here, ball.x/y = double, ie: 10.33
+                t.scale(1, 1); // scale = 1 
+                
+                g2.drawImage(opt.getBallImage(), t, null);
+            }
+        
+          
+     
          
            
          

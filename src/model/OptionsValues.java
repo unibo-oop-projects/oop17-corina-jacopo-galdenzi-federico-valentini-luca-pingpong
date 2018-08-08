@@ -2,7 +2,7 @@ package model;
 
 import java.awt.Color;
 
-import javafx.scene.image.Image;
+import java.awt.*;
 
 public class OptionsValues {
 	private Color backgroundColor;
@@ -10,12 +10,20 @@ public class OptionsValues {
 	private Color racket2Color;
 	private Image ballImage;
 	private Color ballColor;
+	private boolean soundEnabled;
 	public OptionsValues(){
 		backgroundColor = Color.WHITE;
 		racket1Color = Color.BLACK;
 		racket2Color = Color.BLACK;
 		ballImage = null;
 		ballColor = Color.RED;
+		soundEnabled = false;
+	}
+	public boolean isSoundEnabled() {
+		return soundEnabled;
+	}
+	public void setSoundEnabled(boolean soundEnabled) {
+		this.soundEnabled = soundEnabled;
 	}
 	public Color getBackgroundColor() {
 		return backgroundColor;
@@ -38,8 +46,8 @@ public class OptionsValues {
 	public Image getBallImage() {
 		return ballImage;
 	}
-	public void setBallImage(Image ballImage) {
-		this.ballImage = ballImage;
+	public void setBallImage(Image m) {
+		this.ballImage = m;
 	}
 	public Color getBallColor() {
 		return ballColor;
