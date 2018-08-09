@@ -9,23 +9,24 @@ import utilities.Utility;
 public class GameModel {
 	private MementoPanelChange memento;
 	private model.Timer timer;
+	private int timerValue;
 	private Score score;
 	private Optional<TimerObserver> obs;
-	public GameModel() {
+	public GameModel(TimerObserver obs,int timerValue,int maxScore) {
 		this.memento = new MementoPanelChange();
-		this.obs = Optional.empty();
-		score = new ScoreImpl();
+		setTimerObserver(obs);
+		setTimerValue(timerValue);
+		setMaximumScore(maxScore);
 	}
-	public GameModel(TimerObserver obs) {
-		this();
-		this.obs = Optional.of(obs);
+	public void setTimerValue(int timerValue) {
+		this.timerValue = timerValue;
 	}
-	public GameModel(int max) {
-		this();
+	public void setTimerObserver(TimerObserver obs) {
+		this.obs = Optional.ofNullable(obs);
+	}
+	public void setMaximumScore(int max) {
 		score = new ScoreImpl(max);
-		
 	}
-	
 	public void savePreviousPanelName(String panelName) {
 		memento.savePanelName(new String(panelName));
 	}
@@ -43,11 +44,12 @@ public class GameModel {
 	}
 	public void startMatch() {
 		if(obs.isPresent()) {
-			startMatchTimer(5);
+			startMatchTimer(timerValue);
 			score.addScorePlayer1();
 			score.addScorePlayer1();
 			score.addScorePlayer2();
 		}
+		
 	}
 	public void startMatchTimer(int seconds) {
 			timer = new MatchTimer(Utility.MSEC_CONST,Utility.MSEC_CONST*seconds,obs.get());

@@ -18,7 +18,6 @@ public class MatchTimer extends Timer implements ObservableTimer{
 
 	@Override
 	protected void onFinish() {
-		// TODO Auto-generated method stub
 		
 	}
 	@Override

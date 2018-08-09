@@ -6,15 +6,18 @@ import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionListener;
+import java.awt.event.ItemEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.Optional;
 
 import javax.swing.*;
 import model.GameModel;
+import model.MatchTimer;
 import model.OptionsValues;
 import model.Racket;
 import model.RacketImpl;
+import model.ScoreImpl;
 import model.TimerObserver;
 import resources.ResourcesManagement;
 import utilities.Utility;
@@ -38,9 +41,9 @@ public class GameController implements TimerObserver{
 	private OptionsManager optManager;
 	public GameController(View theView) {
 		this.theView = theView;
-		this.theModel = new GameModel(this);
 		this.options = new OptionsValues();
 		this.optManager = new OptionsManager();
+		this.theModel = new GameModel(this,options.getTimerSeconds(),options.getMaxScore());
 		theView.getGameView().setOptionsValues(options);
 		theView.getStartView().addPlayButtonListener(e ->{
 			
@@ -75,6 +78,27 @@ public class GameController implements TimerObserver{
 		theView.getOptionsView().addImageChangeListener(e ->{
 			optManager.applyImagesOptions();
 		});
+		theView.getOptionsView().addMaxScoreSwitchChangeListener(e ->{
+			if(e.getStateChange() == ItemEvent.SELECTED) {
+				theView.getOptionsView().enableScoreSpinner();
+				theView.getOptionsView().disableTimeSpinner();
+				optManager.applyMatchOptions(theView.getOptionsView().getMaxScoreValue(),MatchTimer.DURATION_INFINITY);
+			}
+		});
+		theView.getOptionsView().addMaxScoreValueChangeListener(e ->{
+			optManager.applyMatchOptions(theView.getOptionsView().getMaxScoreValue(),MatchTimer.DURATION_INFINITY);
+		});
+		theView.getOptionsView().addTimerSwitchChangeListener(e ->{
+			if(e.getStateChange() == ItemEvent.SELECTED) {
+				theView.getOptionsView().enableTimeSpinner();
+				theView.getOptionsView().disableScoreSpinner();
+				optManager.applyMatchOptions(ScoreImpl.NOT_SET_MAX, theView.getOptionsView().getTimerValue());
+			}
+		});
+		theView.getOptionsView().addTimerValueChangeListener(e ->{
+			optManager.applyMatchOptions(ScoreImpl.NOT_SET_MAX, theView.getOptionsView().getTimerValue());
+		});
+	
 		
 		
 		
@@ -227,6 +251,22 @@ public class GameController implements TimerObserver{
 		public void applySoundOptions() {
 			options.setSoundEnabled(theView.getOptionsView().isSoundEnabled());
 			theView.getGameView().setOptionsValues(options);
+		}
+		public void applyMatchOptions(int score,int time) {
+			options.setMaxScore(score);
+			options.setTimerSeconds(time);
+			theModel.setMaximumScore(score);
+			if(score == ScoreImpl.NOT_SET_MAX) {
+				theModel.setTimerObserver(GameController.this);
+			}
+			else {
+				theModel.setTimerObserver(null);
+			}
+			theModel.setTimerValue(time);
+			theView.getGameView().setOptionsValues(options);
+			
+			
+			
 		}
 		private Image getImage(String path) {
 			return Toolkit.getDefaultToolkit().getImage(path);

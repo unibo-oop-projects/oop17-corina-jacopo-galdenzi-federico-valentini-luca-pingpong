@@ -12,6 +12,7 @@ import javax.swing.*;
 import controller.GameController;
 import javafx.scene.image.Image;
 import model.OptionsValues;
+import model.ScoreImpl;
 import resources.ResourcesManagement;
 import utilities.ImageTool;
 import utilities.Utility;
@@ -67,6 +68,12 @@ public class GameView extends JPanel {
                 t.scale(1, 1);
                 g2.drawImage(m, t, null);
             }   
+            if(opt.getMaxScore() == ScoreImpl.NOT_SET_MAX) {
+            	time.setVisible(true);
+            }
+            else {
+            	time.setVisible(false);
+            }
     }
 	public void addMovePlayerListener(KeyListener l) {
 	        this.addKeyListener(l);

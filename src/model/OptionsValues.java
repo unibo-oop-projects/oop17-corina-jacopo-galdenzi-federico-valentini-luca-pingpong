@@ -11,6 +11,8 @@ public class OptionsValues {
 	private Image ballImage;
 	private Color ballColor;
 	private boolean soundEnabled;
+	private int maxScore;
+	private int timerSeconds;
 	public OptionsValues(){
 		backgroundColor = Color.WHITE;
 		racket1Color = Color.BLACK;
@@ -18,6 +20,20 @@ public class OptionsValues {
 		ballImage = null;
 		ballColor = Color.RED;
 		soundEnabled = false;
+	    maxScore = ScoreImpl.NOT_SET_MAX;
+		timerSeconds = 60;
+	}
+	public int getMaxScore() {
+		return maxScore;
+	}
+	public void setMaxScore(int maxScore) {
+		this.maxScore = maxScore;
+	}
+	public int getTimerSeconds() {
+		return timerSeconds;
+	}
+	public void setTimerSeconds(int timerSeconds) {
+		this.timerSeconds = timerSeconds;
 	}
 	public boolean isSoundEnabled() {
 		return soundEnabled;
