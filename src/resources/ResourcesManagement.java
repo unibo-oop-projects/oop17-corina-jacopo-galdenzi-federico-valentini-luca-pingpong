@@ -1,11 +1,5 @@
 package resources;
-
-import java.io.File;
 import java.util.List;
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
-
 import model.Score;
 
 public class ResourcesManagement {
@@ -63,18 +57,6 @@ public class ResourcesManagement {
 	
 					
 	public static void playSound(String path){
-		try {
-		
-		// Open an audio input stream.           
-		File soundFile = new File(path); //you could also get the sound file with an URL
-		AudioInputStream audioIn = AudioSystem.getAudioInputStream(soundFile);              
-		// Get a sound clip resource.
-		Clip clip = AudioSystem.getClip();
-		// Open audio clip and load samples from the audio input stream.
-		clip.open(audioIn);
-		clip.start();
-		} catch (Exception e) {
-		
-		}
+		new SoundPlayer(SoundPlayer.loadSound(path));
 	}
 }

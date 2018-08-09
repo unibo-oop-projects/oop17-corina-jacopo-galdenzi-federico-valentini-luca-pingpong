@@ -18,15 +18,16 @@ import model.RacketImpl;
 import model.TimerObserver;
 import resources.ResourcesManagement;
 import utilities.Utility;
-import view.Application;
+import view.ViewManager;
 import view.BallView;
 import view.OptionsView.COLORSTRINGS;
 import view.OptionsView.IMAGESSTRINGS;
+import view.View;
 import model.BallAgent;
 import model.BallImpl;
 
 public class GameController implements TimerObserver{
-	private Application theView;
+	private View theView;
 	private GameModel theModel;
 	private BallImpl ballModel;
     private boolean hasStopped;
@@ -35,7 +36,7 @@ public class GameController implements TimerObserver{
 	private Racket player1;
 	private OptionsValues options;
 	private OptionsManager optManager;
-	public GameController(Application theView) {
+	public GameController(View theView) {
 		this.theView = theView;
 		this.theModel = new GameModel(this);
 		this.options = new OptionsValues();
@@ -87,7 +88,6 @@ public class GameController implements TimerObserver{
 			this.player1 = new RacketImpl(this.theView.getGameView().getWidth()/100,(this.theView.getGameView().getHeight()*30)/100);
 		}
 	    cl.show(theView.getMainPane(),newPanel);
-	   System.out.println(newPanel);
 	}
 	private void goToPanel(String newPanel) {
 		CardLayout cl = (CardLayout)(theView.getMainPane().getLayout());
@@ -110,7 +110,7 @@ public class GameController implements TimerObserver{
 					if(newPanel.equals(theView.getStatisticsView().getName())) {
 						theView.getStatisticsView().removeTable();
 					}
-					System.out.println("il precedente e' :"+s);
+					//System.out.println("il precedente e' :"+s);
 					playSound(ResourcesManagement.getMenuButtonSoundPath());
 					this.goToPanel(s);
 				});	
@@ -187,6 +187,8 @@ public class GameController implements TimerObserver{
 			
 		}
 	}
+	
+	
 	private class OptionsManager {
 		
 		public void applyColorOptions() {
@@ -230,6 +232,7 @@ public class GameController implements TimerObserver{
 			return Toolkit.getDefaultToolkit().getImage(path);
 		}
 	}
+	
 	private void playSound(String path) {
 		if(options.isSoundEnabled()) {
 			ResourcesManagement.playSound(path);

@@ -8,15 +8,13 @@ import java.awt.Rectangle;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-
 import javax.swing.*;
-
 import controller.GameController;
 import javafx.scene.image.Image;
 import model.OptionsValues;
 import resources.ResourcesManagement;
+import utilities.ImageTool;
 import utilities.Utility;
-
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
 public class GameView extends JPanel {
@@ -31,7 +29,7 @@ public class GameView extends JPanel {
     private boolean start = true;
     private Rectangle hitbox;
     private OptionsValues opt;
-
+    private double angle = 0.0;
 
     public GameView() {
 		this.add(time);
@@ -62,22 +60,14 @@ public class GameView extends JPanel {
                 g2.fill(this.ball.getInstance());
             }
             else {
-            	System.out.println("blabla");
+            	angle = ((angle+30.0)%360);
+                java.awt.Image m = ImageTool.rotate(opt.getBallImage(),angle);
                 AffineTransform t = new AffineTransform();
-                t.translate(this.ball.getInstance().getX(), this.ball.getInstance().getY()); // x/y set here, ball.x/y = double, ie: 10.33
-                t.scale(1, 1); // scale = 1 
-                
-                g2.drawImage(opt.getBallImage(), t, null);
-            }
-        
-          
-     
-         
-           
-         
-       
+                t.translate(this.ball.getInstance().getX(), this.ball.getInstance().getY());
+                t.scale(1, 1);
+                g2.drawImage(m, t, null);
+            }   
     }
-
 	public void addMovePlayerListener(KeyListener l) {
 	        this.addKeyListener(l);
 	    }

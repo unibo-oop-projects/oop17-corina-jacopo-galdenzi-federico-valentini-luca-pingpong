@@ -50,7 +50,7 @@ public class GameModel {
 		}
 	}
 	public void startMatchTimer(int seconds) {
-			timer = new TimerImpl(Utility.MSEC_CONST,Utility.MSEC_CONST*seconds,obs.get());
+			timer = new MatchTimer(Utility.MSEC_CONST,Utility.MSEC_CONST*seconds,obs.get());
 			timer.start();		
 	}
 	public void pauseMatchTimer() {

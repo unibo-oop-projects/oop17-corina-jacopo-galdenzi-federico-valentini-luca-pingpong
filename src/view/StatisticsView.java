@@ -19,7 +19,6 @@ public class StatisticsView extends JPanel{
 	    List<Object[]> l2 = l.stream().map(e -> new Object[] {e.getPlayer1Name(),e.getScore1(),e.getPlayer2Name(),e.getScore2()}).collect(Collectors.toList());
 	    l2.iterator().forEachRemaining(e -> {
 	    	model.addRow(e);
-	    	System.out.println(e);
 	    });
 	}
 	public void setColumnsName() {
