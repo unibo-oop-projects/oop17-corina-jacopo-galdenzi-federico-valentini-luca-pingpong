@@ -49,9 +49,8 @@ public class GameView extends JPanel {
 	public void addMovePlayerListener(KeyListener l) {
 	        this.addKeyListener(l);
 	    }
-    public void movePlayer(int dir) {
-            Point p = new Point();
-            if(dir == -1) {
+    public void movePlayer(Point p) {
+            /*if(dir == -1) {
                     if(this.hitbox.intersects(this.racket1)) {
                     }else {
                             p.setLocation(racket1.getX(), racket1.getY()+height/100);
@@ -64,10 +63,10 @@ public class GameView extends JPanel {
                             p.setLocation(racket1.getX(), racket1.getY()-height/100);
                             this.racket1.setLocation(p);
                     }
-            }
-            repaint();
+            }*/
+        this.racket1.setLocation(p);
+        repaint();
     }
-
 	public Rectangle getRacket1() {
 		return racket1;
 	}

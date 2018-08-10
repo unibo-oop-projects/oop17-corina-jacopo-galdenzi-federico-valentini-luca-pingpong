@@ -1,6 +1,7 @@
 package model;
 
+import java.awt.Point;
+
 public interface Racket {
-    public void pressed(int dir);
-    public void released();
+    public Point move(int dir);
 }

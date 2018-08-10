@@ -1,6 +1,7 @@
 package controller;
 
 import java.awt.CardLayout;
+import java.awt.Point;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -44,7 +45,10 @@ public class GameController implements TimerObserver{
 		theModel.savePreviousPanelName(oldPanel);
 		checkBarAndUpdateIt(newPanel);
 		if(newPanel.equals(theView.getGameView().getName())) {
-			this.player1 = new RacketImpl(this.theView.getGameView().getWidth()/100,(this.theView.getGameView().getHeight()*30)/100);
+			int width,height;
+			width = this.theView.getGameView().getWidth();
+			height = this.theView.getGameView().getHeight();
+			this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100,(height*30)/100);
 		}
 	    cl.show(theView.getMainPane(),newPanel);
 	   System.out.println(newPanel);
@@ -76,9 +80,11 @@ public class GameController implements TimerObserver{
 	}
 	public void movePlayer(int key) {
 		if(key == KeyEvent.VK_DOWN) {
-			theView.getGameView().movePlayer(-1);
+			Point p = player1.move(-1);
+			theView.getGameView().movePlayer(p);
 		}else if(key == KeyEvent.VK_UP) {
-			theView.getGameView().movePlayer(1);
+			Point p = player1.move(1);
+			theView.getGameView().movePlayer(p);
 		}
 	}
 	@Override
@@ -89,20 +95,14 @@ public class GameController implements TimerObserver{
 		@Override
 		public void keyPressed(java.awt.event.KeyEvent e) {
 			movePlayer(e.getKeyCode());
-			/*if(e.getKeyCode() == java.awt.event.KeyEvent.VK_UP){
-		    }
-		    if(e.getKeyCode() == java.awt.event.KeyEvent.VK_DOWN){ 
-		    }*/
 		}
 
 		@Override
 		public void keyReleased(java.awt.event.KeyEvent e) {
-			System.out.println("released");
 		}
 
 		@Override
 		public void keyTyped(java.awt.event.KeyEvent e) {
-			System.out.println("typed");
 		}
 	}
 }
