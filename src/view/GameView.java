@@ -18,6 +18,11 @@ import utilities.ImageTool;
 import utilities.Utility;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
 public class GameView extends JPanel {
 
     private static final long serialVersionUID = 1L;
@@ -108,12 +113,40 @@ public class GameView extends JPanel {
 	}
 	public void moveBall() {
 	    repaint();
-        }
+    }
 	public BallView getBall() {
 	    return this.ball;
 	}
 	public void setOptionsValues(OptionsValues opt) {
 		this.opt = opt;
+	}
+	public int showGameModeBox() {
+		MessageBoxGameMode myPanel = new MessageBoxGameMode();
+		 int result = JOptionPane.showConfirmDialog(null, myPanel, 
+	               "Choose game mode", JOptionPane.OK_CANCEL_OPTION);
+		 if(result == JOptionPane.OK_OPTION) {
+			 return myPanel.getSelected();
+		 }
+		 else {
+			 return -1;
+		 }
+	}
+	public String showPlayerNameBox(int playerNumber) {
+		String name = JOptionPane.showInputDialog("Choose Player "+playerNumber+" name:");
+		if(name == null || name.equals("")) {
+			if(playerNumber == 1) {
+				name = ScoreImpl.DEFAULT_P1_NAME;
+			}
+			else if(playerNumber == 2) {
+				name = ScoreImpl.DEFAULT_P2_NAME;
+			}
+			else {
+				name = "";
+			}
+			
+		}
+		return name;
+		
 	}
 }
 

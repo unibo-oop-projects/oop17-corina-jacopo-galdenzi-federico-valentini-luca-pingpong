@@ -7,9 +7,15 @@ import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import view.template.RoundedCornerButton;
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
 public class PauseView extends JPanel {
-	private JButton resumeButton = new JButton("RESUME");
-	private JButton quitButton = new JButton("QUIT");
+	private JButton resumeButton = new RoundedCornerButton("RESUME");
+	private JButton quitButton = new RoundedCornerButton("QUIT");
 	public PauseView() {
 		this.setBackground(Color.WHITE);
 		this.setLayout(new GridLayout(2, 1, 0, 100));

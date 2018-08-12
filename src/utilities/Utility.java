@@ -1,20 +1,25 @@
 package utilities;
-import java.awt.Component;
-import java.awt.Dimension;
+
 import java.awt.Font;
 import java.awt.FontFormatException;
-import java.awt.Graphics2D;
-import java.awt.Image;
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import javax.swing.JFrame;
-import javax.swing.SwingUtilities;
+
+/**
+ * This class contains some utility functions.
+ * @author Jacopo Corina
+ *
+ */
 public class Utility {
 	private Utility() {
 		
 	}
 	public static final int MSEC_CONST = 1000;
+	/**
+	 * Allows to load a font from file
+	 * @param fontPath The path of the font to load
+	 * @return The font object
+	 */
 	public static Font fontLoader(String fontPath) {
 		Font font = null;
 		try {
@@ -26,14 +31,6 @@ public class Utility {
 		}
 		return font;
 	}
-	public static Dimension getFrameDimension(Component c) {
-		JFrame topFrame = (JFrame)SwingUtilities.getWindowAncestor(c);
-		if(topFrame != null) {
-			return topFrame.getSize();
-		}
-		else {
-			return null;
-		}
-	}
+	
 	
 }

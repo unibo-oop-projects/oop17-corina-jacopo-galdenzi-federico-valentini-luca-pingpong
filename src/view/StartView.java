@@ -13,10 +13,13 @@ import controller.GameController;
 import resources.ResourcesManagement;
 import utilities.Utility;
 import view.template.RoundedCornerButton;
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
 public class StartView extends JPanel{
-	/**
-	 * 
-	 */
+	
 	
 	private static final long serialVersionUID = 1L;
 	private JButton playButton;

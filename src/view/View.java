@@ -2,7 +2,11 @@ package view;
 
 import javax.swing.JMenuBar;
 import javax.swing.JPanel;
-
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
 public interface View {
     public JPanel getMainPane();
 	public JMenuBar getMenuBar();

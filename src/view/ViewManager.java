@@ -2,12 +2,12 @@ package view;
 import java.awt.*;
 import javax.swing.*;
 import controller.GameController;
-
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
 public class ViewManager implements View {
-
-	/**
-	 * 
-	 */
 	
 	@SuppressWarnings("unused")
 	private static final long serialVersionUID = 2936225451510853838L;

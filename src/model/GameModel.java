@@ -3,6 +3,7 @@ package model;
 import java.util.Optional;
 
 import memento.MementoPanelChange;
+import resources.ResourcesManagement;
 import utilities.Utility;
 
 
@@ -27,6 +28,12 @@ public class GameModel {
 	public void setMaximumScore(int max) {
 		score = new ScoreImpl(max);
 	}
+	public void setPlayer1Name(String s) {
+		score.setPlayer1Name(s);
+	}
+	public void setPlayer2Name(String s) {
+		score.setPlayer2Name(s);
+	}
 	public void savePreviousPanelName(String panelName) {
 		memento.savePanelName(new String(panelName));
 	}
@@ -46,9 +53,10 @@ public class GameModel {
 		if(obs.isPresent()) {
 			startMatchTimer(timerValue);
 			score.addScorePlayer1();
-			score.addScorePlayer1();
+			score.addScorePlayer2();
 			score.addScorePlayer2();
 		}
+		ResourcesManagement.saveScore(score);
 		
 	}
 	public void startMatchTimer(int seconds) {

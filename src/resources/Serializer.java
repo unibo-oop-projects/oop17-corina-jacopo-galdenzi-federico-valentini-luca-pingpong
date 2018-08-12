@@ -2,9 +2,19 @@ package resources;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
-
 import model.Score;
+/**
+ * This class contains functions useful to save match scores
+ * @author Jacopo Corina
+ *
+ */
 public class Serializer {
+	/**
+	 * Saves the score in the specified file.If already exists, the content is loaded,new score
+	 * is added an then saved.Otherwise,a new file is created with the score argument.
+	 * @param object The score to be saved
+	 * @param filename the path of the file
+	 */
 	public void saveScore(Score object,String filename) {
 	    List<Score> list = null;
 			try
@@ -30,6 +40,11 @@ public class Serializer {
 	}
 
 	@SuppressWarnings("unchecked")
+	/**
+	 * 
+	 * @param filename Path of the file
+	 * @return List of scores saved
+	 */
 	public List<Score> getScoreHistory(String filename) {
 	    List<Score>list = null;
 		try

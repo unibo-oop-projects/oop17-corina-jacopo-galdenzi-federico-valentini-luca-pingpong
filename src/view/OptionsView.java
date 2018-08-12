@@ -17,7 +17,11 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.colorchooser.AbstractColorChooserPanel;
 import javax.swing.event.ChangeListener;
-
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
 
 public class OptionsView extends JPanel{
 	public enum COLORSTRINGS{
@@ -38,13 +42,13 @@ public class OptionsView extends JPanel{
 		JPanel graphicsGroup = new JPanel(new GridLayout(1, 2));
 		JPanel secondGroup = new JPanel(new GridLayout(1, 2));
 		JPanel colorGroup = new JPanel();
+		JPanel soundGroup = new JPanel();
+		JPanel imageGroup = new JPanel();
+		JPanel matchGroup = new JPanel();
 		ButtonGroup radioButtonGroup = new ButtonGroup();
 		colorGroup.setBorder(BorderFactory.createTitledBorder("Color Options"));
-		JPanel soundGroup = new JPanel();
 		soundGroup.setBorder(BorderFactory.createTitledBorder("Sound Options"));
-		JPanel imageGroup = new JPanel();
 		imageGroup.setBorder(BorderFactory.createTitledBorder("Image Options"));
-		JPanel matchGroup = new JPanel();
 		matchGroup.setBorder(BorderFactory.createTitledBorder("Match Options"));
 		this.setLayout(new GridLayout(2, 2));
 		List<String> list = new LinkedList<>();

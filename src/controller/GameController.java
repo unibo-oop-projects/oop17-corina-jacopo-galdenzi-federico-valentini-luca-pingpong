@@ -28,7 +28,11 @@ import view.OptionsView.IMAGESSTRINGS;
 import view.View;
 import model.BallAgent;
 import model.BallImpl;
-
+/**
+ * This class represents the game controller
+ * @author Jacopo Corina
+ *
+ */
 public class GameController implements TimerObserver{
 	private View theView;
 	private GameModel theModel;
@@ -39,6 +43,7 @@ public class GameController implements TimerObserver{
 	private Racket player1;
 	private OptionsValues options;
 	private OptionsManager optManager;
+	private int result;
 	public GameController(View theView) {
 		this.theView = theView;
 		this.options = new OptionsValues();
@@ -48,15 +53,26 @@ public class GameController implements TimerObserver{
 		theView.getStartView().addPlayButtonListener(e ->{
 			
 			playSound(ResourcesManagement.getMenuButtonSoundPath());
-			this.event = new MyKeyEvent();
-			this.theView.getGameView().addMovePlayerListener(event);
-		    theModel.resetScore();
-			this.ballModel = new BallImpl(new Dimension(800,600),450,250);
-		    ball = new BallAgent(ballModel,theView.getGameView().getBall());
-		    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
-            ball.start();
-			theModel.startMatch();
-			theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
+			if((result=theView.getGameView().showGameModeBox()) != -1) {
+				theModel.setPlayer1Name(theView.getGameView().showPlayerNameBox(1));
+				if(result == 0) {
+				  theModel.setPlayer2Name(theView.getGameView().showPlayerNameBox(2));
+				}
+				else {
+					theModel.setPlayer2Name(ScoreImpl.DEFAULT_P2_NAME);
+				}
+				
+				this.event = new MyKeyEvent();
+				this.theView.getGameView().addMovePlayerListener(event);
+			    theModel.resetScore();
+				this.ballModel = new BallImpl(new Dimension(800,600),450,250);
+			    ball = new BallAgent(ballModel,theView.getGameView().getBall());
+			    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
+	            ball.start();
+				theModel.startMatch();
+				theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
+			}
+			
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
 			playSound(ResourcesManagement.getMenuButtonSoundPath());
@@ -157,6 +173,11 @@ public class GameController implements TimerObserver{
 		}
 		
 	}
+	/**
+	 * 
+	 * @author Jacopo Corina
+	 *
+	 */
 	private class PauseManager{
 		private PauseManager() {
 			theView.getPauseView().addQuitButtonListener(e ->{

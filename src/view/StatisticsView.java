@@ -7,6 +7,11 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import model.Score;
 import resources.ResourcesManagement;
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
 public class StatisticsView extends JPanel{
 	JTable table ;
 	DefaultTableModel model;
@@ -16,10 +21,12 @@ public class StatisticsView extends JPanel{
 	}
 	public void fillTableModel() {
 		List<Score> l = ResourcesManagement.getScoreHistory();
-	    List<Object[]> l2 = l.stream().map(e -> new Object[] {e.getPlayer1Name(),e.getScore1(),e.getPlayer2Name(),e.getScore2()}).collect(Collectors.toList());
-	    l2.iterator().forEachRemaining(e -> {
-	    	model.addRow(e);
-	    });
+		if(l != null) {
+		    List<Object[]> l2 = l.stream().map(e -> new Object[] {e.getPlayer1Name(),e.getScore1(),e.getPlayer2Name(),e.getScore2()}).collect(Collectors.toList());
+		    l2.iterator().forEachRemaining(e -> {
+		    	model.addRow(e);
+		    });
+		}
 	}
 	public void setColumnsName() {
 		model = new MyModel();

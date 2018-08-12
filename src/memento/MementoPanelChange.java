@@ -49,7 +49,6 @@ public class MementoPanelChange {
 		   }
 		}
 	
-
 	private class CareTaker {
 	   private List<Memento> mementoList = new ArrayList<Memento>();
 
