@@ -21,11 +21,11 @@ import model.Racket;
 import model.RacketImpl;
 import model.ScoreImpl;
 import model.TimerObserver;
-import resources.ResourcesManagement;
 import utilities.Utility;
 import view.OptionsView.COLORSTRINGS;
 import view.OptionsView.IMAGESSTRINGS;
 import view.View;
+import resources.ResourcesManagement;
 /**
  * This class represents the game controller
  * @author Jacopo Corina
