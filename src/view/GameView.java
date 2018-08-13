@@ -88,6 +88,7 @@ public class GameView extends JPanel {
 	public BallView getBall() {
 	    return this.ball;
 	}
+	
 }
 
 

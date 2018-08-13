@@ -1,17 +1,57 @@
 package model;
 
 public class CollisionBorder implements Collision {
-    private Boundary boundaries;
-    private Ball ball;
+    private BallImpl ball;
+    private boolean collisionInUpLane;
+    private boolean collisionInDownLane;
+    private boolean canMove;
     
-    public CollisionBorder(Ball ball,Boundary boundaries) {
+    public CollisionBorder(BallImpl ball) {
         this.ball = ball;
-        this.boundaries = boundaries;
+    }
+
+    public boolean check() {
+        collisionInDownLane = false;
+        collisionInUpLane = false;
+        this.canMove = true;
+        
+        if(this.ball.getY() + this.ball.getState().getSpeed().get(1) + this.ball.getRadius() > this.ball.getBound().getYBoundLaneDown()) {
+            collisionInDownLane = true;
+            this.canMove = false;
+
+        }
+        else if(this.ball.getY() > 0 && this.ball.getY() - Math.abs(this.ball.getState().getSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
+            collisionInUpLane = true;
+            this.canMove = false;
+        }
+        
+        return collisionInDownLane || collisionInUpLane;
     }
     
     @Override
     public boolean hasCollision() {
-        return (this.ball.getY() < this.boundaries.getYBoundLaneDown()) || (this.ball.getY() >= this.boundaries.getYBoundLaneUp());
+        if (check()) {
+            if(this.collisionInDownLane) {
+                this.ball.setY(this.ball.getBound().getYBoundLaneDown() - this.ball.getRadius());
+                this.ball.setX(this.ball.getX() + this.ball.getState().getSpeed().get(0));
+            }
+            else if (this.collisionInUpLane) {
+                this.ball.setY(this.ball.getBound().getYBoundLaneUp());
+                this.ball.setX(this.ball.getX() + this.ball.getState().getSpeed().get(0));
+            }
+            this.ball.getState().setSpeed(this.ball.getState().getSpeed().get(0), this.ball.getState().getSpeed().get(1) * (-1));
+            
+            return true;
+        }
+        return false;
+    }
+    
+    public boolean canMove() {
+        return this.canMove;
+    }
+    
+    private int getSpeedToCollideToBorder() {
+        return this.ball.getBound().getYBoundLaneDown() - this.ball.getY() - Math.abs(this.ball.getState().getSpeed().get(1) - this.ball.getRadius());
     }
     
 }

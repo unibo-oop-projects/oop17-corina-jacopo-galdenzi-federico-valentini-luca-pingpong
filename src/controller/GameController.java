@@ -25,20 +25,23 @@ public class GameController implements TimerObserver{
         private boolean hasStopped;
         private BallAgent ball;
 	private MyKeyEvent event;
-	private Racket player1;
+	private RacketImpl player1;
 	
 	public GameController(Application theView) {
 		this.theView = theView;
 		this.theModel = new GameModel(this);
-		this.ballModel = new BallImpl(new Dimension(800,600),450,250);
+		
+		
 		theView.getStartView().addPlayButtonListener(e ->{
 			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
 			goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 			this.event = new MyKeyEvent();
 			this.theView.getGameView().addMovePlayerListener(event);
+			
 		    theModel.resetScore();
 		    theModel.startMatch();
-		    ball = new BallAgent(ballModel,theView.getGameView().getBall());
+		    this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(), this.theView.getGameView().getHeight()), 28);
+		    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1);
                     ball.start();
 			theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
 		});
@@ -89,9 +92,11 @@ public class GameController implements TimerObserver{
 	public void movePlayer(int key) {
 		if(key == KeyEvent.VK_DOWN) {
 			theView.getGameView().movePlayer(-1);
+			
 		}else if(key == KeyEvent.VK_UP) {
 			theView.getGameView().movePlayer(1);
 		}
+		player1.setPoint((int)theView.getGameView().getRacket1().getMinX(), (int)theView.getGameView().getRacket1().getMinY());
 	}
 	@Override
 	public void update(long remainingTime) {

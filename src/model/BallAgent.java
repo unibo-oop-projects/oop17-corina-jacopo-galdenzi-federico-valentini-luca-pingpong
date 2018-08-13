@@ -1,11 +1,20 @@
 package model;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+
 import view.BallView;
 public class BallAgent extends Thread {
     private boolean hasStopped;
     private BallImpl ballModel;
     private BallView ballView;
+    private RacketImpl racket;
+    private List<Collision> collisionList;
     
-    public BallAgent(BallImpl ballModel, BallView ballView) {
+    public BallAgent(BallImpl ballModel, BallView ballView,RacketImpl racket) {
+        collisionList = new ArrayList<>();
+        collisionList.add(new CollisionBorder(ballModel));
+        collisionList.add(new CollisionShape(ballModel,racket));
         this.ballModel = ballModel;
         this.ballView = ballView;
         this.hasStopped = false;
@@ -16,16 +25,23 @@ public class BallAgent extends Thread {
         hasStopped = false;
         while(!hasStopped) {
             if(!ballModel.getHasScore()) {
-                System.out.println("Model pallina: " + ballModel.getX() + ";" + ballModel.getY());
-                ballModel.move();
-                this.ballView.drawBall(ballModel.getX(), ballModel.getY(), 25);
+                collisionList.forEach(c -> c.hasCollision());
                 
+                if (collisionList.stream().allMatch(c -> c.canMove())) {
+                    this.ballModel.move(); 
+                }
+                
+                
+                System.out.println("BallModel: " + this.ballModel.getX() + ";" + this.ballModel.getY());
+                
+                
+                this.ballView.drawBall(ballModel.getX(), ballModel.getY(), ballModel.getRadius());
             }
             else {
                 hasStopped = true; 
             }
             try {
-                Thread.sleep(500);
+                Thread.sleep(200);
             } catch(Exception ex) {}
         }
     }
