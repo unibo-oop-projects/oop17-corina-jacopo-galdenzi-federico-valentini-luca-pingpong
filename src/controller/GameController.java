@@ -53,7 +53,6 @@ public class GameController implements TimerObserver{
 		this.theModel = new GameModel(this,options.getTimerSeconds(),options.getMaxScore());
 		theView.getGameView().setOptionsValues(options);
 		theView.getStartView().addPlayButtonListener(e ->{
-			
 			playSound(ResourcesManagement.getMenuButtonSoundPath());
 			if((result=theView.getGameView().showGameModeBox()) != -1) {
 				theModel.setPlayer1Name(theView.getGameView().showPlayerNameBox(1));
