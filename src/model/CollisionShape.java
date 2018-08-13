@@ -15,15 +15,15 @@ public class CollisionShape implements Collision {
         this.rackets.add(racket2);
         
     }
-    public boolean checkRacketsCollision() {
+    /*public boolean checkRacketsCollision() {
         return (rackets.stream().anyMatch(racket -> this.ball.getX() - this.ball.getRadius() <= (racket.getX()) 
-                && this.ball.getY() < (racket.getHeight() + racket.getY()) 
-                && this.ball.getY() > racket.getY()));
-    }
+                && this.ball.getY() < (racket.getHeight() + racket.getYUp()) 
+                && this.ball.getY() > racket.getYUp()));
+    }*/
     public boolean check() {
-        return (this.ball.getX() - this.ball.getRadius()) <= (this.racket.getX()) 
-                && this.ball.getY() < (this.racket.getHeight() + this.racket.getY()) 
-                && this.ball.getY() > this.racket.getY();
+        return (this.ball.getX() - this.ball.getRadius()) <= (this.racket.getXUp()) 
+                && this.ball.getY() < this.racket.getYDown()
+                && this.ball.getY() > this.racket.getYUp();
     }
 
     @Override

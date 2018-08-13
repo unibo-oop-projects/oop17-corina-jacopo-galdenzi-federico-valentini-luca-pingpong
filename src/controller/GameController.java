@@ -4,6 +4,7 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Image;
+import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
@@ -14,6 +15,7 @@ import javax.swing.JButton;
 
 import model.BallAgent;
 import model.BallImpl;
+import model.Boundary;
 import model.GameModel;
 import model.MatchTimer;
 import model.OptionsValues;
@@ -39,9 +41,11 @@ public class GameController implements TimerObserver{
     private BallAgent ball;
 	private MyKeyEvent event;
 	private Racket player1;
+	private Racket player2;
 	private OptionsValues options;
 	private OptionsManager optManager;
 	private int result;
+	private Boundary boundary;
 	public GameController(View theView) {
 		this.theView = theView;
 		this.options = new OptionsValues();
@@ -59,11 +63,16 @@ public class GameController implements TimerObserver{
 				else {
 					theModel.setPlayer2Name(ScoreImpl.DEFAULT_P2_NAME);
 				}
-				this.player1 = new RacketImpl(this.theView.getGameView().getWidth()/100,(this.theView.getGameView().getHeight()*30)/100);
+				int width,height;
+	                        width = this.theView.getGameView().getWidth();
+	                        height = this.theView.getGameView().getHeight();
+	                        this.boundary = new Boundary(new Dimension(theView.getGameView().getWidth(),theView.getGameView().getHeight()));
+	                        this.player1 = new RacketImpl((width*20)/100, (height*300)/100,(width*1)/100,(height*30)/100,this.boundary);
+				this.player2 = new RacketImpl((width*20)/100, (height*300)/100,(width*1)/100,(height*30)/100,this.boundary);
 				this.event = new MyKeyEvent();
 				this.theView.getGameView().addMovePlayerListener(event);
 			    theModel.resetScore();
-				this.ballModel = new BallImpl(new Dimension(800,600),28);
+				this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),28);
 			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1);
 			    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 	            ball.start();
@@ -160,12 +169,13 @@ public class GameController implements TimerObserver{
 	}
 	
 	private void movePlayer(int key) {
-		if(key == KeyEvent.VK_DOWN) {
-			theView.getGameView().movePlayer(-1);
-			
-		}else if(key == KeyEvent.VK_UP) {
-			theView.getGameView().movePlayer(1);
-		}
+	    if(key == KeyEvent.VK_S) {
+                    Point p = player1.move(-1);
+                    theView.getGameView().movePlayer(p);
+            }else if(key == KeyEvent.VK_W) {
+                    Point p = player1.move(1);
+                    theView.getGameView().movePlayer(p);
+            }
 
 	}
 	/**

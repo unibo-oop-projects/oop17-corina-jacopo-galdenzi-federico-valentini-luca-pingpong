@@ -1,53 +1,54 @@
 package model;
 
+import java.awt.Point;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 public class RacketImpl implements Racket {
 	private int width;		// properties of the paddle
-	private int height;		
-	
-    private int yMove;  // y == 1 upward movement ; y == -1 downward movement
-    private int up;
-    private int down;
-    private int x;
-    private int y;
-    public RacketImpl(int width,int height) {
+	private int height;
+	private Boundary boundary;
+    private int xUp,xDown;
+    private int yUp,yDown;
+    public RacketImpl(int x,int y,int width,int height,Boundary b) {
     	this.width = width;
     	this.height = height;
-    	this.yMove = 0;
+    	this.xUp = x;
+    	this.yUp = y;
+    	this.xDown = this.xUp+width;
+    	this.yDown = this.yUp+height;
+    	this.boundary = b;
     }
-    /*public RacketImpl(int x,int y) {
-    	this.yMove = 0;
-    	this.x = x;
-    	this.y = y;
-    }*/
-    public void pressed(int dir) {
-        if (dir == up) {        // up equivale al pulsante freccia in su
-            this.yMove = 1;
-        } else if (dir == down) {
-            this.yMove = -1;
+    public Point move(int dir) {
+        if (dir == -1) {        // up equivale al pulsante freccia in su
+        	if(this.yUp+this.height +this.height/50 >= this.boundary.getYBoundLaneDown()) {
+        		this.yUp = this.boundary.getYBoundLaneDown()-this.height;
+        	}
+        	else{
+        		this.yUp = this.yUp +this.height/50;
+        	}
+            return new Point(this.xUp, this.yUp);
+        } else if (dir == 1) {
+        	if(this.yUp - this.height/50 <= 0) {
+        		this.yUp = 0;
+        	}else {
+        		this.yUp = this.yUp - this.height/50;
+        	}
+            return new Point(this.xUp, this.yUp);
         }
+        return new Point(0, 0);		// this is an error
     }
-    public void released() {
-        this.yMove = 0;
+
+    public int getXUp() {
+	return xUp;
     }
-    
-    public int getX() {
-        return this.x;
+    public int getYUp() {
+        return yUp;
     }
-    public int getY() {
-        return this.y;
+    public int getYDown() {
+        return this.yDown;
     }
-    public int getWidth() {
-        return this.width;
-    }
-    public int getHeight() {
-        return this.height;
-    }
-    
-    public void setPoint(int x, int y) {
-        this.x = x;
-        this.y = y;
+    public int getXDown() {
+        return this.xDown;
     }
 }
