@@ -10,7 +10,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import javax.swing.*;
 import controller.GameController;
-import javafx.scene.image.Image;
 import model.OptionsValues;
 import model.ScoreImpl;
 import resources.ResourcesManagement;
@@ -117,6 +116,7 @@ public class GameView extends JPanel {
 	public BallView getBall() {
 	    return this.ball;
 	}
+
 	public void setOptionsValues(OptionsValues opt) {
 		this.opt = opt;
 	}
@@ -148,6 +148,7 @@ public class GameView extends JPanel {
 		return name;
 		
 	}
+
 }
 
 

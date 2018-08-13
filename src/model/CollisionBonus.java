@@ -12,4 +12,7 @@ public class CollisionBonus implements Collision {
     public boolean hasCollision() {
         return false;
     }
+    public boolean canMove() {
+        return true;
+    }
 }

@@ -5,18 +5,22 @@ import java.awt.Dimension;
 public class BallImpl{
     private int positionX;
     private int positionY;
+    private int radius;
     private Proprierty state;
     private Boundary boundaries;
     private Direction directionBall;
     private boolean hasScore;
     
-    public BallImpl (Dimension sizeWindow, int x, int y) {
+    public BallImpl (Dimension sizeWindow, int radius) {
         boundaries = new Boundary(sizeWindow);
-        this.state = new Proprierty(5,0);
+        this.state = new Proprierty(-30,30);
+
         this.directionBall = Direction.LEFT;
         this.hasScore = false;
-        this.positionX = x;
-        this.positionY = y;
+        this.radius = radius;
+        this.positionX = (int) (boundaries.getXBoundLaneRight() / 2) - (radius / 2);
+        this.positionY = (int) (boundaries.getYBoundLaneDown() / 2) - (radius / 2);
+        
     }
     /*
      * IN THIS LOGIC MODEL I WANT TO CHECK THE COLLISION OR IF SOME PLAYER GET SCORE.
@@ -30,7 +34,7 @@ public class BallImpl{
      */
     
     public void move() {
-        if(directionBall == Direction.LEFT) {
+        if (directionBall == Direction.LEFT) {
             /*
              * CHECK THE COLLISION OF THE BALL WITH THE PLAYER?
              * CHECK THE COLLISION OF THE BALL WITH THE WALL? (UP OR DOWN)
@@ -42,11 +46,10 @@ public class BallImpl{
             /*
              * We checked the direction of ball, now we want to know if the ball can move or not
              */
-            if(positionX > boundaries.getXBoundLaneLeft())
-            {
-                hasScore=false;
-                this.positionX -= this.state.getSpeed().get(0);
-                this.positionY -= this.state.getSpeed().get(1);
+            if (positionX > boundaries.getXBoundLaneLeft()) {
+                hasScore = false;
+                this.positionX += this.state.getSpeed().get(0);
+                this.positionY += this.state.getSpeed().get(1);
             }
             /*
              * else, if the ball is in the score lane then the Left's player scores
@@ -75,9 +78,7 @@ public class BallImpl{
         }
        
     }
-    private void checkCollision() {
-        //if(positionX)
-    }
+
     public boolean hasScore() {
         return this.hasScore;
     }
@@ -86,6 +87,24 @@ public class BallImpl{
     }
     public int getY() {
         return this.positionY;
+    }
+    public void bounce() {
+        
+    }
+    public Boundary getBound() {
+        return this.boundaries;
+    }
+    public Proprierty getState() {
+        return this.state;
+    }
+    public int getRadius() {
+        return this.radius;
+    }
+    public void setX(int x) {
+        this.positionX = x;
+    }
+    public void setY(int y) {
+        this.positionY = y;
     }
 }
 

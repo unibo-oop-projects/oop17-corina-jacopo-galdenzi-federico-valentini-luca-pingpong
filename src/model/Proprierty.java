@@ -19,7 +19,7 @@ public class Proprierty {
         return Collections.unmodifiableList(this.speed);
     }
     
-    private void setSpeed(int speedX, int speedY) {
+    public void setSpeed(int speedX, int speedY) {
         this.speed.set(0, speedX);
         this.speed.set(1, speedY);
     }

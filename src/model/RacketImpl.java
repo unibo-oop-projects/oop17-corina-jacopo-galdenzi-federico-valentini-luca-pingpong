@@ -32,4 +32,22 @@ public class RacketImpl implements Racket {
     public void released() {
         this.yMove = 0;
     }
+    
+    public int getX() {
+        return this.x;
+    }
+    public int getY() {
+        return this.y;
+    }
+    public int getWidth() {
+        return this.width;
+    }
+    public int getHeight() {
+        return this.height;
+    }
+    
+    public void setPoint(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
 }

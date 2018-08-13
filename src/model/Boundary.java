@@ -30,6 +30,6 @@ public class Boundary {
     }
     
     public int getYBoundLaneUp() {
-        return this.getYBoundLaneUp();
+        return this.yBoundLaneUp;
     }
 }
