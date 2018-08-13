@@ -10,6 +10,10 @@ import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import javax.swing.JButton;
 
@@ -68,7 +72,7 @@ public class GameController implements TimerObserver{
 	                        height = this.theView.getGameView().getHeight();
 	                        this.boundary = new Boundary(new Dimension(theView.getGameView().getWidth(),theView.getGameView().getHeight()));
 	                        this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100,(height*30)/100,this.boundary);
-				this.player2 = new RacketImpl((width*20)/100, (height*300)/100,(width*1)/100,(height*30)/100,this.boundary);
+				this.player2 = new RacketImpl((width*97)/100, (height*30)/100,(width*1)/100,(height*30)/100,this.boundary);
 				this.event = new MyKeyEvent();
 				this.theView.getGameView().addMovePlayerListener(event);
 			    theModel.resetScore();
@@ -171,12 +175,15 @@ public class GameController implements TimerObserver{
 	private void movePlayer(int key) {
 	    if(key == KeyEvent.VK_S) {
                     Point p = player1.move(-1);
-                    theView.getGameView().movePlayer(p);
+                    theView.getGameView().movePlayer(p,1);
             }else if(key == KeyEvent.VK_W) {
                     Point p = player1.move(1);
-                    theView.getGameView().movePlayer(p);
+                    theView.getGameView().movePlayer(p,1);
             }
-
+	    if(key == KeyEvent.VK_DOWN) {
+	        Point p = player2.move(-1);
+                theView.getGameView().movePlayer(p,2);
+	    }
 	}
 	/**
 	 * 
@@ -220,27 +227,34 @@ public class GameController implements TimerObserver{
 	
 	private class MyKeyEvent implements KeyListener {
 		PauseManager pm = new PauseManager();
-		@Override
-		public void keyPressed(java.awt.event.KeyEvent e) {
-			pm.invokePauseMenu(e.getKeyCode());
-			movePlayer(e.getKeyCode());
-		}
+		private final List<Character> pressed = new ArrayList<>();
+		public synchronized void keyPressed(KeyEvent e) {
+		    pm.invokePauseMenu(e.getKeyCode());
+		        pressed.add(e.getKeyChar());
+		        System.out.println(e.getKeyChar());
+		        if (pressed.size() > 1) {
+		            // More than one key is currently pressed.
+		            // Iterate over pressed to get the keys.
+		            for(int i=0;i<pressed.size();i++) {
+		                movePlayer(pressed.get(i));
+		            }
+		        }else {
+		            movePlayer(pressed.get(0));
+		        }
+		    }
 
-
 		@Override
-		public void keyReleased(java.awt.event.KeyEvent e) {
-			
+		public synchronized void keyReleased(KeyEvent e) {
+		    pressed.remove(e.getKeyChar());
 		}
 
 		@Override
 		public void keyTyped(java.awt.event.KeyEvent e) {
-			
 		}
 	}
 	
 	
 	private class OptionsManager {
-		
 		public void applyColorOptions() {
 			COLORSTRINGS s = theView.getOptionsView().changingColor();
 			Color c = theView.getOptionsView().getChoosenColor();
