@@ -1,12 +1,15 @@
 package controller;
 
 import java.awt.CardLayout;
+import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 import javax.swing.*;
+
+import model.Boundary;
 import model.GameModel;
 import model.Racket;
 import model.RacketImpl;
@@ -21,6 +24,7 @@ public class GameController implements TimerObserver{
 	private GameModel theModel;
 	private MyKeyEvent event;
 	private Racket player1;
+	private Boundary boundary;
 	
 	public GameController(Application theView) {
 		this.theView = theView;
@@ -33,6 +37,11 @@ public class GameController implements TimerObserver{
 		    theModel.resetScore();
 		    theModel.startMatch();
 			theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
+			this.boundary = new Boundary(new Dimension(theView.getGameView().getWidth(),theView.getGameView().getHeight()));
+			int width,height;
+			width = this.theView.getGameView().getWidth();
+			height = this.theView.getGameView().getHeight();
+			this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100,(height*30)/100,this.boundary);
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
 			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
@@ -44,12 +53,6 @@ public class GameController implements TimerObserver{
 		CardLayout cl = (CardLayout)(theView.getMainPane().getLayout());
 		theModel.savePreviousPanelName(oldPanel);
 		checkBarAndUpdateIt(newPanel);
-		if(newPanel.equals(theView.getGameView().getName())) {
-			int width,height;
-			width = this.theView.getGameView().getWidth();
-			height = this.theView.getGameView().getHeight();
-			this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100,(height*30)/100);
-		}
 	    cl.show(theView.getMainPane(),newPanel);
 	   System.out.println(newPanel);
 	}
