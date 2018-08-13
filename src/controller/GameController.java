@@ -67,7 +67,7 @@ public class GameController implements TimerObserver{
 	                        width = this.theView.getGameView().getWidth();
 	                        height = this.theView.getGameView().getHeight();
 	                        this.boundary = new Boundary(new Dimension(theView.getGameView().getWidth(),theView.getGameView().getHeight()));
-	                        this.player1 = new RacketImpl((width*20)/100, (height*300)/100,(width*1)/100,(height*30)/100,this.boundary);
+	                        this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100,(height*30)/100,this.boundary);
 				this.player2 = new RacketImpl((width*20)/100, (height*300)/100,(width*1)/100,(height*30)/100,this.boundary);
 				this.event = new MyKeyEvent();
 				this.theView.getGameView().addMovePlayerListener(event);

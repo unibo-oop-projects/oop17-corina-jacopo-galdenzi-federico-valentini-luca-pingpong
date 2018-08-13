@@ -13,7 +13,6 @@ public class CollisionShape implements Collision {
         this.racket = racket2;
         this.rackets = new ArrayList<>();
         this.rackets.add(racket2);
-        
     }
     /*public boolean checkRacketsCollision() {
         return (rackets.stream().anyMatch(racket -> this.ball.getX() - this.ball.getRadius() <= (racket.getX()) 
