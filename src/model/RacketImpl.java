@@ -16,11 +16,9 @@ public class RacketImpl implements Racket {
     	this.x = x;
     	this.y = y;
     	this.boundary = b;
-    	System.out.println(this.boundary.getYBoundLaneDown());
     }
     public Point move(int dir) {
         if (dir == -1) {        // up equivale al pulsante freccia in su
-        	System.out.println(this.y+this.height);
         	if(this.y+this.height +this.height/50 >= this.boundary.getYBoundLaneDown()) {
         		this.y = this.boundary.getYBoundLaneDown()-this.height;
         	}

@@ -24,6 +24,7 @@ public class GameController implements TimerObserver{
 	private GameModel theModel;
 	private MyKeyEvent event;
 	private Racket player1;
+	private Racket player2;
 	private Boundary boundary;
 	
 	public GameController(Application theView) {
@@ -42,6 +43,7 @@ public class GameController implements TimerObserver{
 			width = this.theView.getGameView().getWidth();
 			height = this.theView.getGameView().getHeight();
 			this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100,(height*30)/100,this.boundary);
+			this.player2 = new RacketImpl((width*20)/100, (height*300)/100,(width*1)/100,(height*30)/100,this.boundary);
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
 			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
@@ -82,10 +84,10 @@ public class GameController implements TimerObserver{
 
 	}
 	public void movePlayer(int key) {
-		if(key == KeyEvent.VK_DOWN) {
+		if(key == KeyEvent.VK_S) {
 			Point p = player1.move(-1);
 			theView.getGameView().movePlayer(p);
-		}else if(key == KeyEvent.VK_UP) {
+		}else if(key == KeyEvent.VK_W) {
 			Point p = player1.move(1);
 			theView.getGameView().movePlayer(p);
 		}

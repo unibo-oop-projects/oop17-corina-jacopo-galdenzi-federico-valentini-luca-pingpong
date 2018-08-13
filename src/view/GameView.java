@@ -21,7 +21,7 @@ public class GameView extends JPanel {
     private int height;
     private Rectangle racket1;
     private boolean start = true;
-    private Rectangle hitbox;
+    private Rectangle racket2;
     public GameView() {
 		this.add(time);
 		this.add(score);
@@ -37,10 +37,12 @@ public class GameView extends JPanel {
 				height = this.getHeight();
 	            racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*30)/100);
 	            start=false;
-	            this.hitbox = new Rectangle(0, height, width, height);
+	            this.racket2=DrawRect.drawRacket((width*97)/100,(height*30)/100,(width*1)/100 , (height*30)/100);
             }
             g2.setColor(Color.blue);
             g2.fill(racket1);
+            g2.setColor(Color.red);
+            g2.fill(racket2);
     }
 
 	public String getName() {
@@ -50,20 +52,6 @@ public class GameView extends JPanel {
 	        this.addKeyListener(l);
 	    }
     public void movePlayer(Point p) {
-            /*if(dir == -1) {
-                    if(this.hitbox.intersects(this.racket1)) {
-                    }else {
-                            p.setLocation(racket1.getX(), racket1.getY()+height/100);
-                            this.racket1.setLocation(p);
-                    }
-            }else {
-                    if(racket1.getY()-height/100 < 0) {
-                            //p.setLocation(racket1.getX(), 0);
-                    }else {
-                            p.setLocation(racket1.getX(), racket1.getY()-height/100);
-                            this.racket1.setLocation(p);
-                    }
-            }*/
         this.racket1.setLocation(p);
         repaint();
     }
