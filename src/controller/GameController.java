@@ -1,54 +1,118 @@
 package controller;
 
 import java.awt.CardLayout;
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.awt.event.ActionListener;
+import java.awt.event.ItemEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
-import javax.swing.*;
+import javax.swing.JButton;
+
+import model.BallAgent;
+import model.BallImpl;
 import model.GameModel;
+import model.MatchTimer;
+import model.OptionsValues;
 import model.Racket;
 import model.RacketImpl;
+import model.ScoreImpl;
 import model.TimerObserver;
 import resources.ResourcesManagement;
 import utilities.Utility;
-import view.Application;
-import view.BallView;
-import model.BallAgent;
-import model.BallImpl;
-
+import view.OptionsView.COLORSTRINGS;
+import view.OptionsView.IMAGESSTRINGS;
+import view.View;
+/**
+ * This class represents the game controller
+ * @author Jacopo Corina
+ *
+ */
 public class GameController implements TimerObserver{
-	private Application theView;
+	private View theView;
 	private GameModel theModel;
 	private BallImpl ballModel;
-        private boolean hasStopped;
-        private BallAgent ball;
+    private boolean hasStopped;
+    private BallAgent ball;
 	private MyKeyEvent event;
-	private RacketImpl player1;
-	
-	public GameController(Application theView) {
+	private Racket player1;
+	private OptionsValues options;
+	private OptionsManager optManager;
+	private int result;
+	public GameController(View theView) {
 		this.theView = theView;
-		this.theModel = new GameModel(this);
-		
-		
+		this.options = new OptionsValues();
+		this.optManager = new OptionsManager();
+		this.theModel = new GameModel(this,options.getTimerSeconds(),options.getMaxScore());
+		theView.getGameView().setOptionsValues(options);
 		theView.getStartView().addPlayButtonListener(e ->{
-			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
-			goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
-			this.event = new MyKeyEvent();
-			this.theView.getGameView().addMovePlayerListener(event);
 			
-		    theModel.resetScore();
-		    theModel.startMatch();
-		    this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(), this.theView.getGameView().getHeight()), 28);
-		    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1);
-                    ball.start();
-			theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
+			playSound(ResourcesManagement.getMenuButtonSoundPath());
+			if((result=theView.getGameView().showGameModeBox()) != -1) {
+				theModel.setPlayer1Name(theView.getGameView().showPlayerNameBox(1));
+				if(result == 0) {
+				  theModel.setPlayer2Name(theView.getGameView().showPlayerNameBox(2));
+				}
+				else {
+					theModel.setPlayer2Name(ScoreImpl.DEFAULT_P2_NAME);
+				}
+				this.player1 = new RacketImpl(this.theView.getGameView().getWidth()/100,(this.theView.getGameView().getHeight()*30)/100);
+				this.event = new MyKeyEvent();
+				this.theView.getGameView().addMovePlayerListener(event);
+			    theModel.resetScore();
+				this.ballModel = new BallImpl(new Dimension(800,600),28);
+			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1);
+			    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
+	            ball.start();
+				theModel.startMatch();
+				theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
+			}
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
-			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+			playSound(ResourcesManagement.getMenuButtonSoundPath());
+			theView.getStatisticsView().setColumnsName();
+			theView.getStatisticsView().fillTableModel();
+			theView.getStatisticsView().applyFilling();
 		    goToPanel(theView.getStartView().getName(),theView.getStatisticsView().getName());
 		});
+		theView.getStartView().addOptionsButtonListener(e ->{
+			playSound(ResourcesManagement.getMenuButtonSoundPath());
+			goToPanel(theView.getStartView().getName(),theView.getOptionsView().getName());
+		});
+		theView.getOptionsView().addColorChangeListener(e ->{
+			optManager.applyColorOptions();
+		});
+		theView.getOptionsView().addSoundStateChangeListener(e ->{
+			optManager.applySoundOptions();
+		});
+		theView.getOptionsView().addImageChangeListener(e ->{
+			optManager.applyImagesOptions();
+		});
+		theView.getOptionsView().addMaxScoreSwitchChangeListener(e ->{
+			if(e.getStateChange() == ItemEvent.SELECTED) {
+				theView.getOptionsView().enableScoreSpinner();
+				theView.getOptionsView().disableTimeSpinner();
+				optManager.applyMatchOptions(theView.getOptionsView().getMaxScoreValue(),MatchTimer.DURATION_INFINITY);
+			}
+		});
+		theView.getOptionsView().addMaxScoreValueChangeListener(e ->{
+			optManager.applyMatchOptions(theView.getOptionsView().getMaxScoreValue(),MatchTimer.DURATION_INFINITY);
+		});
+		theView.getOptionsView().addTimerSwitchChangeListener(e ->{
+			if(e.getStateChange() == ItemEvent.SELECTED) {
+				theView.getOptionsView().enableTimeSpinner();
+				theView.getOptionsView().disableScoreSpinner();
+				optManager.applyMatchOptions(ScoreImpl.NOT_SET_MAX, theView.getOptionsView().getTimerValue());
+			}
+		});
+		theView.getOptionsView().addTimerValueChangeListener(e ->{
+			optManager.applyMatchOptions(ScoreImpl.NOT_SET_MAX, theView.getOptionsView().getTimerValue());
+		});
+	
+		
 		
 		
 	}
@@ -57,11 +121,7 @@ public class GameController implements TimerObserver{
 		CardLayout cl = (CardLayout)(theView.getMainPane().getLayout());
 		theModel.savePreviousPanelName(oldPanel);
 		checkBarAndUpdateIt(newPanel);
-		if(newPanel.equals(theView.getGameView().getName())) {
-			this.player1 = new RacketImpl(this.theView.getGameView().getWidth()/100,(this.theView.getGameView().getHeight()*30)/100);
-		}
 	    cl.show(theView.getMainPane(),newPanel);
-	   System.out.println(newPanel);
 	}
 	private void goToPanel(String newPanel) {
 		CardLayout cl = (CardLayout)(theView.getMainPane().getLayout());
@@ -69,7 +129,9 @@ public class GameController implements TimerObserver{
 	    cl.show(theView.getMainPane(),newPanel);
 	}
 	private void checkBarAndUpdateIt(String newPanel) {
-		if(newPanel.equals(theView.getStartView().getName()) || newPanel.equals(theView.getGameView().getName())) {
+		if(newPanel.equals(theView.getStartView().getName())
+		   || newPanel.equals(theView.getGameView().getName())
+		   || newPanel.equals(theView.getPauseView().getName())) {
 			theView.getMenuBar().setVisible(false);
 		}
 		else {	
@@ -79,47 +141,158 @@ public class GameController implements TimerObserver{
 				    }
 				b.addActionListener(e ->{
 					String s = 	theModel.getPreviousPanelName();
-					System.out.println("il precedente e' :"+s);
+					if(newPanel.equals(theView.getStatisticsView().getName())) {
+						theView.getStatisticsView().removeTable();
+					}
+					//System.out.println("il precedente e' :"+s);
+					playSound(ResourcesManagement.getMenuButtonSoundPath());
 					this.goToPanel(s);
 				});	
-				theView.getMenuBar().setVisible(true);;
+				theView.getMenuBar().setVisible(true);
 			
 			
 		}
 
 	}
-
-	public void movePlayer(int key) {
+	@Override
+	public void update(long remainingTime) {
+		theView.getGameView().showRemainingTime((int)(remainingTime/Utility.MSEC_CONST));
+	}
+	
+	private void movePlayer(int key) {
 		if(key == KeyEvent.VK_DOWN) {
 			theView.getGameView().movePlayer(-1);
 			
 		}else if(key == KeyEvent.VK_UP) {
 			theView.getGameView().movePlayer(1);
 		}
-		player1.setPoint((int)theView.getGameView().getRacket1().getMinX(), (int)theView.getGameView().getRacket1().getMinY());
+
 	}
-	@Override
-	public void update(long remainingTime) {
-		theView.getGameView().showRemainingTime((int)(remainingTime/Utility.MSEC_CONST));
+	/**
+	 * 
+	 * @author Jacopo Corina
+	 *
+	 */
+	private class PauseManager{
+		private PauseManager() {
+			theView.getPauseView().addQuitButtonListener(e ->{
+				playSound(ResourcesManagement.getMenuButtonSoundPath());
+				quit();
+			});
+			theView.getPauseView().addResumeButtonListener(e ->{
+				playSound(ResourcesManagement.getMenuButtonSoundPath());
+				resume();
+			});
+		}
+		private void quit() {
+			ball.stopAgent();
+			theModel.resetMatchTimer();
+			goToPanel(theView.getStartView().getName());
+		}
+		private void pause() {
+			ball.pauseAgent();
+			theModel.pauseMatchTimer();
+			goToPanel(theView.getPauseView().getName());
+		}
+		private void resume() {
+			goToPanel(theView.getGameView().getName());
+			ball.resumeAgent();	
+			theModel.resumeMatchTimer();
+		}
+		public void invokePauseMenu(int key) {
+			if(key == KeyEvent.VK_ESCAPE) {
+				if(!ball.hasStopped()) {
+					pause();
+				}
+			}
+		}
 	}
-	public class MyKeyEvent implements KeyListener {
+	
+	private class MyKeyEvent implements KeyListener {
+		PauseManager pm = new PauseManager();
 		@Override
 		public void keyPressed(java.awt.event.KeyEvent e) {
+			pm.invokePauseMenu(e.getKeyCode());
 			movePlayer(e.getKeyCode());
-			/*if(e.getKeyCode() == java.awt.event.KeyEvent.VK_UP){
-		    }
-		    if(e.getKeyCode() == java.awt.event.KeyEvent.VK_DOWN){ 
-		    }*/
 		}
+
 
 		@Override
 		public void keyReleased(java.awt.event.KeyEvent e) {
-			System.out.println("released");
+			
 		}
 
 		@Override
 		public void keyTyped(java.awt.event.KeyEvent e) {
-			System.out.println("typed");
+			
 		}
 	}
+	
+	
+	private class OptionsManager {
+		
+		public void applyColorOptions() {
+			COLORSTRINGS s = theView.getOptionsView().changingColor();
+			Color c = theView.getOptionsView().getChoosenColor();
+			if(COLORSTRINGS.BallColor.equals(s)){
+				options.setBallColor(c);
+			}else if(COLORSTRINGS.Player1Color.equals(s)){
+				options.setRacket1Color(c);
+			}
+			else if(COLORSTRINGS.Player2Color.equals(s)) {
+				options.setRacket2Color(c);
+			}
+			else if(COLORSTRINGS.BackgroundColor.equals(s)) {
+				options.setBackgroundColor(c);
+			}
+			theView.getGameView().setOptionsValues(options);
+		}
+		public void applyImagesOptions() {
+			IMAGESSTRINGS s = theView.getOptionsView().changingImage();
+			Image m = null;
+			if(IMAGESSTRINGS.BeachBall.equals(s)) {
+				m = getImage(ResourcesManagement.getBeachBallImagePath());
+			}else if(IMAGESSTRINGS.PoolBall.equals(s)){
+				m = getImage(ResourcesManagement.getPoolBallImagePath());
+			}
+			else if(IMAGESSTRINGS.TennisBall.equals(s)) {
+				m = getImage(ResourcesManagement.getTennisBallImagePath());
+			}
+			else {
+				m = null;
+			}
+			options.setBallImage(m);
+			theView.getGameView().setOptionsValues(options);
+		}
+		public void applySoundOptions() {
+			options.setSoundEnabled(theView.getOptionsView().isSoundEnabled());
+			theView.getGameView().setOptionsValues(options);
+		}
+		public void applyMatchOptions(int score,int time) {
+			options.setMaxScore(score);
+			options.setTimerSeconds(time);
+			theModel.setMaximumScore(score);
+			if(score == ScoreImpl.NOT_SET_MAX) {
+				theModel.setTimerObserver(GameController.this);
+			}
+			else {
+				theModel.setTimerObserver(null);
+			}
+			theModel.setTimerValue(time);
+			theView.getGameView().setOptionsValues(options);
+			
+			
+			
+		}
+		private Image getImage(String path) {
+			return Toolkit.getDefaultToolkit().getImage(path);
+		}
+	}
+	
+	private void playSound(String path) {
+		if(options.isSoundEnabled()) {
+			ResourcesManagement.playSound(path);
+		}
+	}
+
 }

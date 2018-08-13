@@ -3,29 +3,37 @@ package model;
 import java.util.Optional;
 
 import memento.MementoPanelChange;
+import resources.ResourcesManagement;
 import utilities.Utility;
 
 
 public class GameModel {
 	private MementoPanelChange memento;
 	private model.Timer timer;
+	private int timerValue;
 	private Score score;
 	private Optional<TimerObserver> obs;
-	public GameModel() {
+	public GameModel(TimerObserver obs,int timerValue,int maxScore) {
 		this.memento = new MementoPanelChange();
-		this.obs = Optional.empty();
-		score = new ScoreImpl();
+		setTimerObserver(obs);
+		setTimerValue(timerValue);
+		setMaximumScore(maxScore);
 	}
-	public GameModel(TimerObserver obs) {
-		this();
-		this.obs = Optional.of(obs);
+	public void setTimerValue(int timerValue) {
+		this.timerValue = timerValue;
 	}
-	public GameModel(int max) {
-		this();
+	public void setTimerObserver(TimerObserver obs) {
+		this.obs = Optional.ofNullable(obs);
+	}
+	public void setMaximumScore(int max) {
 		score = new ScoreImpl(max);
-		
 	}
-	
+	public void setPlayer1Name(String s) {
+		score.setPlayer1Name(s);
+	}
+	public void setPlayer2Name(String s) {
+		score.setPlayer2Name(s);
+	}
 	public void savePreviousPanelName(String panelName) {
 		memento.savePanelName(new String(panelName));
 	}
@@ -43,65 +51,32 @@ public class GameModel {
 	}
 	public void startMatch() {
 		if(obs.isPresent()) {
-			startMatchTimer(5);
-			score.addScorePlayer1();
+			startMatchTimer(timerValue);
 			score.addScorePlayer1();
 			score.addScorePlayer2();
+			score.addScorePlayer2();
 		}
+		ResourcesManagement.saveScore(score);
+		
 	}
 	public void startMatchTimer(int seconds) {
-		timer = new TimerImpl(Utility.MSEC_CONST,Utility.MSEC_CONST*seconds,obs.get());
-		timer.start();	
-		/*Timer t = new Timer();
-		t.schedule(new TimerTask() {
-			
-			@Override
-			public void run() {
-				timer.pause();
-				try {
-					Thread.sleep(5000);
-				} catch (InterruptedException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-				timer.resume();
-			}
-		}, 3000);*/
+			timer = new MatchTimer(Utility.MSEC_CONST,Utility.MSEC_CONST*seconds,obs.get());
+			timer.start();		
 	}
-	/*public void startMatchTimer(int seconds) {
-		if(timerThread== null || !timerThread.isAlive()) {
-			if(timerThread== null ) {
-				System.out.println("era null");
-			}else if(!timerThread.isAlive()) {
-				System.out.println("non era vivo");
-			}
-			timerThread = new MatchTimer(seconds);
-			timerThread.start();
-			if(i==0) {
-				i=1;
-				Timer t = new Timer();
-				t.schedule(new TimerTask() {
-					
-					@Override
-					public void run() {
-						pauseMatchTimer();
-						
-					}
-				}, 3000);
-			}
-			
-			
-		}
-		else {
-			System.out.println("svegliati");
-			timerThread.notify();
-		}
-	}*/
 	public void pauseMatchTimer() {
-		timer.pause();
+		if(timer!=null) {
+			timer.pause();
+		}
 	}
 	public void resumeMatchTimer() {
-		timer.resume();
+		if(timer!=null) {
+			timer.resume();
+		}
+	}
+	public void resetMatchTimer() {
+		if(timer!=null) {
+			timer.cancel();
+		}
 	}
 	
 		

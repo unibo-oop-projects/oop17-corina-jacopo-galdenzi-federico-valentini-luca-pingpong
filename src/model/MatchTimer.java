@@ -2,12 +2,12 @@ package model;
 
 import java.util.Optional;
 
-public class TimerImpl extends Timer implements ObservableTimer{
+public class MatchTimer extends Timer implements ObservableTimer{
 	private Optional<TimerObserver> observer = Optional.empty();
-	public TimerImpl(long a,long b) {
+	public MatchTimer(long a,long b) {
 		super(a,b);
 	}
-	public TimerImpl(long a,long b,TimerObserver obs) {
+	public MatchTimer(long a,long b,TimerObserver obs) {
 		super(a,b);
 		addObserver(obs);
 	}
@@ -18,7 +18,6 @@ public class TimerImpl extends Timer implements ObservableTimer{
 
 	@Override
 	protected void onFinish() {
-		// TODO Auto-generated method stub
 		
 	}
 	@Override

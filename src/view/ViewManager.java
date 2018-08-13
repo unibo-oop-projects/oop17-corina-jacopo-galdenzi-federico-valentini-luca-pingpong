@@ -1,28 +1,26 @@
 package view;
 import java.awt.*;
-import java.io.*;
 import javax.swing.*;
 import controller.GameController;
-
-public class Application {
-
-	/**
-	 * 
-	 */
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
+public class ViewManager implements View {
 	
 	@SuppressWarnings("unused")
 	private static final long serialVersionUID = 2936225451510853838L;
 	private static final double WIDTH_PERC = 1;
-        private static final double HEIGHT_PERC = 1;
+    private static final double HEIGHT_PERC = 0.9;
 	private JFrame mainFrame;
 	private StartView startView;
 	private GameView gameView;
-    
-
 	private StatisticsView statisticsView;
-	public Application() {
+	private OptionsView optionsView;
+	private PauseView pauseView;
+	public ViewManager() {
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-                System.out.println("PARTITO.");
 		mainFrame = new JFrame("PingPongGame");
 		mainFrame.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
 		mainFrame.setLocationRelativeTo(null);
@@ -31,7 +29,6 @@ public class Application {
 		JMenuBar bar = new JMenuBar();
 		bar.add(new JButton("Go back"));
 		bar.setVisible(false);
-		//bar.getMenu(0).add(new JMenuItem("Go back",new ImageIcon("/home/jacopo/Scaricati/go-back-left-arrow.png")));
 		mainFrame.setJMenuBar(bar);
 		JPanel mainPane = this.getMainPane();
 		mainPane.setLayout(new CardLayout());
@@ -44,35 +41,17 @@ public class Application {
 		statisticsView = new StatisticsView();
 		statisticsView.setName("STATISTICSVIEW");
 		mainPane.add(statisticsView,statisticsView.getName());
-		//mainPane.add(, "OPTIONSVIEW");
+		pauseView = new PauseView();
+		pauseView.setName("PAUSEVIEW");
+		mainPane.add(pauseView,pauseView.getName());
+		optionsView = new OptionsView();
+		optionsView.setName("OPTIONSVIEW");
+		mainPane.add(optionsView,optionsView.getName());
 		new GameController(this);
-	//	controllerGame.changePanel("STARTVIEW","STARTVIEW");
-	
-
-		
-		
-		/*JLabel label = new JLabel("The quick brown fox jumps over the lazy dog. 0123456789");
-		JButton playButton =  new JButton("Start the match");
-		JButton optionsButton = new JButton("Game Options");
-		JButton creditsButton = new JButton("Credits");
-		Font appFont = fontLoader("/home/jacopo/Scrivania/Campton-LightDEMO.ttf");
-		if(appFont!=null) {
-			label.setFont(appFont);
-			playButton.setFont(appFont);
-			optionsButton.setFont(appFont);
-			creditsButton.setFont(appFont);
-		}
-		mainPane.add(label, BorderLayout.NORTH);
-		mainPane.add(playButton,BorderLayout.WEST);
-		mainPane.add(optionsButton,BorderLayout.EAST);
-		mainPane.add(creditsButton,BorderLayout.SOUTH);
-		//mainFrame.getContentPane().setBackground(new Color(105,105,105));*/
-		//mainFrame.add(mainPane);
-	
 		mainFrame.setVisible(true);
 	}
 	public static void main(String[] args) {
-		new Application();
+		new ViewManager();
 		
 	}
 	 public JPanel getMainPane() {
@@ -89,6 +68,12 @@ public class Application {
     }
     public StatisticsView getStatisticsView() {
         return statisticsView;
+    }
+    public PauseView getPauseView() {
+    	return pauseView;
+    }
+    public OptionsView getOptionsView() {
+    	return optionsView;
     }
 	 
 

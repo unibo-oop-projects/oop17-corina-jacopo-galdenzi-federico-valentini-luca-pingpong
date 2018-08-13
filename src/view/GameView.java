@@ -5,14 +5,23 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-
 import javax.swing.*;
-
 import controller.GameController;
+import model.OptionsValues;
+import model.ScoreImpl;
+import resources.ResourcesManagement;
+import utilities.ImageTool;
 import utilities.Utility;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
 public class GameView extends JPanel {
 
     private static final long serialVersionUID = 1L;
@@ -24,13 +33,18 @@ public class GameView extends JPanel {
     private BallView ball;
     private boolean start = true;
     private Rectangle hitbox;
+    private OptionsValues opt;
+    private double angle = 0.0;
+
     public GameView() {
 		this.add(time);
 		this.add(score);
 		this.ball = new BallView(this);
 	}
+    
 	@Override
 	public void paintComponent(Graphics g) {
+		
             this.setFocusable(true);
             this.requestFocus();
             Graphics2D g2 = (Graphics2D) g;
@@ -39,18 +53,32 @@ public class GameView extends JPanel {
 				width = this.getWidth();
 				height = this.getHeight();
 	            racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*30)/100);
-	            start=false;
 	            this.hitbox = new Rectangle(0, height, width, height);
-	            this.ball.drawBall((width/2) - (28 / 2), (height/2) - (28 / 2), 28);
+	            start=false;	         
             }
-            g2.setColor(Color.blue);
+            
+            setBackground(opt.getBackgroundColor());
+            g2.setColor(opt.getRacket1Color());
             g2.fill(racket1);
-            g2.fill(this.ball.getInstance());
+            if(opt.getBallImage() == null) {
+                g2.setColor(opt.getBallColor());
+                g2.fill(this.ball.getInstance());
+            }
+            else {
+            	angle = ((angle+30.0)%360);
+                java.awt.Image m = ImageTool.rotate(opt.getBallImage(),angle);
+                AffineTransform t = new AffineTransform();
+                t.translate(this.ball.getInstance().getX(), this.ball.getInstance().getY());
+                t.scale(1, 1);
+                g2.drawImage(m, t, null);
+            }   
+            if(opt.getMaxScore() == ScoreImpl.NOT_SET_MAX) {
+            	time.setVisible(true);
+            }
+            else {
+            	time.setVisible(false);
+            }
     }
-
-	public String getName() {
-		return "GAMEVIEW";
-	}
 	public void addMovePlayerListener(KeyListener l) {
 	        this.addKeyListener(l);
 	    }
@@ -84,11 +112,43 @@ public class GameView extends JPanel {
 	}
 	public void moveBall() {
 	    repaint();
-        }
+    }
 	public BallView getBall() {
 	    return this.ball;
 	}
-	
+
+	public void setOptionsValues(OptionsValues opt) {
+		this.opt = opt;
+	}
+	public int showGameModeBox() {
+		MessageBoxGameMode myPanel = new MessageBoxGameMode();
+		 int result = JOptionPane.showConfirmDialog(null, myPanel, 
+	               "Choose game mode", JOptionPane.OK_CANCEL_OPTION);
+		 if(result == JOptionPane.OK_OPTION) {
+			 return myPanel.getSelected();
+		 }
+		 else {
+			 return -1;
+		 }
+	}
+	public String showPlayerNameBox(int playerNumber) {
+		String name = JOptionPane.showInputDialog("Choose Player "+playerNumber+" name:");
+		if(name == null || name.equals("")) {
+			if(playerNumber == 1) {
+				name = ScoreImpl.DEFAULT_P1_NAME;
+			}
+			else if(playerNumber == 2) {
+				name = ScoreImpl.DEFAULT_P2_NAME;
+			}
+			else {
+				name = "";
+			}
+			
+		}
+		return name;
+		
+	}
+
 }
 
 

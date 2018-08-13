@@ -14,6 +14,7 @@ public class BallImpl{
     public BallImpl (Dimension sizeWindow, int radius) {
         boundaries = new Boundary(sizeWindow);
         this.state = new Proprierty(-30,30);
+
         this.directionBall = Direction.LEFT;
         this.hasScore = false;
         this.radius = radius;
@@ -77,8 +78,8 @@ public class BallImpl{
         }
        
     }
-    
-    public boolean getHasScore() {
+
+    public boolean hasScore() {
         return this.hasScore;
     }
     public int getX() {

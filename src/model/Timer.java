@@ -6,6 +6,8 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+import utilities.Utility;
+
 /**
  * 
  * A abstract timer utility class, that supports pause and resume.
@@ -57,11 +59,14 @@ public abstract class Timer {
 			@Override
 			public void run() {
 				onTick();
-				elapsedTime += Timer.this.interval;
-				if (duration > 0) {
-					if(elapsedTime > duration){
+				if (duration >= 0 && isRunning) {
+					if(elapsedTime >= duration){
 						onFinish();
 						future.cancel(false);
+					}
+					else {
+						elapsedTime += Timer.this.interval;
+						
 					}
 				}
 			}
@@ -73,8 +78,8 @@ public abstract class Timer {
 	 */
 	public void pause() {
 		if(!isRunning) return;
-		future.cancel(false);
 		isRunning = false;
+		future.cancel(false);
 	}
 
 	

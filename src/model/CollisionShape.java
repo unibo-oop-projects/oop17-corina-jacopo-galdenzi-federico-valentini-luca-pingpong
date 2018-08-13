@@ -4,15 +4,15 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class CollisionShape implements Collision {
-    private RacketImpl racket;
-    private List<RacketImpl> rackets;
+    private Racket racket;
+    private List<Racket> rackets;
     private BallImpl ball;
     
-    public CollisionShape(BallImpl ball, RacketImpl racket) {
+    public CollisionShape(BallImpl ball, Racket racket2) {
         this.ball = ball;
-        this.racket = racket;
+        this.racket = racket2;
         this.rackets = new ArrayList<>();
-        this.rackets.add(racket);
+        this.rackets.add(racket2);
         
     }
     public boolean checkRacketsCollision() {
