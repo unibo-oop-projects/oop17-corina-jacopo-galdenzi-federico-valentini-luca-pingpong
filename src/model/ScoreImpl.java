@@ -14,7 +14,13 @@ public class ScoreImpl implements Score{
 	private int score1;
 	private int score2;
 	private int max;
-	
+	public ScoreImpl(ScoreImpl s) {
+	    this.player1Name = new String(s.getPlayer1Name());
+	    this.player2Name = new String(s.getPlayer2Name());
+	    this.score1 = s.getScore1();
+	    this.score2 = s.getScore2();
+	    this.max = s.getMaximumScore();
+	}
 	public ScoreImpl() {
 		max = NOT_SET_MAX;
 		player1Name = DEFAULT_P1_NAME;
@@ -103,6 +109,9 @@ public class ScoreImpl implements Score{
 	}
 	public String getPlayer2Name() {
 		return player2Name;
+	}
+	private int getMaximumScore() {
+	    return this.max;
 	}
 
 }

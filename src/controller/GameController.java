@@ -12,17 +12,20 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
 import model.BallAgent;
 import model.BallImpl;
 import model.Boundary;
+import model.ExpiringTimerObserver;
 import model.GameModel;
 import model.MatchTimer;
 import model.OptionsValues;
@@ -42,7 +45,7 @@ import resources.ResourcesManagement;
  *
  */
 //commento di luca, aggiungere nel metodo costruttore di gameview le proprieta' della racchetta da disegnare
-public class GameController implements TimerObserver,ScoreUpdateObserver{
+public class GameController implements TimerObserver,ExpiringTimerObserver,ScoreUpdateObserver{
 	private View theView;
 	private GameModel theModel;
 	private BallImpl ballModel;
@@ -60,7 +63,7 @@ public class GameController implements TimerObserver,ScoreUpdateObserver{
 		this.theView = theView;
 		this.options = new OptionsValues();
 		this.optManager = new OptionsManager();
-		this.theModel = new GameModel(this,options.getTimerSeconds(),options.getMaxScore());
+		this.theModel = new GameModel(this,this,options.getTimerSeconds(),options.getMaxScore());
 		theView.getGameView().setOptionsValues(options);
 		pm = new PauseManager();
 		theView.getStartView().addPlayButtonListener(e ->{
@@ -171,21 +174,20 @@ public class GameController implements TimerObserver,ScoreUpdateObserver{
 				theView.getMenuBar().setVisible(true);
 		}
 	}
-	@Override
-	public void update(long remainingTime) {
-		theView.getGameView().showRemainingTime((int)(remainingTime/Utility.MSEC_CONST));
-	}
+	
+	
 	private void manageKey(int key) {
 	    movePlayer(key);
 	    pauseGame(key);
 	    
 	}
 	private void pauseGame(int key) {
-	    if(key == KeyEvent.VK_ESCAPE || key == KeyEvent.VK_ENTER) {
-	       pm.invokePauseMenu();
-	    }
-	}
-	private void movePlayer(int key) {
+        if(key == KeyEvent.VK_ESCAPE || key == KeyEvent.VK_ENTER) {
+            pm.invokePauseMenu();
+        }
+    }
+
+    private void movePlayer(int key) {
 	    Point p;
 	    switch (key) {
             case KeyEvent.VK_S:
@@ -250,19 +252,25 @@ public class GameController implements TimerObserver,ScoreUpdateObserver{
 	private class MyKeyEvent extends KeyAdapter {
 		private Set<Integer> l = new HashSet<Integer>();
 		public synchronized void keyPressed(KeyEvent e){
-    		    l.add(e.getKeyCode());
-                        Iterator<Integer> it = l.iterator();
+    		   l.add(e.getKeyCode());
+                   Iterator<Integer> it = l.iterator();
     		    while(it.hasNext()) {
-    		        manageKey(it.next());
+    		        int el = it.next();
+    		        if(el != KeyEvent.VK_ESCAPE && el!=KeyEvent.VK_ENTER)
+    		            manageKey(el);
     		    }
+    		
 		}
 		@Override
 		public synchronized void keyReleased(KeyEvent e) {
 		    l.remove(e.getKeyCode());
+                    manageKey(e.getKeyCode());
+		   
 		}
 
 		@Override
 		public void keyTyped(java.awt.event.KeyEvent e) {
+		
 		}
 	}
 	
@@ -311,9 +319,11 @@ public class GameController implements TimerObserver,ScoreUpdateObserver{
 			theModel.setMaximumScore(score);
 			if(score == ScoreImpl.NOT_SET_MAX) {
 				theModel.setTimerObserver(GameController.this);
+				theModel.setExpiringTimerObserver(GameController.this);
 			}
 			else {
 				theModel.setTimerObserver(null);
+				theModel.setExpiringTimerObserver(null);
 			}
 			theModel.setTimerValue(time);
 			theView.getGameView().setOptionsValues(options);
@@ -333,7 +343,7 @@ public class GameController implements TimerObserver,ScoreUpdateObserver{
 	}
 
     @Override
-    public void updateScore(int playerNumber) {
+    public void executeOnScoreUpdate(int playerNumber) {
         if(playerNumber == 1) {
             theModel.addScorePlayer1();
         }
@@ -341,6 +351,24 @@ public class GameController implements TimerObserver,ScoreUpdateObserver{
             theModel.addScorePlayer2();
         }
         theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
+        if(theModel.getWinnerScoreMode() >= 0) {
+            gameLoopEnd();
+        }
+    }
+    @Override
+    public void executeOnTimerUpdate(long remainingTime) {
+            theView.getGameView().showRemainingTime((int)(remainingTime/Utility.MSEC_CONST));
+    }
+    @Override
+    public void executeOnTimerExpiration() {
+        gameLoopEnd();
+        JOptionPane.showMessageDialog(null, theModel.getWinnerTimerMode());
+        
+    }
+    private void gameLoopEnd() {
+        ball.stopAgent();
+        ResourcesManagement.saveScore(theModel.getScore());
+        goToPanel(theView.getStartView().getName());
     }
 
 }

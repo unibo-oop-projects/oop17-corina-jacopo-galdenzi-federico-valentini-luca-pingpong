@@ -1,6 +1,6 @@
 package model;
 
 public interface ObservableTimer{
-	public void addObserver(TimerObserver observer);
-	public void notifyObservers();
+	public void addTimerObserver(TimerObserver observer);
+	public void notifyTimerObservers();
 }

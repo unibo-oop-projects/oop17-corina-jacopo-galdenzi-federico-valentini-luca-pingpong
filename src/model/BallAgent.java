@@ -74,7 +74,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate{
 
     @Override
     public void notifyScoreUpdate(int playerNumber) {
-        obs.updateScore(playerNumber);
+        obs.executeOnScoreUpdate(playerNumber);
     }
 	
 }
