@@ -12,19 +12,19 @@ public class BallAgent extends Thread implements ObservableScoreUpdate{
     private boolean stopped;
     private BallImpl ballModel;
     private BallView ballView;
-    private RacketImpl racket;
     private ScoreUpdateObserver obs;
     private List<Collision> collisionList;
 
     
-    public BallAgent(BallImpl ballModel, BallView ballView,Racket racket,ScoreUpdateObserver obs) {
+    public BallAgent(BallImpl ballModel, BallView ballView,Racket racketOne, Racket racketTwo,ScoreUpdateObserver obs) {
         collisionList = new ArrayList<>();
         collisionList.add(new CollisionBorder(ballModel));
-        collisionList.add(new CollisionShape(ballModel,racket));
+        collisionList.add(new CollisionShape(ballModel,racketOne,racketTwo));
         this.ballModel = ballModel;
         this.ballView = ballView;
         this.stopped = false;
         this.obs = obs;
+        System.out.println(racketTwo.getXUp());
     }
    
 	public void pauseAgent() {
@@ -61,7 +61,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate{
                 //stopped = true; 
             }
             try {
-                Thread.sleep(500);
+                Thread.sleep(70);
             } catch(Exception ex) {}
 
         }

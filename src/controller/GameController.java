@@ -87,7 +87,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 				//this.theView.getGameView().addMovePlayerListener(event2);
 			    theModel.resetScore();
 				this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),28);
-			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1,this);
+			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1,player2,this);
 			    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 	                    ball.start();
 				theModel.startMatch();

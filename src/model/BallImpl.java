@@ -20,15 +20,16 @@ public class BallImpl{
     
     public BallImpl (Dimension sizeWindow, int radius) {
         boundaries = new Boundary(sizeWindow);
-        this.state = new Proprierty(200,15);
-
+        this.state = new Proprierty(5,5);
         this.directionXBall = Direction.LEFT;
-        this.directionYBall = Direction.DOWN;
+        this.directionYBall = Direction.UP;
         this.hasScore = false;
         this.radius = radius;
-        this.positionX = (int) (boundaries.getXBoundLaneRight() / 2) - (radius / 2);
+        //this.positionX = (int) (boundaries.getXBoundLaneRight() / 2) - (radius / 2);
+        this.positionX = 1319-100;
+        this.positionY = 240;
         this.originalPositionX = this.positionX;
-        this.positionY = (int) (boundaries.getYBoundLaneDown() / 2) - (radius / 2);
+        //this.positionY = (int) (boundaries.getYBoundLaneDown() / 2) - (radius / 2);
         this.originalPositionY = this.positionY ;
         actualSpeed = getSpeedWithSigns();
         newPointTo = -1;
