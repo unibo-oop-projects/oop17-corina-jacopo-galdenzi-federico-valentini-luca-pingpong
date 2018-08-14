@@ -12,6 +12,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
@@ -173,17 +174,27 @@ public class GameController implements TimerObserver{
 	}
 	
 	private void movePlayer(int key) {
-	    if(key == KeyEvent.VK_S) {
-                    Point p = player1.move(-1);
-                    theView.getGameView().movePlayer(p,1);
-            }else if(key == KeyEvent.VK_W) {
-                    Point p = player1.move(1);
-                    theView.getGameView().movePlayer(p,1);
-            }
-	    if(key == KeyEvent.VK_DOWN) {
-	        Point p = player2.move(-1);
+	    Point p;
+	    switch (key) {
+            case KeyEvent.VK_S:
+                p = player1.move(-1);
+                theView.getGameView().movePlayer(p,1);
+                break;
+            case KeyEvent.VK_W:
+                p = player1.move(1);
+                theView.getGameView().movePlayer(p,1);
+                break;
+            case KeyEvent.VK_DOWN:
+                p = player2.move(-1);
                 theView.getGameView().movePlayer(p,2);
-	    }
+                break;
+            case KeyEvent.VK_UP:
+                p = player2.move(1);
+                theView.getGameView().movePlayer(p,2);
+                break;
+            default:
+                break;
+            }
 	}
 	/**
 	 * 
@@ -226,26 +237,18 @@ public class GameController implements TimerObserver{
 	}
 	
 	private class MyKeyEvent implements KeyListener {
-		PauseManager pm = new PauseManager();
-		private final List<Character> pressed = new ArrayList<>();
-		public synchronized void keyPressed(KeyEvent e) {
-		    pm.invokePauseMenu(e.getKeyCode());
-		        pressed.add(e.getKeyChar());
-		        System.out.println(e.getKeyChar());
-		        if (pressed.size() > 1) {
-		            // More than one key is currently pressed.
-		            // Iterate over pressed to get the keys.
-		            for(int i=0;i<pressed.size();i++) {
-		                movePlayer(pressed.get(i));
-		            }
-		        }else {
-		            movePlayer(pressed.get(0));
-		        }
+		private PauseManager pm = new PauseManager();
+		private Set<Integer> l = new HashSet<Integer>();
+		public synchronized void keyPressed(KeyEvent e){
+		    l.add(e.getKeyCode());
+                    Iterator<Integer> it = l.iterator();
+		    while(it.hasNext()) {
+		        movePlayer(it.next());
 		    }
-
+		}
 		@Override
 		public synchronized void keyReleased(KeyEvent e) {
-		    pressed.remove(e.getKeyChar());
+		    l.remove(e.getKeyCode());
 		}
 
 		@Override
