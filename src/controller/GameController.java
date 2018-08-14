@@ -55,12 +55,14 @@ public class GameController implements TimerObserver,ScoreUpdateObserver{
 	private OptionsManager optManager;
 	private int result;
 	private Boundary boundary;
+	private PauseManager pm;
 	public GameController(View theView) {
 		this.theView = theView;
 		this.options = new OptionsValues();
 		this.optManager = new OptionsManager();
 		this.theModel = new GameModel(this,options.getTimerSeconds(),options.getMaxScore());
 		theView.getGameView().setOptionsValues(options);
+		pm = new PauseManager();
 		theView.getStartView().addPlayButtonListener(e ->{
 			playSound(ResourcesManagement.getMenuButtonSoundPath());
 			if((result=theView.getGameView().showGameModeBox()) != -1) {
@@ -173,7 +175,16 @@ public class GameController implements TimerObserver,ScoreUpdateObserver{
 	public void update(long remainingTime) {
 		theView.getGameView().showRemainingTime((int)(remainingTime/Utility.MSEC_CONST));
 	}
-	
+	private void manageKey(int key) {
+	    movePlayer(key);
+	    pauseGame(key);
+	    
+	}
+	private void pauseGame(int key) {
+	    if(key == KeyEvent.VK_ESCAPE || key == KeyEvent.VK_ENTER) {
+	       pm.invokePauseMenu();
+	    }
+	}
 	private void movePlayer(int key) {
 	    Point p;
 	    switch (key) {
@@ -228,23 +239,21 @@ public class GameController implements TimerObserver,ScoreUpdateObserver{
 			ball.resumeAgent();	
 			theModel.resumeMatchTimer();
 		}
-		public void invokePauseMenu(int key) {
-			if(key == KeyEvent.VK_ESCAPE) {
-				if(!ball.hasStopped()) {
-					pause();
-				}
-			}
+		public void invokePauseMenu() {
+		    if(!ball.hasStopped()) {
+			pause();
+		    }
+			
 		}
 	}
 	
 	private class MyKeyEvent extends KeyAdapter {
-		private PauseManager pm = new PauseManager();
 		private Set<Integer> l = new HashSet<Integer>();
 		public synchronized void keyPressed(KeyEvent e){
     		    l.add(e.getKeyCode());
                         Iterator<Integer> it = l.iterator();
     		    while(it.hasNext()) {
-    		        movePlayer(it.next());
+    		        manageKey(it.next());
     		    }
 		}
 		@Override
