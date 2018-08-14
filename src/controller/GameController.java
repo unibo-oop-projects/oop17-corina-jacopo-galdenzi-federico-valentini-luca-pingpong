@@ -129,10 +129,6 @@ public class GameController implements TimerObserver,ScoreUpdateObserver{
 		theView.getOptionsView().addTimerValueChangeListener(e ->{
 			optManager.applyMatchOptions(ScoreImpl.NOT_SET_MAX, theView.getOptionsView().getTimerValue());
 		});
-	
-		
-		
-		
 	}
 	
 	private void goToPanel(String oldPanel,String newPanel) {
