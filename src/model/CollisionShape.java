@@ -21,14 +21,16 @@ public class CollisionShape implements Collision {
     }*/
     public boolean check() {
         return (this.ball.getX() - this.ball.getRadius()) <= (this.racket.getXUp()) 
-                && this.ball.getY() < this.racket.getYDown()
-                && this.ball.getY() > this.racket.getYUp();
+                && (this.ball.getY() < this.racket.getYDown()
+                && this.ball.getY() > this.racket.getYUp());
     }
 
     @Override
     public boolean hasCollision() {
         if (check()) {
-            this.ball.getState().setSpeed(this.ball.getState().getSpeed().get(0) * (-1), this.ball.getState().getSpeed().get(1));
+         System.out.println("collisione racchetta");
+            ball.changeXDirection();
+           // this.ball.getState().setSpeed(this.ball.getState().getSpeed().get(0) * (-1), this.ball.getState().getSpeed().get(1));
             return true;
         }
         return false;

@@ -40,6 +40,12 @@ public class GameModel {
 	public String getPreviousPanelName() {
 		return new String(memento.getPreviousPanelName());
 	}
+	public void addScorePlayer1() {
+	    this.score.addScorePlayer1();
+	}
+	public void addScorePlayer2() {
+            this.score.addScorePlayer2();
+        }
 	public int getScore1() {
 		return score.getScore1();
 	}
@@ -51,13 +57,8 @@ public class GameModel {
 	}
 	public void startMatch() {
 		if(obs.isPresent()) {
-			startMatchTimer(timerValue);
-			score.addScorePlayer1();
-			score.addScorePlayer2();
-			score.addScorePlayer2();
+		   startMatchTimer(timerValue);
 		}
-		ResourcesManagement.saveScore(score);
-		
 	}
 	public void startMatchTimer(int seconds) {
 			timer = new MatchTimer(Utility.MSEC_CONST,Utility.MSEC_CONST*seconds,obs.get());
