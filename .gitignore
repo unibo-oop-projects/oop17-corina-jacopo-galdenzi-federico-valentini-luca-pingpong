@@ -1,3 +1,8 @@
 /bin/
 *.pdf
+*.class
+<<<<<<< HEAD
+*.obj
+=======
 
+>>>>>>> luca
