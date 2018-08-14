@@ -169,7 +169,6 @@ public class GameController implements TimerObserver{
 				});	
 				theView.getMenuBar().setVisible(true);
 		}
-
 	}
 	@Override
 	public void update(long remainingTime) {
