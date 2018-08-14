@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,7 +17,8 @@ public class Proprierty {
     }
     
     public List<Integer> getSpeed() {
-        return Collections.unmodifiableList(this.speed);
+       // return Collections.unmodifiableList(this.speed);
+        return new ArrayList<Integer>(speed);
     }
     
     public void setSpeed(int speedX, int speedY) {

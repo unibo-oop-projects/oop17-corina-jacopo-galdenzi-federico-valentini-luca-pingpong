@@ -8,15 +8,14 @@ public class RacketImpl implements Racket {
 	private int width;		// properties of the paddle
 	private int height;
 	private Boundary boundary;
-    private int xUp,xDown;
-    private int yUp,yDown;
+    private int xUp;
+    private int yUp;
+    
     public RacketImpl(int x,int y,int width,int height,Boundary b) {
     	this.width = width;
     	this.height = height;
     	this.xUp = x;
     	this.yUp = y;
-    	this.xDown = this.xUp+width;
-    	this.yDown = this.yUp+height;
     	this.boundary = b;
     }
     public Point move(int dir) {
@@ -46,9 +45,9 @@ public class RacketImpl implements Racket {
         return yUp;
     }
     public int getYDown() {
-        return this.yDown;
+        return this.yUp+height;
     }
     public int getXDown() {
-        return this.xDown;
+        return this.xUp+width;
     }
 }

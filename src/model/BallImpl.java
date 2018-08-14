@@ -1,25 +1,37 @@
 package model;
 
 import java.awt.Dimension;
+import java.util.Collections;
+import java.util.List;
 
 public class BallImpl{
     private int positionX;
+    private int originalPositionX;
     private int positionY;
+    private int originalPositionY;
     private int radius;
     private Proprierty state;
     private Boundary boundaries;
-    private Direction directionBall;
+    private Direction directionXBall;
+    private Direction directionYBall;
     private boolean hasScore;
+    private int newPointTo;
+    private List<Integer> actualSpeed;
     
     public BallImpl (Dimension sizeWindow, int radius) {
         boundaries = new Boundary(sizeWindow);
-        this.state = new Proprierty(-30,30);
+        this.state = new Proprierty(200,15);
 
-        this.directionBall = Direction.LEFT;
+        this.directionXBall = Direction.LEFT;
+        this.directionYBall = Direction.DOWN;
         this.hasScore = false;
         this.radius = radius;
         this.positionX = (int) (boundaries.getXBoundLaneRight() / 2) - (radius / 2);
+        this.originalPositionX = this.positionX;
         this.positionY = (int) (boundaries.getYBoundLaneDown() / 2) - (radius / 2);
+        this.originalPositionY = this.positionY ;
+        actualSpeed = getSpeedWithSigns();
+        newPointTo = -1;
         
     }
     /*
@@ -32,9 +44,50 @@ public class BallImpl{
      * ALL THE METHOD THAT NOTIFY AN EVENT OR 
      * ALL THE METHOD THAT CHANGE SOMETHING ABOUT THE BALL ARE ACCESSIBLE TO THE CONTROLLER
      */
-    
+    private List<Integer> getSpeedWithSigns() {
+        List<Integer> l = this.state.getSpeed();
+        if(directionXBall == Direction.LEFT) {
+            l.set(0, -(l.get(0)));
+        }
+        if(directionYBall == Direction.UP) {
+            l.set(1, -(l.get(1)));
+        }
+        return l;
+    }
+    public List<Integer> getActualSpeed() {
+        return actualSpeed;
+    }
+    public void changeXDirection() {
+        if(directionXBall == Direction.LEFT) {
+            directionXBall = Direction.RIGHT;
+        }
+        else {
+            directionXBall = Direction.LEFT;
+        }
+        actualSpeed = getSpeedWithSigns();
+    }
+    public void changeYDirection() {
+        if(directionYBall == Direction.UP) {
+            directionYBall = Direction.DOWN;
+        }
+        else {
+            directionYBall = Direction.UP;
+        }
+        actualSpeed = getSpeedWithSigns();
+    }
     public void move() {
-        if (directionBall == Direction.LEFT) {
+        if(directionYBall == Direction.UP) {
+            if(positionY >= boundaries.getYBoundLaneUp()) {
+                this.positionY += this.actualSpeed.get(1);
+            }
+        }
+        if(directionYBall == Direction.DOWN) {
+           if(positionY <= boundaries.getYBoundLaneDown())
+               this.positionY += this.actualSpeed.get(1);
+       
+        }
+        
+        if (directionXBall == Direction.LEFT) {
             /*
              * CHECK THE COLLISION OF THE BALL WITH THE PLAYER?
              * CHECK THE COLLISION OF THE BALL WITH THE WALL? (UP OR DOWN)
@@ -46,10 +99,11 @@ public class BallImpl{
             /*
              * We checked the direction of ball, now we want to know if the ball can move or not
              */
+            
             if (positionX > boundaries.getXBoundLaneLeft()) {
-                hasScore = false;
-                this.positionX += this.state.getSpeed().get(0);
-                this.positionY += this.state.getSpeed().get(1);
+                this.hasScore = false;
+                this.positionX += this.actualSpeed.get(0);
+                //   this.positionY += this.state.getSpeed().get(1);
             }
             /*
              * else, if the ball is in the score lane then the Left's player scores
@@ -58,21 +112,23 @@ public class BallImpl{
                 //PLAYER LEFT SCORES
                 //I have to notify to someone that the left's player score
                 //Controller maybe?
-                hasScore = true;
+                this.hasScore = true;
+                this.newPointTo = 1;
             }
         }
-        else {
+        if (directionXBall == Direction.RIGHT){
             /*
              * BALL IS IN THE RIGHT DIRECTION
              */
             if(positionX < boundaries.getXBoundLaneRight()) {
                 hasScore = false;
-                this.positionX += this.state.getSpeed().get(0);
-                this.positionY += this.state.getSpeed().get(1);
+                this.positionX += this.actualSpeed.get(0);
+             //   this.positionY += this.state.getSpeed().get(1);
             }
             else
             {
-                hasScore = true;
+                this.hasScore = true;
+                this.newPointTo = 2;
             }
         
         }
@@ -82,11 +138,19 @@ public class BallImpl{
     public boolean hasScore() {
         return this.hasScore;
     }
+    public void resetHasScore() {
+        this.hasScore = false;
+        this.newPointTo = -1;
+    }
     public int getX() {
         return this.positionX;
     }
     public int getY() {
         return this.positionY;
+    }
+    public void restoreOriginalPosition() {
+        this.positionY = this.originalPositionY;
+        this.positionX = this.originalPositionX;
     }
     public void bounce() {
         
@@ -106,8 +170,14 @@ public class BallImpl{
     public void setY(int y) {
         this.positionY = y;
     }
+    public int getNewPointTo() {
+        return this.newPointTo;
+    }
+    public Direction getXDirection() {
+        return this.directionXBall;
+    }
 }
 
 enum Direction {
-    LEFT, RIGHT
+    LEFT, RIGHT, UP, DOWN
 }
