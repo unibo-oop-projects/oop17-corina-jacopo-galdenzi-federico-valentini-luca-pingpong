@@ -8,6 +8,7 @@ import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
@@ -17,6 +18,7 @@ import java.util.List;
 import java.util.Set;
 
 import javax.swing.JButton;
+import javax.swing.KeyStroke;
 
 import model.BallAgent;
 import model.BallImpl;
@@ -38,6 +40,9 @@ import resources.ResourcesManagement;
  * @author Jacopo Corina
  *
  */
+
+
+//commento di luca, aggiungere nel metodo costruttore di gameview le proprieta' della racchetta da disegnare
 public class GameController implements TimerObserver{
 	private View theView;
 	private GameModel theModel;
@@ -76,6 +81,7 @@ public class GameController implements TimerObserver{
 				this.player2 = new RacketImpl((width*97)/100, (height*30)/100,(width*1)/100,(height*30)/100,this.boundary);
 				this.event = new MyKeyEvent();
 				this.theView.getGameView().addMovePlayerListener(event);
+				//this.theView.getGameView().addMovePlayerListener(event2);
 			    theModel.resetScore();
 				this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),28);
 			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1);
@@ -163,8 +169,6 @@ public class GameController implements TimerObserver{
 					this.goToPanel(s);
 				});	
 				theView.getMenuBar().setVisible(true);
-			
-			
 		}
 
 	}
@@ -236,15 +240,15 @@ public class GameController implements TimerObserver{
 		}
 	}
 	
-	private class MyKeyEvent implements KeyListener {
+	private class MyKeyEvent extends KeyAdapter {
 		private PauseManager pm = new PauseManager();
 		private Set<Integer> l = new HashSet<Integer>();
 		public synchronized void keyPressed(KeyEvent e){
-		    l.add(e.getKeyCode());
-                    Iterator<Integer> it = l.iterator();
-		    while(it.hasNext()) {
-		        movePlayer(it.next());
-		    }
+    		    l.add(e.getKeyCode());
+                        Iterator<Integer> it = l.iterator();
+    		    while(it.hasNext()) {
+    		        movePlayer(it.next());
+    		    }
 		}
 		@Override
 		public synchronized void keyReleased(KeyEvent e) {
