@@ -52,7 +52,7 @@ public class BallAgent extends Thread {
                 }
                 
                 
-                System.out.println("BallModel: " + this.ballModel.getX() + ";" + this.ballModel.getY());
+                //System.out.println("BallModel: " + this.ballModel.getX() + ";" + this.ballModel.getY());
                 
                 
                 this.ballView.drawBall(ballModel.getX(), ballModel.getY(), ballModel.getRadius());

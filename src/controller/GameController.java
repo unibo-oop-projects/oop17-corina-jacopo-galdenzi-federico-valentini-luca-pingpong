@@ -8,10 +8,17 @@ import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 
 import javax.swing.JButton;
+import javax.swing.KeyStroke;
 
 import model.BallAgent;
 import model.BallImpl;
@@ -33,6 +40,9 @@ import resources.ResourcesManagement;
  * @author Jacopo Corina
  *
  */
+
+
+//commento di luca, aggiungere nel metodo costruttore di gameview le proprieta' della racchetta da disegnare
 public class GameController implements TimerObserver{
 	private View theView;
 	private GameModel theModel;
@@ -67,9 +77,10 @@ public class GameController implements TimerObserver{
 	                        height = this.theView.getGameView().getHeight();
 	                        this.boundary = new Boundary(new Dimension(theView.getGameView().getWidth(),theView.getGameView().getHeight()));
 	                        this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100,(height*30)/100,this.boundary);
-				this.player2 = new RacketImpl((width*20)/100, (height*300)/100,(width*1)/100,(height*30)/100,this.boundary);
+				this.player2 = new RacketImpl((width*97)/100, (height*30)/100,(width*1)/100,(height*30)/100,this.boundary);
 				this.event = new MyKeyEvent();
 				this.theView.getGameView().addMovePlayerListener(event);
+				//this.theView.getGameView().addMovePlayerListener(event2);
 			    theModel.resetScore();
 				this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),28);
 			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1);
@@ -157,8 +168,6 @@ public class GameController implements TimerObserver{
 					this.goToPanel(s);
 				});	
 				theView.getMenuBar().setVisible(true);
-			
-			
 		}
 
 	}
@@ -168,14 +177,27 @@ public class GameController implements TimerObserver{
 	}
 	
 	private void movePlayer(int key) {
-	    if(key == KeyEvent.VK_S) {
-                    Point p = player1.move(-1);
-                    theView.getGameView().movePlayer(p);
-            }else if(key == KeyEvent.VK_W) {
-                    Point p = player1.move(1);
-                    theView.getGameView().movePlayer(p);
+	    Point p;
+	    switch (key) {
+            case KeyEvent.VK_S:
+                p = player1.move(-1);
+                theView.getGameView().movePlayer(p,1);
+                break;
+            case KeyEvent.VK_W:
+                p = player1.move(1);
+                theView.getGameView().movePlayer(p,1);
+                break;
+            case KeyEvent.VK_DOWN:
+                p = player2.move(-1);
+                theView.getGameView().movePlayer(p,2);
+                break;
+            case KeyEvent.VK_UP:
+                p = player2.move(1);
+                theView.getGameView().movePlayer(p,2);
+                break;
+            default:
+                break;
             }
-
 	}
 	/**
 	 * 
@@ -217,29 +239,28 @@ public class GameController implements TimerObserver{
 		}
 	}
 	
-	private class MyKeyEvent implements KeyListener {
-		PauseManager pm = new PauseManager();
-		@Override
-		public void keyPressed(java.awt.event.KeyEvent e) {
-			pm.invokePauseMenu(e.getKeyCode());
-			movePlayer(e.getKeyCode());
+	private class MyKeyEvent extends KeyAdapter {
+		private PauseManager pm = new PauseManager();
+		private Set<Integer> l = new HashSet<Integer>();
+		public synchronized void keyPressed(KeyEvent e){
+    		    l.add(e.getKeyCode());
+                        Iterator<Integer> it = l.iterator();
+    		    while(it.hasNext()) {
+    		        movePlayer(it.next());
+    		    }
 		}
-
-
 		@Override
-		public void keyReleased(java.awt.event.KeyEvent e) {
-			
+		public synchronized void keyReleased(KeyEvent e) {
+		    l.remove(e.getKeyCode());
 		}
 
 		@Override
 		public void keyTyped(java.awt.event.KeyEvent e) {
-			
 		}
 	}
 	
 	
 	private class OptionsManager {
-		
 		public void applyColorOptions() {
 			COLORSTRINGS s = theView.getOptionsView().changingColor();
 			Color c = theView.getOptionsView().getChoosenColor();
