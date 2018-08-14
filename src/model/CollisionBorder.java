@@ -15,32 +15,37 @@ public class CollisionBorder implements Collision {
         collisionInUpLane = false;
         this.canMove = true;
         
-        if(this.ball.getY() + this.ball.getState().getSpeed().get(1) + this.ball.getRadius() > this.ball.getBound().getYBoundLaneDown()) {
+        if(this.ball.getY() + this.ball.getActualSpeed().get(1) + this.ball.getRadius() > this.ball.getBound().getYBoundLaneDown()) {
             collisionInDownLane = true;
             this.canMove = false;
 
         }
-        else if(this.ball.getY() > 0 && this.ball.getY() - Math.abs(this.ball.getState().getSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
+        //else if(this.ball.getY() > 0 && this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
+       else if(this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
+         
             collisionInUpLane = true;
             this.canMove = false;
         }
-        
+        //System.out.println(    this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1))+";"+this.ball.getBound().getYBoundLaneUp());
+    
         return collisionInDownLane || collisionInUpLane;
     }
     
     @Override
     public boolean hasCollision() {
         if (check()) {
+            this.ball.changeYDirection();
             if(this.collisionInDownLane) {
                 this.ball.setY(this.ball.getBound().getYBoundLaneDown() - this.ball.getRadius());
-                this.ball.setX(this.ball.getX() + this.ball.getState().getSpeed().get(0));
+                this.ball.setX(this.ball.getX() + this.ball.getActualSpeed().get(0));
+                this.collisionInDownLane = false;
             }
             else if (this.collisionInUpLane) {
-                this.ball.setY(this.ball.getBound().getYBoundLaneUp());
-                this.ball.setX(this.ball.getX() + this.ball.getState().getSpeed().get(0));
+                this.ball.setY(this.ball.getBound().getYBoundLaneUp() + this.ball.getRadius());
+                this.ball.setX(this.ball.getX() + this.ball.getActualSpeed().get(0));
+                this.collisionInUpLane = false;
             }
-            this.ball.getState().setSpeed(this.ball.getState().getSpeed().get(0), this.ball.getState().getSpeed().get(1) * (-1));
-            
+            //this.ball.getState().setSpeed(this.ball.getState().getSpeed().get(0), this.ball.getState().getSpeed().get(1) * (-1));
             return true;
         }
         return false;

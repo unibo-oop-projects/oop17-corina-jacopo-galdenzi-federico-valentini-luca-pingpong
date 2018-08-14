@@ -29,6 +29,7 @@ import model.OptionsValues;
 import model.Racket;
 import model.RacketImpl;
 import model.ScoreImpl;
+import model.ScoreUpdateObserver;
 import model.TimerObserver;
 import utilities.Utility;
 import view.OptionsView.COLORSTRINGS;
@@ -40,10 +41,8 @@ import resources.ResourcesManagement;
  * @author Jacopo Corina
  *
  */
-
-
 //commento di luca, aggiungere nel metodo costruttore di gameview le proprieta' della racchetta da disegnare
-public class GameController implements TimerObserver{
+public class GameController implements TimerObserver,ScoreUpdateObserver{
 	private View theView;
 	private GameModel theModel;
 	private BallImpl ballModel;
@@ -83,7 +82,7 @@ public class GameController implements TimerObserver{
 				//this.theView.getGameView().addMovePlayerListener(event2);
 			    theModel.resetScore();
 				this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),28);
-			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1);
+			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1,this);
 			    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 	            ball.start();
 				theModel.startMatch();
@@ -323,5 +322,16 @@ public class GameController implements TimerObserver{
 			ResourcesManagement.playSound(path);
 		}
 	}
+
+    @Override
+    public void updateScore(int playerNumber) {
+        if(playerNumber == 1) {
+            theModel.addScorePlayer1();
+        }
+        else if(playerNumber == 2) {
+            theModel.addScorePlayer2();
+        }
+        theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
+    }
 
 }
