@@ -83,8 +83,12 @@ public class GameView extends JPanel {
 	public void addMovePlayerListener(KeyListener l) {
 	        this.addKeyListener(l);
 	    }
-    public void movePlayer(Point p) {
-        this.racket1.setLocation(p);
+    public void movePlayer(Point p,int pl) {
+        if(pl == 1) {
+            this.racket1.setLocation(p);   
+        }else if(pl == 2) {
+            this.racket2.setLocation(p);
+        }
         repaint();
     }
 	public Rectangle getRacket1() {

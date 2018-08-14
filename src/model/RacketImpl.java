@@ -10,7 +10,6 @@ public class RacketImpl implements Racket {
 	private Boundary boundary;
     private int xUp;
     private int yUp;
-    
     public RacketImpl(int x,int y,int width,int height,Boundary b) {
     	this.width = width;
     	this.height = height;
@@ -45,9 +44,9 @@ public class RacketImpl implements Racket {
         return yUp;
     }
     public int getYDown() {
-        return this.yUp+height;
+        return this.yUp+this.height;
     }
     public int getXDown() {
-        return this.xUp+width;
+        return this.xUp+this.width;
     }
 }

@@ -51,12 +51,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate{
                 
                 if (collisionList.stream().allMatch(c -> c.canMove())) {
                     this.ballModel.move(); 
-                }
-                
-                
-             //   System.out.println("BallModel: " + this.ballModel.getX() + ";" + this.ballModel.getY());
-                
-                
+                }                
                 this.ballView.drawBall(ballModel.getX(), ballModel.getY(), ballModel.getRadius());
             }
             else {
