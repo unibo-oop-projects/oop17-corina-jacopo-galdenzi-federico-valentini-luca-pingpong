@@ -79,7 +79,11 @@ public class GameView extends JPanel {
             	time.setVisible(false);
             }
     }
-	public void addMovePlayerListener(KeyListener l) {
+	public Rectangle getRacket2() {
+        return racket2;
+    }
+
+    public void addMovePlayerListener(KeyListener l) {
 	        this.addKeyListener(l);
 	    }
     public void movePlayer(Point p,int pl) {
