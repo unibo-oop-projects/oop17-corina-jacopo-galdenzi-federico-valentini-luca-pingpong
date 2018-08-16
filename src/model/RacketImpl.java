@@ -19,18 +19,18 @@ public class RacketImpl implements Racket {
     }
     public Point move(int dir) {
         if (dir == -1) {        // up equivale al pulsante freccia in su
-        	if(this.yUp + this.height/5 >= this.boundary.getYBoundLaneDown()) {
+        	if(this.yUp+this.height +this.height/50 >= this.boundary.getYBoundLaneDown()) {
         		this.yUp = this.boundary.getYBoundLaneDown()-this.height;
         	}
         	else{
-        		this.yUp = this.yUp +this.height/5;
+        		this.yUp = this.yUp +this.height/50;
         	}
             return new Point(this.xUp, this.yUp);
         } else if (dir == 1) {
-        	if(this.yUp - this.height/5 <= 0) {
+        	if(this.yUp - this.height/50 <= 0) {
         		this.yUp = 0;
         	}else {
-        		this.yUp = this.yUp - this.height/5;
+        		this.yUp = this.yUp - this.height/50;
         	}
             return new Point(this.xUp, this.yUp);
         }
