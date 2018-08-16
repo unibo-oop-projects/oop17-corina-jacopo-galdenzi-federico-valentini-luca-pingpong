@@ -67,7 +67,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 		theView.getGameView().setOptionsValues(options);
 		pm = new PauseManager();
 		theView.getStartView().addPlayButtonListener(e ->{
-			playSound(ResourcesManagement.getMenuButtonSoundPath());
+			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
 			if((result=theView.getGameView().showGameModeBox()) != -1) {
 				theModel.setPlayer1Name(theView.getGameView().showPlayerNameBox(1));
 				if(result == 0) {
@@ -95,14 +95,14 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 			}
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
-			playSound(ResourcesManagement.getMenuButtonSoundPath());
+			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
 			theView.getStatisticsView().setColumnsName();
 			theView.getStatisticsView().fillTableModel();
 			theView.getStatisticsView().applyFilling();
 		    goToPanel(theView.getStartView().getName(),theView.getStatisticsView().getName());
 		});
 		theView.getStartView().addOptionsButtonListener(e ->{
-			playSound(ResourcesManagement.getMenuButtonSoundPath());
+			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
 			goToPanel(theView.getStartView().getName(),theView.getOptionsView().getName());
 		});
 		theView.getOptionsView().addColorChangeListener(e ->{
@@ -168,7 +168,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 						theView.getStatisticsView().removeTable();
 					}
 					//System.out.println("il precedente e' :"+s);
-					playSound(ResourcesManagement.getMenuButtonSoundPath());
+					ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
 					this.goToPanel(s);
 				});	
 				theView.getMenuBar().setVisible(true);
@@ -218,11 +218,11 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 	private class PauseManager{
 		private PauseManager() {
 			theView.getPauseView().addQuitButtonListener(e ->{
-				playSound(ResourcesManagement.getMenuButtonSoundPath());
+				ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
 				quit();
 			});
 			theView.getPauseView().addResumeButtonListener(e ->{
-				playSound(ResourcesManagement.getMenuButtonSoundPath());
+				ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
 				resume();
 			});
 		}
@@ -311,6 +311,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 		}
 		public void applySoundOptions() {
 			options.setSoundEnabled(theView.getOptionsView().isSoundEnabled());
+			ResourcesManagement.switchSound();
 			theView.getGameView().setOptionsValues(options);
 		}
 		public void applyMatchOptions(int score,int time) {
@@ -336,11 +337,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 		}
 	}
 	
-	private void playSound(String path) {
-		if(options.isSoundEnabled()) {
-			ResourcesManagement.playSound(path);
-		}
-	}
+	
 
     @Override
     public void executeOnScoreUpdate(int playerNumber) {

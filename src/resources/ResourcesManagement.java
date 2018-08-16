@@ -8,8 +8,9 @@ import model.Score;
  *
  */
 public class ResourcesManagement {
+        private static boolean soundOn;;
 	private ResourcesManagement() {
-		
+		soundOn = false;
 	}
 	
 	private final static String CUSTOM_FONT= "Capture_it.ttf";
@@ -28,6 +29,14 @@ public class ResourcesManagement {
 	 * 
 	 * @return The path of the resource directory
 	 */
+	public static void switchSound() {
+	    if(soundOn == false) {
+	        soundOn = true;
+	    }
+	    else {
+	        soundOn = false; 
+	    }
+	}
 	private static String getResourceDirectoryPath() {
 		return MAIN_DIRECTORY+
 			   FILE_SEPARATOR+
@@ -126,6 +135,8 @@ public class ResourcesManagement {
 	 * @param path The path of the file to be played
 	 */
 	public static void playSound(String path){
+	    if(soundOn) {
 		new SoundPlayer(SoundPlayer.loadSound(path));
+	    }
 	}
 }
