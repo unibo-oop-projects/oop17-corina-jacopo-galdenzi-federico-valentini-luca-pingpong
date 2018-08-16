@@ -3,6 +3,7 @@ package model;
 import java.awt.Dimension;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 public class BallImpl{
     private int positionX;
@@ -20,16 +21,15 @@ public class BallImpl{
     
     public BallImpl (Dimension sizeWindow, int radius) {
         boundaries = new Boundary(sizeWindow);
-        this.state = new Proprierty(5,5);
-        this.directionXBall = Direction.LEFT;
-        this.directionYBall = Direction.UP;
+        this.state = new Proprierty(20,20);
+       /* this.directionXBall = Direction.LEFT;
+        this.directionYBall = Direction.UP;*/
+        randomizeDirection();
         this.hasScore = false;
         this.radius = radius;
-        //this.positionX = (int) (boundaries.getXBoundLaneRight() / 2) - (radius / 2);
-        this.positionX = 1319-100;
-        this.positionY = 240;
+        this.positionX = (int) (boundaries.getXBoundLaneRight() / 2) - (radius / 2);
         this.originalPositionX = this.positionX;
-        //this.positionY = (int) (boundaries.getYBoundLaneDown() / 2) - (radius / 2);
+        this.positionY = (int) (boundaries.getYBoundLaneDown() / 2) - (radius / 2);
         this.originalPositionY = this.positionY ;
         actualSpeed = getSpeedWithSigns();
         newPointTo = -1;
@@ -45,6 +45,21 @@ public class BallImpl{
      * ALL THE METHOD THAT NOTIFY AN EVENT OR 
      * ALL THE METHOD THAT CHANGE SOMETHING ABOUT THE BALL ARE ACCESSIBLE TO THE CONTROLLER
      */
+    private void randomizeDirection() {
+        if(new Random().nextInt(10 + 1)%2 == 0){
+            this.directionXBall = Direction.LEFT;
+        }
+        else {
+            this.directionXBall = Direction.RIGHT; 
+        }
+        
+        if(new Random().nextInt(10 + 1)%2 == 0){
+            this.directionYBall = Direction.UP;
+        }
+        else {
+            this.directionYBall = Direction.DOWN; 
+        }
+    }
     private List<Integer> getSpeedWithSigns() {
         List<Integer> l = this.state.getSpeed();
         if(directionXBall == Direction.LEFT) {
@@ -140,6 +155,7 @@ public class BallImpl{
         return this.hasScore;
     }
     public void resetHasScore() {
+     //  randomizeDirection();
         this.hasScore = false;
         this.newPointTo = -1;
     }

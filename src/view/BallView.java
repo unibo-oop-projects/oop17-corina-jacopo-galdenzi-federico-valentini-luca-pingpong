@@ -1,6 +1,9 @@
 package view;
 
 import java.awt.geom.Ellipse2D;
+import java.lang.reflect.InvocationTargetException;
+
+import javax.swing.SwingUtilities;
 
 public class BallView {
     private Ellipse2D ball;
@@ -14,6 +17,8 @@ public class BallView {
     public void drawBall(int ballX,int ballY, int radius) {
         this.ball.setFrame(ballX, ballY, radius, radius);
         game.moveBall();
+     
+      
     }
     public Ellipse2D getInstance() {
         return this.ball;

@@ -6,7 +6,8 @@ import java.util.stream.Stream;
 
 
 import controller.GameController;
-
+import resources.ResourcesManagement;
+import utilities.Utility;
 import view.BallView;
 public class BallAgent extends Thread implements ObservableScoreUpdate{
     private boolean stopped;
@@ -51,17 +52,24 @@ public class BallAgent extends Thread implements ObservableScoreUpdate{
                 
                 if (collisionList.stream().allMatch(c -> c.canMove())) {
                     this.ballModel.move(); 
-                }                
+                }
+                else {
+                    if(!collisionList.get(0).canMove())
+                        ResourcesManagement.playSound(ResourcesManagement.getBorderHitSoundPath());
+                    if(!collisionList.get(1).canMove())
+                        ResourcesManagement.playSound(ResourcesManagement.getRacketHitSoundPath());
+                  
+                }
                 this.ballView.drawBall(ballModel.getX(), ballModel.getY(), ballModel.getRadius());
             }
             else {
+                ResourcesManagement.playSound(ResourcesManagement.getPlayerGoalSoundPath());
                 notifyScoreUpdate(ballModel.getNewPointTo());
                 ballModel.resetHasScore();
                 ballModel.restoreOriginalPosition();
-                //stopped = true; 
             }
             try {
-                Thread.sleep(70);
+                Thread.sleep(20);
             } catch(Exception ex) {}
 
         }

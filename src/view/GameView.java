@@ -42,8 +42,7 @@ public class GameView extends JPanel {
 	}
     
 	@Override
-	public void paintComponent(Graphics g) {
-		
+	public void paintComponent(Graphics g) {	
             this.setFocusable(true);
             this.requestFocus();
             Graphics2D g2 = (Graphics2D) g;
@@ -51,9 +50,9 @@ public class GameView extends JPanel {
             if(start) {
 				width = this.getWidth();
 				height = this.getHeight();
-	            racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*30)/100);
+	            racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*8)/100);
 	            start=false;
-	            this.racket2=DrawRect.drawRacket((width*97)/100,(height*30)/100,(width*1)/100 , (height*30)/100);
+	            this.racket2=DrawRect.drawRacket((width*98)/100,(height*30)/100,(width*1)/100 , (height*8)/100);
             }
             
             setBackground(opt.getBackgroundColor());
@@ -90,6 +89,7 @@ public class GameView extends JPanel {
             this.racket2.setLocation(p);
         }
         repaint();
+        Toolkit.getDefaultToolkit().sync();
     }
 	public Rectangle getRacket1() {
 		return racket1;
@@ -102,6 +102,8 @@ public class GameView extends JPanel {
 	}
 	public void moveBall() {
 	    repaint();
+	    Toolkit.getDefaultToolkit().sync();
+	    
     }
 	public BallView getBall() {
 	    return this.ball;
