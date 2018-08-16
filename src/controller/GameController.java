@@ -312,7 +312,6 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 		public void applySoundOptions() {
 			options.setSoundEnabled(theView.getOptionsView().isSoundEnabled());
 			ResourcesManagement.switchSound();
-			theView.getGameView().setOptionsValues(options);
 		}
 		public void applyMatchOptions(int score,int time) {
 			options.setMaxScore(score);
