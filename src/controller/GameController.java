@@ -46,8 +46,8 @@ public class GameController implements TimerObserver,ScoreUpdateObserver{
 	private View theView;
 	private GameModel theModel;
 	private BallImpl ballModel;
-    private boolean hasStopped;
-    private BallAgent ball;
+	private boolean hasStopped;
+	private BallAgent ball;
 	private MyKeyEvent event;
 	private Racket player1;
 	private Racket player2;
