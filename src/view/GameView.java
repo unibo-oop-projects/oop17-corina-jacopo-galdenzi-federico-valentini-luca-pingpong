@@ -10,6 +10,10 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import javax.swing.*;
 import controller.GameController;
+import model.Bonus;
+import model.BonusImpl;
+import model.BonusType;
+import model.GraphicBonusShowObserver;
 import model.OptionsValues;
 import model.ScoreImpl;
 import resources.ResourcesManagement;
@@ -17,12 +21,15 @@ import utilities.ImageTool;
 import utilities.Utility;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ListResourceBundle;
 /**
  * 
  * @author Jacopo Corina
  *
  */
-public class GameView extends JPanel {
+public class GameView extends JPanel implements GraphicBonusShowObserver {
 
     private static final long serialVersionUID = 1L;
     private JLabel time=new JLabel("");
@@ -35,18 +42,22 @@ public class GameView extends JPanel {
     private Rectangle racket2;
     private OptionsValues opt;
     private double angle = 0.0;
+    private List<BonusView> bonusList;
     public GameView() {
 		this.add(time);
 		this.add(score);
 		this.ball = new BallView(this);
+		this.bonusList = new ArrayList<>();
 	}
     
 	@Override
 	public void paintComponent(Graphics g) {	
             this.setFocusable(true);
             this.requestFocus();
+            
             Graphics2D g2 = (Graphics2D) g;
             super.paintComponent(g2);
+            
             if(start) {
 				width = this.getWidth();
 				height = this.getHeight();
@@ -54,7 +65,9 @@ public class GameView extends JPanel {
 	            start=false;
 	            this.racket2=DrawRect.drawRacket((width*98)/100,(height*30)/100,(width*1)/100 , (height*8)/100);
             }
-            
+            bonusList.forEach(e -> {
+                g2.fill(e.getInstance());
+            });
             setBackground(opt.getBackgroundColor());
             g2.setColor(opt.getRacket1Color());
             g2.fill(racket1);
@@ -144,6 +157,24 @@ public class GameView extends JPanel {
 		return name;
 		
 	}
+
+    @Override
+    public void removeBonus(Point bonus) {
+       bonusList.remove(new BonusView(bonus,20));
+      
+       repaint();
+       /*bonusList.forEach(b -> {
+           if(Double.compare(b.getInstance().getX(), bonus.getX()) == 0 &&
+                   Double.compare(b.getInstance().getY(), bonus.getY()) == 0) {
+               this.bonusList.remove(b);
+           }
+       });*/
+    }
+
+    @Override
+    public void addBonus(Bonus bonus) {
+        bonusList.add(new BonusView(bonus.getPosition(),bonus.getRadius()));
+    }
 
 }
 

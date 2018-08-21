@@ -20,6 +20,7 @@ public class BallView {
      
       
     }
+    
     public Ellipse2D getInstance() {
         return this.ball;
     }
