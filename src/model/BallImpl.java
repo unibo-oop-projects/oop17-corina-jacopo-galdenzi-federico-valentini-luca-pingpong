@@ -1,11 +1,12 @@
 package model;
 
 import java.awt.Dimension;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-public class BallImpl{
+public class BallImpl implements Ball{
     private int positionX;
     private int originalPositionX;
     private int positionY;
@@ -18,9 +19,11 @@ public class BallImpl{
     private boolean hasScore;
     private int newPointTo;
     private List<Integer> actualSpeed;
+    private List<BonusStrategy> listBonusApplied;
     
     public BallImpl (Dimension sizeWindow, int radius) {
         boundaries = new Boundary(sizeWindow);
+        listBonusApplied = new ArrayList<>();
         this.state = new Proprierty(20,20);
        /* this.directionXBall = Direction.LEFT;
         this.directionYBall = Direction.UP;*/
@@ -193,6 +196,23 @@ public class BallImpl{
     public Direction getXDirection() {
         return this.directionXBall;
     }
+    
+    public void addBonus(BonusStrategy bs) {
+        this.listBonusApplied.add(bs);
+    }
+    
+    public void deleteBonus(BonusStrategy bs) {
+        this.listBonusApplied.remove(bs);
+    }
+    
+    public void pauseBonus() {
+        this.listBonusApplied.forEach(bonus -> bonus.pauseTimerBonus());
+    }
+    
+    public void resumeBonus() {
+        this.listBonusApplied.forEach(bonus -> bonus.resumeTimerBonus());
+    }
+    
 }
 
 enum Direction {

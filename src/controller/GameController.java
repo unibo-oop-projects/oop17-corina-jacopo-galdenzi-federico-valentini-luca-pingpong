@@ -22,8 +22,12 @@ import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
+import model.Ball;
 import model.BallAgent;
 import model.BallImpl;
+import model.Bonus;
+import model.BonusImpl;
+import model.BonusType;
 import model.Boundary;
 import model.ExpiringTimerObserver;
 import model.GameModel;
@@ -35,6 +39,7 @@ import model.ScoreImpl;
 import model.ScoreUpdateObserver;
 import model.TimerObserver;
 import utilities.Utility;
+import view.BonusView;
 import view.OptionsView.COLORSTRINGS;
 import view.OptionsView.IMAGESSTRINGS;
 import view.View;
@@ -48,7 +53,7 @@ import resources.ResourcesManagement;
 public class GameController implements TimerObserver,ExpiringTimerObserver,ScoreUpdateObserver{
 	private View theView;
 	private GameModel theModel;
-	private BallImpl ballModel;
+	private Ball ballModel;
     private boolean hasStopped;
     private BallAgent ball;
 	private MyKeyEvent event;
@@ -77,6 +82,8 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 					theModel.setPlayer2Name(ScoreImpl.DEFAULT_P2_NAME);
 				}
 				int width,height;
+				
+				
 	                        width = this.theView.getGameView().getWidth();
 	                        height = this.theView.getGameView().getHeight();
 	                        this.boundary = new Boundary(new Dimension(theView.getGameView().getWidth(),theView.getGameView().getHeight()));
@@ -87,7 +94,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 				//this.theView.getGameView().addMovePlayerListener(event2);
 			    theModel.resetScore();
 				this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),20);
-			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1,player2,this);
+			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1,player2,this,theView.getGameView());
 			    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 	                    ball.start();
 				theModel.startMatch();
