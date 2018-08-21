@@ -4,5 +4,6 @@ import java.awt.Point;
 
 public interface GraphicBonusShowObserver {
     void removeBonus(Point bonus);
+    void clearBonus();
     void addBonus(Bonus bonus);
 }

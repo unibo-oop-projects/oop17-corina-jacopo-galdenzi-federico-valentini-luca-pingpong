@@ -93,7 +93,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 				this.theView.getGameView().addMovePlayerListener(event);
 				//this.theView.getGameView().addMovePlayerListener(event2);
 			    theModel.resetScore();
-				this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),20);
+			    this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),20);
 			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1,player2,this,theView.getGameView());
 			    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 	                    ball.start();
@@ -189,7 +189,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 	    
 	}
 	private void pauseGame(int key) {
-        if(key == KeyEvent.VK_ESCAPE || key == KeyEvent.VK_ENTER) {
+        if(key == KeyEvent.VK_ESCAPE) {
             pm.invokePauseMenu();
         }
     }
@@ -263,7 +263,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
                    Iterator<Integer> it = l.iterator();
     		    while(it.hasNext()) {
     		        int el = it.next();
-    		        if(el != KeyEvent.VK_ESCAPE && el!=KeyEvent.VK_ENTER)
+    		        if(el != KeyEvent.VK_ESCAPE)
     		            manageKey(el);
     		    }
     		

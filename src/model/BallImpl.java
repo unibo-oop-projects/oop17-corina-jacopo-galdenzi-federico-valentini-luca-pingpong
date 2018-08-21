@@ -205,11 +205,11 @@ public class BallImpl implements Ball{
         this.listBonusApplied.remove(bs);
     }
     
-    public void pauseBonus() {
+    public void pauseBonusApplied() {
         this.listBonusApplied.forEach(bonus -> bonus.pauseTimerBonus());
     }
     
-    public void resumeBonus() {
+    public void resumeBonusApplied() {
         this.listBonusApplied.forEach(bonus -> bonus.resumeTimerBonus());
     }
     

@@ -21,7 +21,7 @@ public class BonusManager {
         listBonus = new ArrayList<>();
         this.setField(bound);
         this.numberOfBonus = numberOfBonus;
-        generateBonus();
+        generateExpectedMaximumBonus();
     }
     
     public List<Bonus> getListBonus() {
@@ -36,31 +36,36 @@ public class BonusManager {
         this.field = new Rectangle(start, bound.getYBoundLaneUp(), end - start, bound.getYBoundLaneDown());
     }
     
-    public void generateBonus() {
-        Random rnd = new Random();
-        //int x;
-        //int y;
+    public void generateExpectedMaximumBonus() {
         int i = this.listBonus.size();
         while(i < this.numberOfBonus) {
-            x = rnd.nextInt((int) this.field.getMaxX() - (int) this.field.getMinX()) + (int) this.field.getMinX();
-            y = rnd.nextInt((int)this.field.getMaxY());
-            if(listBonus.stream().anyMatch(bonus -> comparePosition(bonus.getPosition(), new Point(x,y)))) {
-                System.out.println("Bonus generati troppo vicini");
-                System.out.println("BONUS IN LIST: " + test);
-                System.out.println("BONUS GENERATE: " + new Point(x,y));
-            }
-            else {
-                listBonus.add(new BonusImpl(new Point(x,y),BonusType.SPEED,28));
+            if(generateBonus()) {
                 i++;
             }
-            
-           // listBonus.add(new BonusImpl(new Point(x,y),BonusType.SPEED,28));
-            //i++;
+        }
+    }
+    public boolean generateBonus() {
+        Random rnd = new Random();
+        x = rnd.nextInt((int) this.field.getMaxX() - (int) this.field.getMinX()) + (int) this.field.getMinX();
+        y = rnd.nextInt((int)this.field.getMaxY());
+        if(listBonus.stream().anyMatch(bonus -> comparePosition(bonus.getPosition(), new Point(x,y)))) {
+            System.out.println("Bonus generati troppo vicini");
+            System.out.println("BONUS IN LIST: " + test);
+            System.out.println("BONUS GENERATE: " + new Point(x,y));
+            return false;
+        }
+        else {
+            listBonus.add(new BonusImpl(new Point(x,y),BonusType.SPEED,28));
+            return true;
         }
     }
     
     public Bonus getLastBonusCreated() {
-        return this.listBonus.get(this.listBonus.size() - 1);
+        if(this.listBonus.size() > 0) {
+            return this.listBonus.get(this.listBonus.size() - 1);
+        }
+        return null;
+   
     }
     
     private boolean comparePosition(Point a, Point b) {
@@ -70,13 +75,5 @@ public class BonusManager {
     
     public boolean removeBonus(Point bonusPoint) {
         return this.listBonus.remove(new BonusImpl(bonusPoint));
-    }
-    
-    public static void main(String args[])
-    {
-        BonusManager bm = new BonusManager(30,new Boundary(new Dimension(100,50)));
-        System.out.println(bm.getListBonus().size());
-        bm.generateBonus();
-        
     }
 }

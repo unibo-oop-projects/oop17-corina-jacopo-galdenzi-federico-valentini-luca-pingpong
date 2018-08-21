@@ -13,8 +13,8 @@ public interface Ball {
     int getRadius();
     void addBonus(BonusStrategy bs);
     void deleteBonus(BonusStrategy bs);
-    void pauseBonus();
-    void resumeBonus();
+    void pauseBonusApplied();
+    void resumeBonusApplied();
     void setY(int i);
     void setX(int i);
     void changeYDirection();

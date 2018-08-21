@@ -173,7 +173,14 @@ public class GameView extends JPanel implements GraphicBonusShowObserver {
 
     @Override
     public void addBonus(Bonus bonus) {
-        bonusList.add(new BonusView(bonus.getPosition(),bonus.getRadius()));
+        SwingUtilities.invokeLater(() -> {
+            bonusList.add(new BonusView(bonus.getPosition(),bonus.getRadius()));
+        });
+    }
+
+    @Override
+    public void clearBonus() {
+        bonusList.clear();
     }
 
 }
