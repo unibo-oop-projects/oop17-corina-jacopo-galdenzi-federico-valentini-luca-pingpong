@@ -6,4 +6,5 @@ public interface GraphicBonusShowObserver {
     void removeBonus(Point bonus);
     void clearBonus();
     void addBonus(Bonus bonus);
+    void applyBallVisibility(boolean state) ;
 }

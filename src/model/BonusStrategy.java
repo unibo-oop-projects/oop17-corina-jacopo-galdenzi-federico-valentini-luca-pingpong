@@ -4,9 +4,9 @@ public abstract class BonusStrategy {
     protected BonusTimer timerBonus;
     protected Ball ball;
     
-    protected void applyBonus(Ball ball) {
+    protected void applyBonus(Ball ball,int seconds) {
         this.ball = ball;
-        this.timerBonus = new BonusTimer(this);
+        this.timerBonus = new BonusTimer(this,seconds);
         startTimer();
     }
     

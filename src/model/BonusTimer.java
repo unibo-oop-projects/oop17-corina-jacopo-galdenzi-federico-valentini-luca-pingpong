@@ -3,11 +3,10 @@ package model;
 import utilities.Utility;
 
 public class BonusTimer extends Timer {
-    private static final int SECONDS = 5;
     BonusStrategy bonusStrategy;
-    public BonusTimer (BonusStrategy bs)
+    public BonusTimer (BonusStrategy bs,int seconds)
     {
-        super(Utility.MSEC_CONST, Utility.MSEC_CONST * SECONDS);
+        super(Utility.MSEC_CONST, Utility.MSEC_CONST * seconds);
         this.bonusStrategy = bs;
     }
     
@@ -19,9 +18,7 @@ public class BonusTimer extends Timer {
 
     @Override
     protected void onFinish() {
-       System.out.println(bonusStrategy.ball.getActualSpeed());
         this.bonusStrategy.resetBonus();
-       System.out.println(bonusStrategy.ball.getActualSpeed());
     }
     
 }

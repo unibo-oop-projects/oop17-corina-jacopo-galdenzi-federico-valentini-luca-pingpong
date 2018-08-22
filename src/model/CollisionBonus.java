@@ -37,12 +37,18 @@ public class CollisionBonus implements Collision {
     }
     private void createBonus(BonusType bt) {
         
-        BonusStrategy bs;
+        BonusStrategy bs = null;
+        int bonusSeconds = 0;
         if(bt == BonusType.SPEED) {
             bs = new SpeedBonus();
-            bs.applyBonus(this.ball);
-            this.ball.addBonus(bs);
+            bonusSeconds = GameCostant.SPEED_BONUS_TIMER_DURATION;
         }
+        else if(bt == BonusType.HIDE) {
+            bs = new HidingBonus();
+            bonusSeconds = GameCostant.VISIBILITY_BONUS_TIMER_DURATION;
+        }
+        bs.applyBonus(this.ball,bonusSeconds);
+        this.ball.addAppliedBonus(bs);
     }
     
     

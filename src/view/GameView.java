@@ -21,6 +21,7 @@ import utilities.ImageTool;
 import utilities.Utility;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListResourceBundle;
@@ -43,6 +44,7 @@ public class GameView extends JPanel implements GraphicBonusShowObserver {
     private OptionsValues opt;
     private double angle = 0.0;
     private List<BonusView> bonusList;
+    private boolean isBallVisible = true;
     public GameView() {
 		this.add(time);
 		this.add(score);
@@ -75,7 +77,8 @@ public class GameView extends JPanel implements GraphicBonusShowObserver {
             g2.fill(racket2);
             if(opt.getBallImage() == null) {
                 g2.setColor(opt.getBallColor());
-                g2.fill(this.ball.getInstance());
+                if(isBallVisible)
+                    g2.fill(this.ball.getInstance());
             }
             else {
             	angle = ((angle+30.0)%360);
@@ -83,7 +86,8 @@ public class GameView extends JPanel implements GraphicBonusShowObserver {
                 AffineTransform t = new AffineTransform();
                 t.translate(this.ball.getInstance().getX(), this.ball.getInstance().getY());
                 t.scale(1, 1);
-                g2.drawImage(m, t, null);
+                if(isBallVisible)
+                    g2.drawImage(m, t, null);
             }   
             if(opt.getMaxScore() == ScoreImpl.NOT_SET_MAX) {
             	time.setVisible(true);
@@ -112,10 +116,12 @@ public class GameView extends JPanel implements GraphicBonusShowObserver {
 		return racket1;
 	}
 	public void showRemainingTime(int n) {
-		time.setText(String.valueOf(n));
+	    SwingUtilities.invokeLater(() -> {
+	        time.setText(String.valueOf(n));
+             });
 	}
 	public void setScore(int p1, int p2) {
-		score.setText(String.valueOf(p1)+" - "+String.valueOf(p2));
+	    score.setText(String.valueOf(p1)+" - "+String.valueOf(p2));	
 	}
 	public void moveBall() {
 	    repaint();
@@ -160,15 +166,11 @@ public class GameView extends JPanel implements GraphicBonusShowObserver {
 
     @Override
     public void removeBonus(Point bonus) {
-       bonusList.remove(new BonusView(bonus,20));
-      
-       repaint();
-       /*bonusList.forEach(b -> {
-           if(Double.compare(b.getInstance().getX(), bonus.getX()) == 0 &&
-                   Double.compare(b.getInstance().getY(), bonus.getY()) == 0) {
-               this.bonusList.remove(b);
-           }
-       });*/
+        SwingUtilities.invokeLater(() -> {
+            bonusList.remove(new BonusView(bonus,20));
+            repaint();
+        });
+ 
     }
 
     @Override
@@ -180,7 +182,16 @@ public class GameView extends JPanel implements GraphicBonusShowObserver {
 
     @Override
     public void clearBonus() {
-        bonusList.clear();
+        SwingUtilities.invokeLater(() -> {
+            bonusList.clear();
+        });
+    }
+
+    @Override
+    public void applyBallVisibility(boolean state) {
+        SwingUtilities.invokeLater(()->{
+             this.isBallVisible = state;
+        });  
     }
 
 }

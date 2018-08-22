@@ -132,7 +132,7 @@ public class BallImpl implements Ball{
                 //I have to notify to someone that the left's player score
                 //Controller maybe?
                 this.hasScore = true;
-                this.newPointTo = 1;
+                this.newPointTo = 2;
             }
         }
         if (directionXBall == Direction.RIGHT){
@@ -147,7 +147,7 @@ public class BallImpl implements Ball{
             else
             {
                 this.hasScore = true;
-                this.newPointTo = 2;
+                this.newPointTo = 1;
             }
         
         }
@@ -197,20 +197,34 @@ public class BallImpl implements Ball{
         return this.directionXBall;
     }
     
-    public void addBonus(BonusStrategy bs) {
+    public void addAppliedBonus(BonusStrategy bs) {
         this.listBonusApplied.add(bs);
     }
     
-    public void deleteBonus(BonusStrategy bs) {
+    public void deleteAppliedBonus(BonusStrategy bs) {
         this.listBonusApplied.remove(bs);
     }
     
-    public void pauseBonusApplied() {
+    public void deleteAllAppliedBonus() {
+        this.listBonusApplied.clear();
+    }
+    
+    public void pauseAppliedBonus() {
         this.listBonusApplied.forEach(bonus -> bonus.pauseTimerBonus());
     }
     
-    public void resumeBonusApplied() {
+    public void resumeAppliedBonus() {
         this.listBonusApplied.forEach(bonus -> bonus.resumeTimerBonus());
+    }
+    
+    public void makeBallVisible() {
+       this.state.makeBallVisible();;
+    }
+    public void makeBallInvisible() {
+        this.state.makeBallInvisible();;
+     }
+    public boolean getBallVisibility() {
+        return this.state.getVisibility();
     }
     
 }

@@ -8,12 +8,12 @@ import java.util.stream.IntStream;
 
 public class Proprierty {
     private List<Integer> speed;
-    private boolean blinking;
-    private boolean randomPath;
+    private boolean visibility;
     
     public Proprierty(int speedX, int speedY) {
         speed = IntStream.rangeClosed(1,2).boxed().collect(Collectors.toList());
         setSpeed(speedX,speedY);
+        visibility = true;
     }
     
     public List<Integer> getSpeed() {
@@ -24,5 +24,14 @@ public class Proprierty {
     public void setSpeed(int speedX, int speedY) {
         this.speed.set(0, speedX);
         this.speed.set(1, speedY);
+    }
+    public void makeBallVisible() {
+        this.visibility = true;
+    }
+    public void makeBallInvisible() {
+        this.visibility = false;
+    }
+    public boolean getVisibility() {
+        return visibility;
     }
 }

@@ -11,10 +11,10 @@ public interface Ball {
     List<Integer> getActualSpeed();
     Boundary getBound();
     int getRadius();
-    void addBonus(BonusStrategy bs);
-    void deleteBonus(BonusStrategy bs);
-    void pauseBonusApplied();
-    void resumeBonusApplied();
+    void addAppliedBonus(BonusStrategy bs);
+    void deleteAppliedBonus(BonusStrategy bs);
+    void pauseAppliedBonus();
+    void resumeAppliedBonus();
     void setY(int i);
     void setX(int i);
     void changeYDirection();
@@ -24,4 +24,8 @@ public interface Ball {
     int getNewPointTo();
     void resetHasScore();
     void restoreOriginalPosition();
+    void deleteAllAppliedBonus();
+    void makeBallVisible();
+    void makeBallInvisible();
+    boolean getBallVisibility();
 }

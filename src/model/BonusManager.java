@@ -55,7 +55,14 @@ public class BonusManager {
             return false;
         }
         else {
-            listBonus.add(new BonusImpl(new Point(x,y),BonusType.SPEED,28));
+            Bonus b;
+            if((rnd.nextInt(10)+1) % 2 == 0) {
+                b = new BonusImpl(new Point(x,y),BonusType.SPEED,28);
+            }
+            else {
+                b = new BonusImpl(new Point(x,y),BonusType.HIDE,28); 
+            }
+            listBonus.add(b);
             return true;
         }
     }

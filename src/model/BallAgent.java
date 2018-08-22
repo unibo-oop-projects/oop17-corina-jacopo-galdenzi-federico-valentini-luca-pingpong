@@ -38,26 +38,25 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
         collisionList.add(new CollisionBorder(ballModel));
         collisionList.add(new CollisionShape(ballModel,racketOne,racketTwo));
         collisionList.add(new CollisionBonus(ballModel,this.bm.getListBonus()));
-        
         bonusGenerationTimers = new ArrayList<>();
     }
    
 	public void pauseAgent() {
     	stopped = true;
-    	this.ballModel.pauseBonusApplied();
+    	this.ballModel.pauseAppliedBonus();
     	this.pauseBonusGeneratorTimers();
     	this.suspend();
     }
     public void resumeAgent() {
     	stopped = false;
-    	this.ballModel.resumeBonusApplied();
+    	this.ballModel.resumeAppliedBonus();
     	this.resumeBonusGeneratorTimers();
     	this.resume();
     }
     public void stopAgent() {
     	stopped = true;
     	this.stopBonusGeneratorTimers();
-    	this.ballModel.resumeBonusApplied(); /*they will destroy automatically*/
+    	this.ballModel.deleteAllAppliedBonus();
     	this.graphicObs.clearBonus();
     	this.resume();
     }
@@ -86,14 +85,10 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                         graphicObs.removeBonus(collisionList.get(2).getCollisionPoint().get());
                         this.bm.removeBonus(collisionList.get(2).getCollisionPoint().get());
                         int n =   rnd.nextInt(15)+1;
-                        System.out.println(n);
                         this.bonusGenerationTimers.add(new BonusGenerationTimer(Utility.MSEC_CONST,
                                                        n * Utility.MSEC_CONST, bm,graphicObs));
-                        
-                       // this.bm.generateBonus();
-                       // this.graphicObs.addBonus(this.bm.getLastBonusCreated());
                     }
-                
+                graphicObs.applyBallVisibility(this.ballModel.getBallVisibility());
                 this.ballView.drawBall(ballModel.getX(), ballModel.getY(), ballModel.getRadius());
                
             }
