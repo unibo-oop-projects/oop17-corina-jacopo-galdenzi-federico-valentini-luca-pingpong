@@ -5,5 +5,5 @@ package model;
  *
  */
 public interface ScoreUpdateObserver {
-    public void updateScore(int playerNumber);
+    public void executeOnScoreUpdate(int playerNumber);
 }

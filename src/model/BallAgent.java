@@ -6,25 +6,26 @@ import java.util.stream.Stream;
 
 
 import controller.GameController;
-
+import resources.ResourcesManagement;
+import utilities.Utility;
 import view.BallView;
 public class BallAgent extends Thread implements ObservableScoreUpdate{
     private boolean stopped;
     private BallImpl ballModel;
     private BallView ballView;
-    private RacketImpl racket;
     private ScoreUpdateObserver obs;
     private List<Collision> collisionList;
 
     
-    public BallAgent(BallImpl ballModel, BallView ballView,Racket racket,ScoreUpdateObserver obs) {
+    public BallAgent(BallImpl ballModel, BallView ballView,Racket racketOne, Racket racketTwo,ScoreUpdateObserver obs) {
         collisionList = new ArrayList<>();
         collisionList.add(new CollisionBorder(ballModel));
-        collisionList.add(new CollisionShape(ballModel,racket));
+        collisionList.add(new CollisionShape(ballModel,racketOne,racketTwo));
         this.ballModel = ballModel;
         this.ballView = ballView;
         this.stopped = false;
         this.obs = obs;
+        System.out.println(racketTwo.getXUp());
     }
    
 	public void pauseAgent() {
@@ -51,17 +52,24 @@ public class BallAgent extends Thread implements ObservableScoreUpdate{
                 
                 if (collisionList.stream().allMatch(c -> c.canMove())) {
                     this.ballModel.move(); 
-                }                
+                }
+                else {
+                    if(!collisionList.get(0).canMove())
+                        ResourcesManagement.playSound(ResourcesManagement.getBorderHitSoundPath());
+                    if(!collisionList.get(1).canMove())
+                        ResourcesManagement.playSound(ResourcesManagement.getRacketHitSoundPath());
+                  
+                }
                 this.ballView.drawBall(ballModel.getX(), ballModel.getY(), ballModel.getRadius());
             }
             else {
+                ResourcesManagement.playSound(ResourcesManagement.getPlayerGoalSoundPath());
                 notifyScoreUpdate(ballModel.getNewPointTo());
                 ballModel.resetHasScore();
                 ballModel.restoreOriginalPosition();
-                //stopped = true; 
             }
             try {
-                Thread.sleep(500);
+                Thread.sleep(20);
             } catch(Exception ex) {}
 
         }
@@ -74,7 +82,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate{
 
     @Override
     public void notifyScoreUpdate(int playerNumber) {
-        obs.updateScore(playerNumber);
+        obs.executeOnScoreUpdate(playerNumber);
     }
 	
 }

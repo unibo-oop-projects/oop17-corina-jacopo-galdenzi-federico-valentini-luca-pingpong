@@ -8,12 +8,16 @@ import model.Score;
  *
  */
 public class ResourcesManagement {
+        private static boolean soundOn;;
 	private ResourcesManagement() {
-		
+		soundOn = false;
 	}
 	
 	private final static String CUSTOM_FONT= "Capture_it.ttf";
 	private final static String MENU_BUTTONS_SOUND = "menuButtons.wav";
+	private final static String PLAYER_GOAL_SOUND = "playerScore.wav";
+	private final static String RACKET_HIT_SOUND = "racketHit.wav";
+	private final static String BORDER_HIT_SOUND = "borderHit.wav";
 	private final static String RESOURCES_DIRECTORY = "resources";
 	private final static String MAIN_DIRECTORY = System.getProperty("user.dir");
 	private final static String FILE_SEPARATOR = System.getProperty("file.separator");
@@ -25,6 +29,14 @@ public class ResourcesManagement {
 	 * 
 	 * @return The path of the resource directory
 	 */
+	public static void switchSound() {
+	    if(soundOn == false) {
+	        soundOn = true;
+	    }
+	    else {
+	        soundOn = false; 
+	    }
+	}
 	private static String getResourceDirectoryPath() {
 		return MAIN_DIRECTORY+
 			   FILE_SEPARATOR+
@@ -72,6 +84,30 @@ public class ResourcesManagement {
 			   MENU_BUTTONS_SOUND;
 	}
 	/**
+         * 
+         * @return The path of the racket hit sound
+         */
+	public static String getRacketHitSoundPath() {
+            return getResourceDirectoryPath()+
+                       RACKET_HIT_SOUND;
+        }
+	       /**
+         * 
+         * @return The path of the border hit sound
+         */
+        public static String getBorderHitSoundPath() {
+            return getResourceDirectoryPath()+
+                       BORDER_HIT_SOUND;
+        }
+	/**
+         * 
+         * @return The path of the player gol sound
+         */
+        public static String getPlayerGoalSoundPath() {
+            return getResourceDirectoryPath()+
+                       PLAYER_GOAL_SOUND;
+        }
+	/**
 	 * 
 	 * @return The path of the score history file
 	 */
@@ -99,6 +135,8 @@ public class ResourcesManagement {
 	 * @param path The path of the file to be played
 	 */
 	public static void playSound(String path){
+	    if(soundOn) {
 		new SoundPlayer(SoundPlayer.loadSound(path));
+	    }
 	}
 }
