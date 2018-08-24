@@ -4,6 +4,8 @@ import java.awt.Point;
 import java.util.List;
 import java.util.Optional;
 
+import utilities.Direction;
+
 public interface Ball {
     int getX();
     int getY();
@@ -22,6 +24,7 @@ public interface Ball {
     void changeYDirection();
     void changeXDirection();
     Direction getXDirection();
+    Direction getYDirection();
     boolean hasScore();
     int getNewPointTo();
     void resetHasScore();
@@ -34,5 +37,4 @@ public interface Ball {
     void restoreInitialSpeed();
     List<Integer> getStateSpeed();
     List<BonusStrategy> getAppliedBonus();
-    Direction getYDirection();
 }

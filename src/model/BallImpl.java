@@ -1,6 +1,7 @@
 package model;
 
 import java.awt.Dimension;
+import utilities.Direction;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -266,6 +267,3 @@ public class BallImpl implements Ball{
     }
 }
 
-enum Direction {
-    LEFT, RIGHT, UP, DOWN
-}

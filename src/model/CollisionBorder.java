@@ -3,6 +3,8 @@ package model;
 import java.awt.Point;
 import java.util.Optional;
 
+import utilities.Direction;
+
 public class CollisionBorder implements Collision {
     private Ball ball;
     private boolean collisionInUpLane;

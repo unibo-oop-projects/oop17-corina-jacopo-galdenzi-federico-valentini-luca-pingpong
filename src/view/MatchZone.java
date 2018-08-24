@@ -53,9 +53,9 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
         if(start) {
                 width = this.getWidth();
                 height = this.getHeight();
-                racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*20)/100);
+                racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*10)/100);
                 start=false;
-                this.racket2=DrawRect.drawRacket((width*98)/100,(height*30)/100,(width*1)/100 , (height*20)/100);
+                this.racket2=DrawRect.drawRacket((width*98)/100,(height*30)/100,(width*1)/100 , (height*10)/100);
         }
         bonusList.forEach(e -> {
             g2.fill(e.getInstance());

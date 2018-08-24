@@ -7,7 +7,7 @@ import java.util.Random;
 
 import java.awt.Point;
 import java.util.ArrayList;
-
+import utilities.Direction;
 public class CollisionShape implements Collision {
     private List<Racket> rackets;
     private Ball ball;
