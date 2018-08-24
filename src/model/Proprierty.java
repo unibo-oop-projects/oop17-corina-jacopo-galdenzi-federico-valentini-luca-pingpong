@@ -8,6 +8,8 @@ import java.util.stream.IntStream;
 
 public class Proprierty {
     private List<Integer> speed;
+    private int x;
+    private int y;
     private boolean visibility;
     
     public Proprierty(int speedX, int speedY) {

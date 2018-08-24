@@ -104,6 +104,7 @@ public class BallImpl implements Ball{
         actualSpeed = getSpeedWithSigns();
     }
     public void move() {
+        actualSpeed = getSpeedWithSigns();
         if(directionYBall == Direction.UP) {
             if(positionY >= boundaries.getYBoundLaneUp()) {
                 this.positionY += this.actualSpeed.get(1);
@@ -140,6 +141,7 @@ public class BallImpl implements Ball{
                 //PLAYER LEFT SCORES
                 //I have to notify to someone that the left's player score
                 //Controller maybe?
+               
                 this.hasScore = true;
                 this.newPointTo = 2;
             }
@@ -155,6 +157,7 @@ public class BallImpl implements Ball{
             }
             else
             {
+               
                 this.hasScore = true;
                 this.newPointTo = 1;
             }

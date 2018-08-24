@@ -2,7 +2,7 @@ package view;
 
 import java.awt.Point;
 import java.awt.geom.Ellipse2D;
-
+import model.GameCostant;
 public class BonusView {
     private Ellipse2D bonus;
 
@@ -10,6 +10,10 @@ public class BonusView {
     public BonusView(Point p, int r) {
         this.bonus = new Ellipse2D.Double();
         this.drawBonus(p.x, p.y, r);
+    }
+    public BonusView(Point p) {
+        this.bonus = new Ellipse2D.Double();
+        this.drawBonus(p.x, p.y, GameCostant.BONUS_RADIUS);
     }
     
     private void drawBonus(int bonusX,int bonusY, int radius) {

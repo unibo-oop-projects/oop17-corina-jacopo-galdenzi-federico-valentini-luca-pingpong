@@ -4,6 +4,8 @@ import java.awt.Point;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
+import utilities.Direction;
+
 public class RacketImpl implements Racket {
 	private int width;		// properties of the paddle
 	private int height;
@@ -17,24 +19,23 @@ public class RacketImpl implements Racket {
     	this.yUp = y;
     	this.boundary = b;
     }
-    public Point move(int dir) {
-        if (dir == -1) {        // up equivale al pulsante freccia in su
-        	if(this.yUp + this.height + this.height/5 >= this.boundary.getYBoundLaneDown()) {
-        		this.yUp = this.boundary.getYBoundLaneDown()-this.height/5;
-        	}
-        	else{
-        		this.yUp = this.yUp +this.height/5;
+    public Point move(Direction dir) {
+        if (dir == Direction.down) {        // up equivale al pulsante freccia in su
+        	if (this.yUp + this.height + this.height / 4 >= this.boundary.getYBoundLaneDown()) {
+        	    this.yUp = this.boundary.getYBoundLaneDown()-this.height;
+        	} else {
+        	    this.yUp = this.yUp + this.height/4;
         	}
             return new Point(this.xUp, this.yUp);
-        } else if (dir == 1) {
-        	if(this.yUp - this.height/5 <= 0) {
+        } else if (dir == Direction.up) {
+        	if (this.yUp - this.height / 4 <= 0) {
         		this.yUp = 0;
         	}else {
-        		this.yUp = this.yUp - this.height/5;
+        		this.yUp = this.yUp - this.height/3;
         	}
             return new Point(this.xUp, this.yUp);
         }
-        return new Point(0, 0);		// this is an error
+        return new Point(-1, -1);		// this is an error
     }
 
     public int getXUp() {

@@ -25,4 +25,6 @@ public class GameCostant {
     public final static int MEDIUM_ANGLE_BALL = 20;
     
     public final static int MIN_ANGLE_BALL = 10;
+    public static final int BALL_RADIUS = 20;
+    public static final int BONUS_RADIUS = 20;
 }

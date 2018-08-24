@@ -26,7 +26,6 @@ public class SpeedBonus extends BonusStrategy {
     private boolean canApplyBonus() {
         this.canApplyBonus = true;
         if (!this.ball.getAppliedBonus().isEmpty()) {
-            
             if (this.ball.getAppliedBonus().stream().filter(x -> x.getClass().isAssignableFrom(SpeedBonus.class)).count() >= 2) {
                 this.canApplyBonus = false;
             }

@@ -7,11 +7,11 @@ import javax.swing.SwingUtilities;
 
 public class BallView {
     private Ellipse2D ball;
-    private GameView game;
+    private MatchZone game;
     
-    public BallView(GameView game) {
+    public BallView(MatchZone matchZone) {
         this.ball = new Ellipse2D.Double();
-        this.game = game;
+        this.game = matchZone;
     }
     
     public void drawBall(int ballX,int ballY, int radius) {

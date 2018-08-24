@@ -93,7 +93,6 @@ public class CollisionShape implements Collision {
         }
         
         this.ball.changeXDirection();
-        this.ball.changeYDirection();
         //System.out.println(this.ball.getActualSpeed());
     }
     @Override

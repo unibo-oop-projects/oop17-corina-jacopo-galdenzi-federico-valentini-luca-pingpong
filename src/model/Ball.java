@@ -12,6 +12,7 @@ public interface Ball {
     List<Integer> getActualSpeed();
     Boundary getBound();
     int getRadius();
+    Proprierty getState();
     void addAppliedBonus(BonusStrategy bs);
     void deleteAppliedBonus(BonusStrategy bs);
     void pauseAppliedBonus();
