@@ -11,7 +11,10 @@ public class GameCostant {
     
     public final static int BALL_MAX_SPEED_X = 25;
     
-    public final static int BALL_MIN_X_SPEED_X = 25;
+    public final static int BALL_MEDIUM_SPEED_X = 20;
+    
+    public final static int BALL_MIN_SPEED_X = 15;
+    
     
     
     public final static int BALL_SPEED_Y = 5;

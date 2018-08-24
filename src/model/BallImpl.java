@@ -260,7 +260,10 @@ public class BallImpl implements Ball{
     public List<BonusStrategy> getAppliedBonus() {
         return Collections.unmodifiableList(this.listBonusApplied);
     }
-    
+    public void restoreInitialSpeed() {
+        this.getStateSpeed().set(0, GameCostant.BALL_MEDIUM_SPEED_X);
+        this.getStateSpeed().set(1, GameCostant.MEDIUM_ANGLE_BALL);
+    }
 }
 
 enum Direction {

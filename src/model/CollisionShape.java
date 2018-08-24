@@ -69,22 +69,22 @@ public class CollisionShape implements Collision {
                 case 0:
                 case 1:
                     this.ball.getStateSpeed().set(1, rnd.nextInt((GameCostant.MAX_ANGLE_BALL - GameCostant.MEDIUM_ANGLE_BALL) + 1) + GameCostant.MEDIUM_ANGLE_BALL);
-                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.MAX_ANGLE_BALL - GameCostant.MEDIUM_ANGLE_BALL) + 1) + GameCostant.MEDIUM_ANGLE_BALL + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
+                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.BALL_MAX_SPEED_X - GameCostant.BALL_MEDIUM_SPEED_X) + 1) + GameCostant.BALL_MEDIUM_SPEED_X + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
                     break;
                 case 2:
-                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.MEDIUM_ANGLE_BALL - GameCostant.MIN_ANGLE_BALL) + 1) + GameCostant.MIN_ANGLE_BALL + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
+                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.BALL_MEDIUM_SPEED_X - GameCostant.BALL_MIN_SPEED_X) + 1) + GameCostant.BALL_MIN_SPEED_X + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
                     this.ball.getStateSpeed().set(1, rnd.nextInt((GameCostant.MEDIUM_ANGLE_BALL - GameCostant.MIN_ANGLE_BALL) + 1) + GameCostant.MIN_ANGLE_BALL);
                     break;
                 case 3:
-                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.MAX_ANGLE_BALL - GameCostant.MEDIUM_ANGLE_BALL) + 1) + GameCostant.MEDIUM_ANGLE_BALL + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
+                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.BALL_MEDIUM_SPEED_X - GameCostant.BALL_MIN_SPEED_X) + 1) + GameCostant.BALL_MIN_SPEED_X + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
                     this.ball.getStateSpeed().set(1, 0);
                     break;
                 case 4:
-                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.MEDIUM_ANGLE_BALL - GameCostant.MIN_ANGLE_BALL) + 1) + GameCostant.MIN_ANGLE_BALL + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
+                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.BALL_MEDIUM_SPEED_X - GameCostant.BALL_MIN_SPEED_X) + 1) + GameCostant.BALL_MIN_SPEED_X + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
                     this.ball.getStateSpeed().set(1, rnd.nextInt((GameCostant.MEDIUM_ANGLE_BALL - GameCostant.MIN_ANGLE_BALL) + 1) + GameCostant.MIN_ANGLE_BALL);
                     break;
                 case 5:
-                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.MAX_ANGLE_BALL - GameCostant.MEDIUM_ANGLE_BALL) + 1) + GameCostant.MEDIUM_ANGLE_BALL + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
+                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.BALL_MAX_SPEED_X - GameCostant.BALL_MEDIUM_SPEED_X) + 1) + GameCostant.BALL_MEDIUM_SPEED_X + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
                     this.ball.getStateSpeed().set(1, rnd.nextInt((GameCostant.MAX_ANGLE_BALL - GameCostant.MEDIUM_ANGLE_BALL) + 1) + GameCostant.MEDIUM_ANGLE_BALL);
                     break;
                 }

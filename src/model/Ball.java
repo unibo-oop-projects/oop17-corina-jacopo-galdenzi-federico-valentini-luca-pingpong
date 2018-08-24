@@ -31,6 +31,7 @@ public interface Ball {
     void makeBallInvisible();
     void handleHiding();
     boolean getBallVisibility();
+    void restoreInitialSpeed();
     List<Integer> getStateSpeed();
     List<BonusStrategy> getAppliedBonus();
     Direction getYDirection();
