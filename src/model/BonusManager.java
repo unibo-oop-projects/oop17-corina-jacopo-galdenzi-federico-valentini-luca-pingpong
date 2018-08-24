@@ -35,13 +35,14 @@ public class BonusManager {
         int middle = bound.getXBoundLaneRight() / 2;
         int start = middle - quarter;
         int end = middle + quarter;
+
         this.field = new Rectangle(start, 
                                    bound.getYBoundLaneUp(),
                                    end - start,
                                    bound.getYBoundLaneDown() - 2*GameCostant.BALL_RADIUS);
     }
     
-    public void generateExpectedMaximumBonus() {
+    public void generateExpectedMaximumBonus() { 
         int i = this.listBonus.size();
         while(i < this.numberOfBonus) {
             if(generateBonus()) {
@@ -53,10 +54,8 @@ public class BonusManager {
         Random rnd = new Random();
         x = rnd.nextInt((int) this.field.getMaxX() - (int) this.field.getMinX()) + (int) this.field.getMinX();
         y = rnd.nextInt((int)this.field.getMaxY());
-        if(listBonus.stream().anyMatch(bonus -> comparePosition(bonus.getPosition(), new Point(x,y)))) {
-            /*System.out.println("Bonus generati troppo vicini");
-            System.out.println("BONUS IN LIST: " + test);
-            System.out.println("BONUS GENERATE: " + new Point(x,y));*/
+
+      if (listBonus.stream().anyMatch(bonus -> comparePosition(bonus.getPosition(), new Point(x,y)))) {
             return false;
         }
         else {

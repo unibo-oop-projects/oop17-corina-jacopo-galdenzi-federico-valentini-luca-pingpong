@@ -50,4 +50,7 @@ public class RacketImpl implements Racket {
     public int getXDown() {
         return this.xUp+this.width;
     }
+    public int getHeight() {
+        return this.height;
+    }
 }

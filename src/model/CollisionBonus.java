@@ -23,7 +23,8 @@ public class CollisionBonus implements Collision {
     
     public boolean hasCollision() {
         Rectangle ballBound = new Rectangle(this.ball.getX(), this.ball.getY(), this.ball.getRadius(), this.ball.getRadius());
-        this.hitBonus = this.listBonus.stream()
+        List<Bonus> copyList = new ArrayList<>(listBonus);
+        this.hitBonus = copyList.stream()
             .filter(bonus -> getBounds(bonus.getPosition(), bonus.getRadius()).intersects(ballBound))
             .findFirst();
         if (hitBonus.isPresent()) {
@@ -39,16 +40,27 @@ public class CollisionBonus implements Collision {
         
         BonusStrategy bs = null;
         int bonusSeconds = 0;
+        int interval = 0;
         if(bt == BonusType.SPEED) {
             bs = new SpeedBonus();
+            interval = GameCostant.SPEED_BONUS_TIMER_INTERVAL;
             bonusSeconds = GameCostant.SPEED_BONUS_TIMER_DURATION;
         }
         else if(bt == BonusType.HIDE) {
             bs = new HidingBonus();
+            interval = GameCostant.VISIBILITY_BONUS_TIMER_INTERVAL;
             bonusSeconds = GameCostant.VISIBILITY_BONUS_TIMER_DURATION;
         }
-        bs.applyBonus(this.ball,bonusSeconds);
-        this.ball.addAppliedBonus(bs);
+        bs.applyBonus(this.ball,interval,bonusSeconds);
+        if(bs.getClass().isAssignableFrom(SpeedBonus.class)) {
+            if (((SpeedBonus) bs).getCanApplyBonus()) {
+                this.ball.addAppliedBonus(bs);
+            }
+        }
+        else {
+            this.ball.addAppliedBonus(bs);
+        }
+        
     }
     
     

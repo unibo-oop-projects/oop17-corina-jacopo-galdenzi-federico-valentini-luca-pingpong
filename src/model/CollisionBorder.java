@@ -3,6 +3,8 @@ package model;
 import java.awt.Point;
 import java.util.Optional;
 
+import utilities.Direction;
+
 public class CollisionBorder implements Collision {
     private Ball ball;
     private boolean collisionInUpLane;
@@ -22,7 +24,7 @@ public class CollisionBorder implements Collision {
 
         }
         //else if(this.ball.getY() > 0 && this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
-       else if(this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
+       else if(this.ball.getYDirection() == Direction.UP && this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
          
             collisionInUpLane = true;
         }

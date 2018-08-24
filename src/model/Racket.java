@@ -10,4 +10,5 @@ public interface Racket {
     public int getYUp();
     public int getYDown();
     public int getXDown();
+    public int getHeight();
 }

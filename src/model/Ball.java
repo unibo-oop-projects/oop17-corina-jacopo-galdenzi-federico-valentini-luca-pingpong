@@ -2,6 +2,7 @@ package model;
 
 import java.awt.Point;
 import java.util.List;
+import java.util.Optional;
 
 import utilities.Direction;
 
@@ -31,5 +32,8 @@ public interface Ball {
     void deleteAllAppliedBonus();
     void makeBallVisible();
     void makeBallInvisible();
+    void handleHiding();
     boolean getBallVisibility();
+    List<Integer> getStateSpeed();
+    List<BonusStrategy> getAppliedBonus();
 }

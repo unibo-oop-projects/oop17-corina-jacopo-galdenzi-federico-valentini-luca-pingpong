@@ -97,8 +97,6 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 			           theModel.setPlayer2Name(ScoreImpl.DEFAULT_P2_NAME);
 			           this.rAgent=Optional.of(new RacketAgent(this.ballModel,this.player2,this.theView));
 			        }
-	                        
-				//this.theView.getGameView().addMovePlayerListener(event2);
 			    theModel.resetScore();
 			    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 			    theView.getMatchZone().initializeMatchGraphics();

@@ -2,6 +2,9 @@ package model;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
+
+
 import java.awt.Point;
 import java.util.ArrayList;
 import utilities.Direction;
@@ -45,11 +48,57 @@ public class CollisionShape implements Collision {
         return false;
     }
     
+    private void ballBounce() {
+        int i;
+        List<Integer> listSection = new ArrayList<>();
+        int player = this.ball.getXDirection() == Direction.LEFT ? 0 : 1; 
+        int costantSection = (int) (this.rackets.get(player).getHeight() / 5);
+        int speedBonus=0;
+        Random rnd = new Random();
+        
+        listSection.add(this.rackets.get(player).getYUp());
+        int numberOfSpeedBonus = (int) this.ball.getAppliedBonus().stream().filter(x -> x.getClass().isAssignableFrom(SpeedBonus.class)).count();
+        System.out.println(numberOfSpeedBonus);
+        for(i = 0; i < GameCostant.NUMBER_OF_SECTION_BAR - 1; i++) {
+            listSection.add(listSection.get(i) + costantSection);
+            
+            if (this.ball.getY() >= listSection.get(i) 
+                    && this.ball.getY() <= listSection.get(i+1)) {
+                
+                switch(i) {
+                case 0:
+                case 1:
+                    this.ball.getStateSpeed().set(1, rnd.nextInt((GameCostant.MAX_ANGLE_BALL - GameCostant.MEDIUM_ANGLE_BALL) + 1) + GameCostant.MEDIUM_ANGLE_BALL);
+                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.MAX_ANGLE_BALL - GameCostant.MEDIUM_ANGLE_BALL) + 1) + GameCostant.MEDIUM_ANGLE_BALL + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
+                    break;
+                case 2:
+                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.MEDIUM_ANGLE_BALL - GameCostant.MIN_ANGLE_BALL) + 1) + GameCostant.MIN_ANGLE_BALL + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
+                    this.ball.getStateSpeed().set(1, rnd.nextInt((GameCostant.MEDIUM_ANGLE_BALL - GameCostant.MIN_ANGLE_BALL) + 1) + GameCostant.MIN_ANGLE_BALL);
+                    break;
+                case 3:
+                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.MAX_ANGLE_BALL - GameCostant.MEDIUM_ANGLE_BALL) + 1) + GameCostant.MEDIUM_ANGLE_BALL + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
+                    this.ball.getStateSpeed().set(1, 0);
+                    break;
+                case 4:
+                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.MEDIUM_ANGLE_BALL - GameCostant.MIN_ANGLE_BALL) + 1) + GameCostant.MIN_ANGLE_BALL + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
+                    this.ball.getStateSpeed().set(1, rnd.nextInt((GameCostant.MEDIUM_ANGLE_BALL - GameCostant.MIN_ANGLE_BALL) + 1) + GameCostant.MIN_ANGLE_BALL);
+                    break;
+                case 5:
+                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameCostant.MAX_ANGLE_BALL - GameCostant.MEDIUM_ANGLE_BALL) + 1) + GameCostant.MEDIUM_ANGLE_BALL + (numberOfSpeedBonus * GameCostant.BONUS_SPEED_X));
+                    this.ball.getStateSpeed().set(1, rnd.nextInt((GameCostant.MAX_ANGLE_BALL - GameCostant.MEDIUM_ANGLE_BALL) + 1) + GameCostant.MEDIUM_ANGLE_BALL);
+                    break;
+                }
+               
+            }
+        }
+        
+        this.ball.changeXDirection();
+        //System.out.println(this.ball.getActualSpeed());
+    }
     @Override
     public boolean hasCollision() {
         if (check()) {
-        
-            ball.changeXDirection();
+            this.ballBounce();
            // this.ball.getState().setSpeed(this.ball.getState().getSpeed().get(0) * (-1), this.ball.getState().getSpeed().get(1));
             collisionPoint = Optional.of(new Point(this.ball.getX(), this.ball.getY()));
             this.canMove = false;

@@ -4,8 +4,12 @@ import java.awt.Dimension;
 import utilities.Direction;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
+import java.util.ListIterator;
+import java.util.Optional;
 import java.util.Random;
+import java.util.stream.IntStream;
 
 public class BallImpl implements Ball{
     private int positionX;
@@ -65,16 +69,21 @@ public class BallImpl implements Ball{
         }
     }
     private List<Integer> getSpeedWithSigns() {
-        List<Integer> l = this.state.getSpeed();
-        if(directionXBall == Direction.LEFT) {
+        List<Integer> l = new ArrayList<>(this.state.getSpeed());
+        if((directionXBall == Direction.LEFT && l.get(0) > 0) || (directionXBall == Direction.RIGHT && l.get(0) < 0)) {
             l.set(0, -(l.get(0)));
         }
-        if(directionYBall == Direction.UP) {
+        if((directionYBall == Direction.UP && l.get(1) > 0) || (directionYBall == Direction.DOWN && l.get(1) < 0)) {
             l.set(1, -(l.get(1)));
         }
+       
         return l;
     }
+    public List<Integer> getStateSpeed() {
+        return this.state.getSpeed();
+    }
     public List<Integer> getActualSpeed() {
+        actualSpeed = this.getSpeedWithSigns();
         return actualSpeed;
     }
     public void changeXDirection() {
@@ -200,7 +209,9 @@ public class BallImpl implements Ball{
     public Direction getXDirection() {
         return this.directionXBall;
     }
-    
+    public Direction getYDirection() {
+        return this.directionYBall;
+    }
     public void addAppliedBonus(BonusStrategy bs) {
         this.listBonusApplied.add(bs);
     }
@@ -209,8 +220,14 @@ public class BallImpl implements Ball{
         this.listBonusApplied.remove(bs);
     }
     
+    
     public void deleteAllAppliedBonus() {
-        this.listBonusApplied.clear();
+        List<BonusStrategy> copyList = new ArrayList<>(this.listBonusApplied);
+        copyList.forEach(x -> {
+            x.cancelTimerBonus();
+            x.resetBonus();
+            this.deleteAppliedBonus(x);
+        });
     }
     
     public void pauseAppliedBonus() {
@@ -227,11 +244,22 @@ public class BallImpl implements Ball{
     public void makeBallInvisible() {
         this.state.makeBallInvisible();;
      }
+    public void handleHiding() {
+        if(this.state.getVisibility()) {
+            this.state.makeBallInvisible();
+        }
+        else
+        {
+            this.state.makeBallVisible();
+        }
+    }
+    
     public boolean getBallVisibility() {
         return this.state.getVisibility();
     }
-    public Direction getYDirection(){
-        return this.directionYBall;
+    @Override
+    public List<BonusStrategy> getAppliedBonus() {
+        return Collections.unmodifiableList(this.listBonusApplied);
     }
     
 }

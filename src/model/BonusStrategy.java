@@ -1,16 +1,21 @@
 package model;
 
+import utilities.Utility;
+
 public abstract class BonusStrategy {
     protected BonusTimer timerBonus;
     protected Ball ball;
+    protected int duration;
+    protected int interval;
     
-    protected void applyBonus(Ball ball,int seconds) {
+    protected void applyBonus(Ball ball, int interval, int duration) {
         this.ball = ball;
-        this.timerBonus = new BonusTimer(this,seconds);
-        startTimer();
+        this.duration = duration;
+        this.interval = interval;
     }
     
-    private void startTimer() {
+    protected void startTimer() {
+        timerBonus = new BonusTimer(this, this.interval, this.duration);
         this.timerBonus.start();
     }
     
@@ -22,9 +27,11 @@ public abstract class BonusStrategy {
     }
     
     protected void cancelTimerBonus() {
-        this.timerBonus.cancel();
-        resetBonus();
+        try {
+            this.timerBonus.cancel(); 
+        }
+        catch(Exception ex) {}
     }
-    
     protected abstract void resetBonus();
+   
 }
