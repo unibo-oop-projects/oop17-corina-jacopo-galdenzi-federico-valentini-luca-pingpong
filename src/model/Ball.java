@@ -3,6 +3,8 @@ package model;
 import java.awt.Point;
 import java.util.List;
 
+import utilities.Direction;
+
 public interface Ball {
     int getX();
     int getY();
@@ -21,6 +23,7 @@ public interface Ball {
     void changeYDirection();
     void changeXDirection();
     Direction getXDirection();
+    Direction getYDirection();
     boolean hasScore();
     int getNewPointTo();
     void resetHasScore();

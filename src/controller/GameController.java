@@ -80,6 +80,13 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 		theView.getStartView().addPlayButtonListener(e ->{
 		    int width,height;
 			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+			width = this.theView.getMatchZone().getWidth();
+                        height = this.theView.getMatchZone().getHeight();
+                        this.boundary = new Boundary(new Dimension(theView.getMatchZone().getWidth(),theView.getMatchZone().getHeight()));
+                        this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100 , (height*10)/100,this.boundary);
+                        this.player2 = new RacketImpl((width*98)/100,(height*30)/100,(width*1)/100 , (height*10)/100,this.boundary);
+                        this.ballModel = new BallImpl(new Dimension(this.theView.getMatchZone().getWidth(),this.theView.getMatchZone().getHeight()),GameCostant.BALL_RADIUS);
+                        ball = new BallAgent(ballModel,theView.getMatchZone().getBall(),player1,player2,this,theView.getMatchZone());
 			if((result=theView.getMatchZone().showGameModeBox()) != -1) {
 				theModel.setPlayer1Name(theView.getMatchZone().showPlayerNameBox(1));
 				if(result == 0) {
@@ -90,24 +97,17 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 			           theModel.setPlayer2Name(ScoreImpl.DEFAULT_P2_NAME);
 			           this.rAgent=Optional.of(new RacketAgent(this.ballModel,this.player2,this.theView));
 			        }
-	                        width = this.theView.getMatchZone().getWidth();
-	                        height = this.theView.getMatchZone().getHeight();
-	                        this.boundary = new Boundary(new Dimension(theView.getMatchZone().getWidth(),theView.getMatchZone().getHeight()));
-	                        this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100 , (height*10)/100,this.boundary);
-				this.player2 = new RacketImpl((width*98)/100,(height*30)/100,(width*1)/100 , (height*10)/100,this.boundary);
-				
+	                        
 				//this.theView.getGameView().addMovePlayerListener(event2);
 			    theModel.resetScore();
-			    this.ballModel = new BallImpl(new Dimension(this.theView.getMatchZone().getWidth(),this.theView.getMatchZone().getHeight()),GameCostant.BALL_RADIUS);
-			    ball = new BallAgent(ballModel,theView.getMatchZone().getBall(),player1,player2,this,theView.getMatchZone());
 			    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 			    theView.getMatchZone().initializeMatchGraphics();
+                            ball.start();
+                                theModel.startMatch();
+                                theView.getMatchZone().setScore(theModel.getScore1(),theModel.getScore2());
 			    if(this.rAgent.isPresent()) {
 		                    this.rAgent.get().start();
 		            }
-	                    ball.start();
-				theModel.startMatch();
-				theView.getMatchZone().setScore(theModel.getScore1(),theModel.getScore2());
 			}
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
@@ -202,22 +202,22 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
         Point p;
         switch (key) {
         case KeyEvent.VK_S:
-            p = player1.move(Direction.down);
+            p = player1.move(Direction.DOWN);
             theView.getMatchZone().movePlayer(p, 1);
             break;
         case KeyEvent.VK_W:
-            p = player1.move(Direction.up);
+            p = player1.move(Direction.UP);
             theView.getMatchZone().movePlayer(p, 1);
             break;
         case KeyEvent.VK_DOWN:
             if (!rAgent.isPresent()) {
-                p = player2.move(Direction.down);
+                p = player2.move(Direction.DOWN);
                 theView.getMatchZone().movePlayer(p,2);
             }
             break;
         case KeyEvent.VK_UP:
             if (!rAgent.isPresent()) {
-                p = player2.move(Direction.up);
+                p = player2.move(Direction.UP);
                 theView.getMatchZone().movePlayer(p,2);
             }
             break;

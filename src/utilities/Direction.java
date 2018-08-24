@@ -1,2 +1,2 @@
 package utilities;
-public enum Direction {up,down};
+public enum Direction {UP,DOWN,LEFT,RIGHT};

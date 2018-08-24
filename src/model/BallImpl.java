@@ -1,6 +1,7 @@
 package model;
 
 import java.awt.Dimension;
+import utilities.Direction;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -229,9 +230,9 @@ public class BallImpl implements Ball{
     public boolean getBallVisibility() {
         return this.state.getVisibility();
     }
+    public Direction getYDirection(){
+        return this.directionYBall;
+    }
     
 }
 
-enum Direction {
-    LEFT, RIGHT, UP, DOWN
-}

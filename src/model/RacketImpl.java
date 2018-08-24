@@ -20,14 +20,14 @@ public class RacketImpl implements Racket {
     	this.boundary = b;
     }
     public Point move(Direction dir) {
-        if (dir == Direction.down) {        // up equivale al pulsante freccia in su
+        if (dir == Direction.DOWN) {        // up equivale al pulsante freccia in su
         	if (this.yUp + this.height + this.height / 4 >= this.boundary.getYBoundLaneDown()) {
         	    this.yUp = this.boundary.getYBoundLaneDown()-this.height;
         	} else {
         	    this.yUp = this.yUp + this.height/4;
         	}
             return new Point(this.xUp, this.yUp);
-        } else if (dir == Direction.up) {
+        } else if (dir == Direction.UP) {
         	if (this.yUp - this.height / 4 <= 0) {
         		this.yUp = 0;
         	}else {

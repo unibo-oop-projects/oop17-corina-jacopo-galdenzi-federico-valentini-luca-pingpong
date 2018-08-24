@@ -22,16 +22,17 @@ public class RacketAgent extends Thread{
         while (true) {
             try {
                 if (b.getY() - player2.getYUp() > 0) {
-                    p = player2.move(Direction.down);
+                    p = player2.move(Direction.DOWN);
                     theView.getMatchZone().movePlayer(p, 2);
                 } else {
-                    p = player2.move(Direction.up);
+                    p = player2.move(Direction.UP);
                     theView.getMatchZone().movePlayer(p, 2);
                 }
-                try {
-                    sleep(50);
-                } catch(Exception ex) {}
+                    sleep(80);
             } catch (java.lang.NullPointerException e) {
+               // e.printStackTrace();
+            }
+            catch (InterruptedException e) {
                 e.printStackTrace();
             }
         }
