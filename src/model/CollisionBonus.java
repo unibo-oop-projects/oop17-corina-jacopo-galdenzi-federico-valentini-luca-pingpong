@@ -1,17 +1,69 @@
 package model;
 
+import java.awt.Dimension;
+import java.awt.Point;
+import java.awt.Rectangle;
+import java.awt.geom.Ellipse2D;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Predicate;
+
 public class CollisionBonus implements Collision {
     private Ball ball;
-    private Object bonus;
+    private List<Bonus> listBonus;
+    private Optional<Bonus> hitBonus;
+    private Optional<Point> collisionPoint;
     
-    public CollisionBonus(Ball ball, Object bonus) {
+    public CollisionBonus(Ball ball, List<Bonus> listBonus) {
+        this.listBonus = new ArrayList<>();
         this.ball = ball;
-        this.bonus = bonus;
+        this.listBonus = listBonus;
     }
     
     public boolean hasCollision() {
+        Rectangle ballBound = new Rectangle(this.ball.getX(), this.ball.getY(), this.ball.getRadius(), this.ball.getRadius());
+        this.hitBonus = this.listBonus.stream()
+            .filter(bonus -> getBounds(bonus.getPosition(), bonus.getRadius()).intersects(ballBound))
+            .findFirst();
+        if (hitBonus.isPresent()) {
+            createBonus(hitBonus.get().getType());
+            listBonus.remove(hitBonus.get());
+            collisionPoint = Optional.of(hitBonus.get().getPosition());
+            return true;
+        }
+        collisionPoint = Optional.empty();
         return false;
     }
+    private void createBonus(BonusType bt) {
+        
+        BonusStrategy bs = null;
+        int bonusSeconds = 0;
+        if(bt == BonusType.SPEED) {
+            bs = new SpeedBonus();
+            bonusSeconds = GameCostant.SPEED_BONUS_TIMER_DURATION;
+        }
+        else if(bt == BonusType.HIDE) {
+            bs = new HidingBonus();
+            bonusSeconds = GameCostant.VISIBILITY_BONUS_TIMER_DURATION;
+        }
+        bs.applyBonus(this.ball,bonusSeconds);
+        this.ball.addAppliedBonus(bs);
+    }
+    
+    
+    
+    private Ellipse2D getBounds(Point p, int radius) {
+        return new Ellipse2D.Double(p.x,p.y,radius,radius);
+        
+    }
+
+    @Override
+    public Optional<Point> getCollisionPoint() {
+        return (this.hitBonus.isPresent()) ? Optional.of(this.hitBonus.get().getPosition()) : Optional.empty();
+    }
+
+    @Override
     public boolean canMove() {
         return true;
     }

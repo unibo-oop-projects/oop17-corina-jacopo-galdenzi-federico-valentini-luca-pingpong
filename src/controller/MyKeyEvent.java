@@ -17,15 +17,15 @@ public class MyKeyEvent extends KeyAdapter {
         Iterator<Integer> it = l.iterator();
         while (it.hasNext()) {
             int el = it.next();
-            if (el != KeyEvent.VK_ESCAPE && el != KeyEvent.VK_ENTER) {
-                this.ctrl.manageKey(el);
+            if (el != KeyEvent.VK_ESCAPE) {
+                this.ctrl.movePlayer(el);
             }
         }
     }
     @Override
     public synchronized void keyReleased(final KeyEvent e) {
         l.remove(e.getKeyCode());
-        //this.ctrl.manageKey(e.getKeyCode());      non c'e' bisogno di questo
+        this.ctrl.pauseGame(e.getKeyCode());
     }
 
     @Override

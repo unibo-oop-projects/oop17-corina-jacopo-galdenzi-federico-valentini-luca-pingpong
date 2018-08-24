@@ -9,10 +9,10 @@ import utilities.Direction;
 import view.View;
 
 public class RacketAgent extends Thread{
-    private BallImpl b;
+    private Ball b;
     private Racket player2;
     private View theView;
-    public RacketAgent(BallImpl ballModel,Racket player2,View v) {
+    public RacketAgent(Ball ballModel,Racket player2,View v) {
         this.b = ballModel;
         this.player2 = player2;
         this.theView = v;
@@ -23,10 +23,10 @@ public class RacketAgent extends Thread{
             try {
                 if (b.getY() - player2.getYUp() > 0) {
                     p = player2.move(Direction.down);
-                    theView.getGameView().movePlayer(p, 2);
+                    theView.getMatchZone().movePlayer(p, 2);
                 } else {
                     p = player2.move(Direction.up);
-                    theView.getGameView().movePlayer(p, 2);
+                    theView.getMatchZone().movePlayer(p, 2);
                 }
                 try {
                     sleep(50);
