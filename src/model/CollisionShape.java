@@ -48,6 +48,7 @@ public class CollisionShape implements Collision {
     @Override
     public boolean hasCollision() {
         if (check()) {
+        
             ball.changeXDirection();
            // this.ball.getState().setSpeed(this.ball.getState().getSpeed().get(0) * (-1), this.ball.getState().getSpeed().get(1));
             collisionPoint = Optional.of(new Point(this.ball.getX(), this.ball.getY()));

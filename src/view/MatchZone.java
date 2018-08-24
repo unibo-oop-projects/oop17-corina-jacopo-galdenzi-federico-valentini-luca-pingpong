@@ -51,8 +51,8 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
         super.paintComponent(g2);
         
         if(start) {
-                            width = this.getWidth();
-                            height = this.getHeight();
+                width = this.getWidth();
+                height = this.getHeight();
                 racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*8)/100);
                 start=false;
                 this.racket2=DrawRect.drawRacket((width*98)/100,(height*30)/100,(width*1)/100 , (height*8)/100);
@@ -99,7 +99,7 @@ public void movePlayer(Point p,int pl) {
     }else if(pl == 2) {
         this.racket2.setLocation(p);
     }
-    repaint();
+    refresh();
     Toolkit.getDefaultToolkit().sync();
 }
     public Rectangle getRacket1() {
@@ -114,10 +114,19 @@ public void movePlayer(Point p,int pl) {
         score.setText(String.valueOf(p1)+" - "+String.valueOf(p2)); 
     }
     public void moveBall() {
+        refresh();
+        Toolkit.getDefaultToolkit().sync();
+        
+    }
+    public void refresh() {
         repaint();
         Toolkit.getDefaultToolkit().sync();
         
-}
+    }
+    public void initializeMatchGraphics() {
+        start = true;
+        refresh();
+    }
     public BallView getBall() {
         return this.ball;
     }
@@ -158,7 +167,7 @@ public void movePlayer(Point p,int pl) {
 public void removeBonus(Point bonus) {
     SwingUtilities.invokeLater(() -> {
         bonusList.remove(new BonusView(bonus));
-        repaint();
+        refresh();
     });
 
 }

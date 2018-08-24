@@ -19,7 +19,6 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
     private List<Collision> collisionList;
     private BonusManager bm;
     private GraphicBonusShowObserver graphicObs;
-    private List<Bonus> bonus;
     private List<BonusGenerationTimer> bonusGenerationTimers;
     
     public BallAgent(Ball ballModel, BallView ballView,Racket racketOne, Racket racketTwo,ScoreUpdateObserver obs,GraphicBonusShowObserver obs2) {
@@ -30,7 +29,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
         this.obs = obs;
         this.graphicObs = obs2;
         
-        bm = new BonusManager(20,this.ballModel.getBound());
+        bm = new BonusManager(2,this.ballModel.getBound());
         this.bm.generateExpectedMaximumBonus();
         this.bm.getListBonus().forEach(x -> this.graphicObs.addBonus(x));
         
@@ -96,6 +95,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                 ResourcesManagement.playSound(ResourcesManagement.getPlayerGoalSoundPath());
                 notifyScoreUpdate(ballModel.getNewPointTo());
                 ballModel.resetHasScore();
+                ballModel.changeXDirection();
                 ballModel.restoreOriginalPosition();
             }
             try {
