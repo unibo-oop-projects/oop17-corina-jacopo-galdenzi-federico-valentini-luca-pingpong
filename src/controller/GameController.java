@@ -30,6 +30,7 @@ import model.BonusImpl;
 import model.BonusType;
 import model.Boundary;
 import model.ExpiringTimerObserver;
+import model.GameCostant;
 import model.GameModel;
 import model.MatchTimer;
 import model.OptionsValues;
@@ -69,14 +70,14 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 		this.options = new OptionsValues();
 		this.optManager = new OptionsManager();
 		this.theModel = new GameModel(this,this,options.getTimerSeconds(),options.getMaxScore());
-		theView.getGameView().setOptionsValues(options);
+		theView.getMatchZone().setOptionsValues(options);
 		pm = new PauseManager();
 		theView.getStartView().addPlayButtonListener(e ->{
 			ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
-			if((result=theView.getGameView().showGameModeBox()) != -1) {
-				theModel.setPlayer1Name(theView.getGameView().showPlayerNameBox(1));
+			if((result=theView.getMatchZone().showGameModeBox()) != -1) {
+				theModel.setPlayer1Name(theView.getMatchZone().showPlayerNameBox(1));
 				if(result == 0) {
-				  theModel.setPlayer2Name(theView.getGameView().showPlayerNameBox(2));
+				  theModel.setPlayer2Name(theView.getMatchZone().showPlayerNameBox(2));
 				}
 				else {
 					theModel.setPlayer2Name(ScoreImpl.DEFAULT_P2_NAME);
@@ -84,21 +85,21 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 				int width,height;
 				
 				
-	                        width = this.theView.getGameView().getWidth();
-	                        height = this.theView.getGameView().getHeight();
-	                        this.boundary = new Boundary(new Dimension(theView.getGameView().getWidth(),theView.getGameView().getHeight()));
+	                        width = this.theView.getMatchZone().getWidth();
+	                        height = this.theView.getMatchZone().getHeight();
+	                        this.boundary = new Boundary(new Dimension(theView.getMatchZone().getWidth(),theView.getMatchZone().getHeight()));
 	                        this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100 , (height*8)/100,this.boundary);
 				this.player2 = new RacketImpl((width*98)/100,(height*30)/100,(width*1)/100 , (height*8)/100,this.boundary);
 				this.event = new MyKeyEvent();
-				this.theView.getGameView().addMovePlayerListener(event);
+				this.theView.getMatchZone().addMovePlayerListener(event);
 				//this.theView.getGameView().addMovePlayerListener(event2);
 			    theModel.resetScore();
-			    this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),20);
-			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1,player2,this,theView.getGameView());
+			    this.ballModel = new BallImpl(new Dimension(this.theView.getMatchZone().getWidth(),this.theView.getMatchZone().getHeight()),GameCostant.BALL_RADIUS);
+			    ball = new BallAgent(ballModel,theView.getMatchZone().getBall(),player1,player2,this,theView.getMatchZone());
 			    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 	                    ball.start();
 				theModel.startMatch();
-				theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
+				theView.getMatchZone().setScore(theModel.getScore1(),theModel.getScore2());
 			}
 		});
 		theView.getStartView().addStatisticsButtonListener(e ->{
@@ -199,19 +200,19 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 	    switch (key) {
             case KeyEvent.VK_S:
                 p = player1.move(-1);
-                theView.getGameView().movePlayer(p,1);
+                theView.getMatchZone().movePlayer(p,1);
                 break;
             case KeyEvent.VK_W:
                 p = player1.move(1);
-                theView.getGameView().movePlayer(p,1);
+                theView.getMatchZone().movePlayer(p,1);
                 break;
             case KeyEvent.VK_DOWN:
                 p = player2.move(-1);
-                theView.getGameView().movePlayer(p,2);
+                theView.getMatchZone().movePlayer(p,2);
                 break;
             case KeyEvent.VK_UP:
                 p = player2.move(1);
-                theView.getGameView().movePlayer(p,2);
+                theView.getMatchZone().movePlayer(p,2);
                 break;
             default:
                 break;
@@ -244,7 +245,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 			goToPanel(theView.getPauseView().getName());
 		}
 		private void resume() {
-			goToPanel(theView.getGameView().getName());
+			goToPanel(theView.getMatchZone().getName());
 			ball.resumeAgent();	
 			theModel.resumeMatchTimer();
 		}
@@ -297,7 +298,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 			else if(COLORSTRINGS.BackgroundColor.equals(s)) {
 				options.setBackgroundColor(c);
 			}
-			theView.getGameView().setOptionsValues(options);
+			theView.getMatchZone().setOptionsValues(options);
 		}
 		public void applyImagesOptions() {
 			IMAGESSTRINGS s = theView.getOptionsView().changingImage();
@@ -314,7 +315,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 				m = null;
 			}
 			options.setBallImage(m);
-			theView.getGameView().setOptionsValues(options);
+			theView.getMatchZone().setOptionsValues(options);
 		}
 		public void applySoundOptions() {
 			options.setSoundEnabled(theView.getOptionsView().isSoundEnabled());
@@ -333,7 +334,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 				theModel.setExpiringTimerObserver(null);
 			}
 			theModel.setTimerValue(time);
-			theView.getGameView().setOptionsValues(options);
+			theView.getMatchZone().setOptionsValues(options);
 			
 			
 			
@@ -353,14 +354,14 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
         else if(playerNumber == 2) {
             theModel.addScorePlayer2();
         }
-        theView.getGameView().setScore(theModel.getScore1(),theModel.getScore2());
+        theView.getMatchZone().setScore(theModel.getScore1(),theModel.getScore2());
         if(theModel.getWinnerScoreMode() >= 0) {
             gameLoopEnd();
         }
     }
     @Override
     public void executeOnTimerUpdate(long remainingTime) {
-            theView.getGameView().showRemainingTime((int)(remainingTime/Utility.MSEC_CONST));
+            theView.getMatchZone().showRemainingTime((int)(remainingTime/Utility.MSEC_CONST));
     }
     @Override
     public void executeOnTimerExpiration() {

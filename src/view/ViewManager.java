@@ -66,6 +66,9 @@ public class ViewManager implements View {
     public GameView getGameView() {
         return gameView;
     }
+    public MatchZone getMatchZone() {
+        return gameView.getMatchZone();
+    }
     public StatisticsView getStatisticsView() {
         return statisticsView;
     }
