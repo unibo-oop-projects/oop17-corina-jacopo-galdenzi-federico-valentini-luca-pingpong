@@ -87,13 +87,13 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 	                        width = this.theView.getGameView().getWidth();
 	                        height = this.theView.getGameView().getHeight();
 	                        this.boundary = new Boundary(new Dimension(theView.getGameView().getWidth(),theView.getGameView().getHeight()));
-	                        this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100 , (height*8)/100,this.boundary);
-				this.player2 = new RacketImpl((width*98)/100,(height*30)/100,(width*1)/100 , (height*8)/100,this.boundary);
+	                        this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100 , (height*15)/100,this.boundary);
+				this.player2 = new RacketImpl((width*98)/100,(height*30)/100,(width*1)/100 , (height*15)/100,this.boundary);
 				this.event = new MyKeyEvent();
 				this.theView.getGameView().addMovePlayerListener(event);
 				//this.theView.getGameView().addMovePlayerListener(event2);
 			    theModel.resetScore();
-			    this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),20);
+			    this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),(int) (this.theView.getGameView().getWidth() * 4/250));
 			    ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1,player2,this,theView.getGameView());
 			    goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
 	                    ball.start();

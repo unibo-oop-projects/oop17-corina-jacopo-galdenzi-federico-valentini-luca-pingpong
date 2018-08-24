@@ -8,8 +8,9 @@ public class HidingBonus extends BonusStrategy {
     }
     
     @Override
-    protected void applyBonus(Ball ball,int seconds) {
-        super.applyBonus(ball,seconds);
+    protected void applyBonus(Ball ball,int interval,int duration) {
+        super.applyBonus(ball,interval,duration);
+        this.startTimer();
         this.ball.makeBallInvisible();
     }
 

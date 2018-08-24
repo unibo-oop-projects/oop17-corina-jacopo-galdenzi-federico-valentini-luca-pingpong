@@ -22,7 +22,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
     private List<Bonus> bonus;
     private List<BonusGenerationTimer> bonusGenerationTimers;
     
-    public BallAgent(Ball ballModel, BallView ballView,Racket racketOne, Racket racketTwo,ScoreUpdateObserver obs,GraphicBonusShowObserver obs2) {
+    public BallAgent(final Ball ballModel, final BallView ballView,final Racket racketOne, final Racket racketTwo,final ScoreUpdateObserver obs,final GraphicBonusShowObserver obs2) {
         
         this.ballModel = ballModel;
         this.ballView = ballView;
@@ -30,7 +30,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
         this.obs = obs;
         this.graphicObs = obs2;
         
-        bm = new BonusManager(5,this.ballModel.getBound());
+        bm = new BonusManager(100,this.ballModel.getBound());
         this.bm.generateExpectedMaximumBonus();
         this.bm.getListBonus().forEach(x -> this.graphicObs.addBonus(x));
         
@@ -41,45 +41,53 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
         bonusGenerationTimers = new ArrayList<>();
     }
    
-	public void pauseAgent() {
+	public final void pauseAgent() {
     	stopped = true;
     	this.ballModel.pauseAppliedBonus();
     	this.pauseBonusGeneratorTimers();
     	this.suspend();
     }
-    public void resumeAgent() {
+    public final void resumeAgent() {
     	stopped = false;
     	this.ballModel.resumeAppliedBonus();
     	this.resumeBonusGeneratorTimers();
     	this.resume();
     }
-    public void stopAgent() {
+    public final void stopAgent() {
     	stopped = true;
     	this.stopBonusGeneratorTimers();
     	this.ballModel.deleteAllAppliedBonus();
     	this.graphicObs.clearBonus();
     	this.resume();
     }
-    public boolean hasStopped() {
+    public final boolean hasStopped() {
 		return stopped;
 	}
-    public void run() {
+    public final void run() {
         
         stopped = false;
         while(!hasStopped()) {
          
             if(!ballModel.hasScore()) {
-                collisionList.forEach(c -> c.hasCollision());
+                try {
+                    collisionList.forEach(c -> c.hasCollision());
+                }catch (Exception ex ) {
+                    ex.printStackTrace();
+                }
                 
                 
                 
-                if (collisionList.stream().allMatch(c -> c.canMove())) 
-                    this.ballModel.move(); 
                 
-                if(!collisionList.get(0).getCollisionPoint().isPresent())
-                   ResourcesManagement.playSound(ResourcesManagement.getBorderHitSoundPath());
-                if(!collisionList.get(1).getCollisionPoint().isPresent())
-                        ResourcesManagement.playSound(ResourcesManagement.getRacketHitSoundPath());
+                if (collisionList.stream().allMatch(c -> c.canMove())) {
+                    this.ballModel.move();
+                } 
+                
+                if(collisionList.get(0).getCollisionPoint().isPresent()) {
+                    ResourcesManagement.playSound(ResourcesManagement.getBorderHitSoundPath());
+                }
+                if(collisionList.get(1).getCollisionPoint().isPresent()) {
+                    ResourcesManagement.playSound(ResourcesManagement.getRacketHitSoundPath());
+                }
                     if(collisionList.get(2).getCollisionPoint().isPresent()) {
                         Random rnd = new Random();
                         graphicObs.removeBonus(collisionList.get(2).getCollisionPoint().get());
@@ -96,6 +104,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                 ResourcesManagement.playSound(ResourcesManagement.getPlayerGoalSoundPath());
                 notifyScoreUpdate(ballModel.getNewPointTo());
                 ballModel.resetHasScore();
+                ballModel.deleteAllAppliedBonus();
                 ballModel.restoreOriginalPosition();
             }
             try {
@@ -106,17 +115,17 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
     }
 
     @Override
-    public void addObserver(ScoreUpdateObserver s) {
+    public final void addObserver(final ScoreUpdateObserver s) {
         this.obs = s;
     }
 
     @Override
-    public void notifyScoreUpdate(int playerNumber) {
+    public final void notifyScoreUpdate(final int playerNumber) {
         obs.executeOnScoreUpdate(playerNumber);
     }
 
     @Override
-    public void addGraphicBonusShowObserver(GraphicBonusShowObserver obs) {
+    public final void addGraphicBonusShowObserver(final GraphicBonusShowObserver obs) {
         this.graphicObs = obs;
     }
     private void resumeBonusGeneratorTimers() {
