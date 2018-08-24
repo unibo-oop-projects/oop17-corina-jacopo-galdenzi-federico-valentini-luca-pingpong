@@ -78,9 +78,9 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
                 width = this.theView.getGameView().getWidth();
                 height = this.theView.getGameView().getHeight();
                 this.boundary = new Boundary(new Dimension(theView.getGameView().getWidth(),theView.getGameView().getHeight()));
-                this.player2 = new RacketImpl((width*98)/100,(height*30)/100,(width*1)/100 , (height*8)/100,this.boundary);
+                this.player2 = new RacketImpl((width*98)/100,(height*30)/100,(width*1)/100 , (height*10)/100,this.boundary);
                 this.ballModel = new BallImpl(new Dimension(this.theView.getGameView().getWidth(),this.theView.getGameView().getHeight()),20);
-                this.event = new MyKeyEvent();
+                this.event = new MyKeyEvent(this);
                 this.theView.getGameView().addMovePlayerListener(event);
                 if(result == 0) {
                     theModel.setPlayer2Name(theView.getGameView().showPlayerNameBox(2));
@@ -90,7 +90,7 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
                     theModel.setPlayer2Name(ScoreImpl.DEFAULT_P2_NAME);
                     this.rAgent=Optional.of(new RacketAgent(this.ballModel,this.player2,this.theView));
                 }
-                this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100 , (height*8)/100,this.boundary);
+                this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100 , (height*10)/100,this.boundary);
                 //this.theView.getGameView().addMovePlayerListener(event2);
                 theModel.resetScore();
                 ball = new BallAgent(ballModel,theView.getGameView().getBall(),player1,player2,this);
@@ -181,36 +181,35 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
     }
 
 
-    private void manageKey(int key) {
+    public void manageKey(final int key) {
         movePlayer(key);
         pauseGame(key);
-
     }
-    private void pauseGame(int key) {
-        if(key == KeyEvent.VK_ESCAPE || key == KeyEvent.VK_ENTER) {
+    private void pauseGame(final int key) {
+        if (key == KeyEvent.VK_ESCAPE || key == KeyEvent.VK_ENTER) {
             pm.invokePauseMenu();
         }
     }
 
-    private void movePlayer(int key) {
+    private void movePlayer(final int key) {
         Point p;
         switch (key) {
         case KeyEvent.VK_S:
             p = player1.move(Direction.down);
-            theView.getGameView().movePlayer(p,1);
+            theView.getGameView().movePlayer(p, 1);
             break;
         case KeyEvent.VK_W:
             p = player1.move(Direction.up);
-            theView.getGameView().movePlayer(p,1);
+            theView.getGameView().movePlayer(p, 1);
             break;
         case KeyEvent.VK_DOWN:
-            if(!rAgent.isPresent()) {
+            if (!rAgent.isPresent()) {
                 p = player2.move(Direction.down);
                 theView.getGameView().movePlayer(p,2);
             }
             break;
         case KeyEvent.VK_UP:
-            if(!rAgent.isPresent()) {
+            if (!rAgent.isPresent()) {
                 p = player2.move(Direction.up);
                 theView.getGameView().movePlayer(p,2);
             }
@@ -257,33 +256,6 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
 
         }
     }
-
-    private class MyKeyEvent extends KeyAdapter {
-        private Set<Integer> l = new HashSet<Integer>();
-        public synchronized void keyPressed(KeyEvent e){
-            l.add(e.getKeyCode());
-            Iterator<Integer> it = l.iterator();
-            while(it.hasNext()) {
-                int el = it.next();
-                if(el != KeyEvent.VK_ESCAPE && el!=KeyEvent.VK_ENTER)
-                    manageKey(el);
-            }
-
-        }
-        @Override
-        public synchronized void keyReleased(KeyEvent e) {
-            l.remove(e.getKeyCode());
-            manageKey(e.getKeyCode());
-
-        }
-
-        @Override
-        public void keyTyped(java.awt.event.KeyEvent e) {
-
-        }
-    }
-
-
     private class OptionsManager {
         public void applyColorOptions() {
             COLORSTRINGS s = theView.getOptionsView().changingColor();
@@ -369,12 +341,10 @@ public class GameController implements TimerObserver,ExpiringTimerObserver,Score
     public void executeOnTimerExpiration() {
         gameLoopEnd();
         JOptionPane.showMessageDialog(null, theModel.getWinnerTimerMode());
-        
     }
     private void gameLoopEnd() {
         ball.stopAgent();
         ResourcesManagement.saveScore(theModel.getScore());
         goToPanel(theView.getStartView().getName());
     }
-
 }

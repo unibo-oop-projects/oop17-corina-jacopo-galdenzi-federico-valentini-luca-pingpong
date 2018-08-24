@@ -57,9 +57,9 @@ public class GameView extends JPanel {
         if(start) {
             width = this.getWidth();
             height = this.getHeight();
-            racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*8)/100);
+            racket1 = DrawRect.drawRacket((width * 2) / 100, (height * 30) / 100,(width * 1)/100 , (height*10)/100);
             start=false;
-            this.racket2=DrawRect.drawRacket((width*98)/100,(height*30)/100,(width*1)/100 , (height*8)/100);
+            this.racket2=DrawRect.drawRacket((width*98)/100,(height*30)/100,(width*1)/100 , (height*10)/100);
         }
 
         setBackground(opt.getBackgroundColor());
@@ -94,8 +94,9 @@ public class GameView extends JPanel {
         this.addKeyListener(l);
     }
     public void movePlayer(Point p,int pl) {
+        repaint();
         if(pl == 1) {
-            this.racket1.setLocation(p);   
+            this.racket1.setLocation(p);
         }else if(pl == 2) {
             if(this.racket2 != null) {
                 this.racket2.setLocation(p);

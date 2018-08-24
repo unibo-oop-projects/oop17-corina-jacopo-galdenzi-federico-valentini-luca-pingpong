@@ -16,7 +16,6 @@ public class BallAgent extends Thread implements ObservableScoreUpdate{
     private ScoreUpdateObserver obs;
     private List<Collision> collisionList;
 
-    
     public BallAgent(BallImpl ballModel, BallView ballView,Racket racketOne, Racket racketTwo,ScoreUpdateObserver obs) {
         collisionList = new ArrayList<>();
         collisionList.add(new CollisionBorder(ballModel));
