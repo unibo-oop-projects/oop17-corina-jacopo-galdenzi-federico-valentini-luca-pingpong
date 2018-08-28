@@ -29,12 +29,13 @@ public class GameConstant {
 
     public final static int BALL_MIN_SPEED_X = 15;
 
+    public final static int BALL_MIN_SPEED_Y = 0;
 
-    public final static int BALL_SPEED_Y = 5;
+    public final static int BALL_MAX_SPEED_Y = 30;
 
     public final static int BONUS_SPEED_X = 10;
 
-    public final static int NUMBER_OF_SECTION_BAR = 5;
+    public final static int NUMBER_OF_SECTION_BAR = 3;
 
     public final static int MAX_ANGLE_BALL = 30;
 

@@ -6,7 +6,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-
+import observerpattern.ExpiringBonusTimerObserver;
+import observerpattern.GraphicBonusShowObserver;
 import utilities.Utility;
 
 public class BonusManager implements ExpiringBonusTimerObserver{
@@ -63,7 +64,7 @@ public class BonusManager implements ExpiringBonusTimerObserver{
         }
         else {
             Bonus b;
-            if((rnd.nextInt(10)+1) % 2 == 0) {
+            if(Utility.getRandomNumberInRange(1, 10) % 2 == 0) {
                 b = new BonusImpl(new Point(x,y),BonusType.SPEED,GameConstant.BONUS_RADIUS);
             }
             else {
@@ -94,9 +95,8 @@ public class BonusManager implements ExpiringBonusTimerObserver{
         return this.generatedBonusList.remove(new BonusImpl(bonusPoint));
     }
     public void startNewBonusGeneration() {
-        Random rnd = new Random();
         this.bonusGenerationTimers.add(new BonusGenerationTimer(Utility.MSEC_CONST,
-                rnd.nextInt(GameConstant.MAX_TIME_BONUS_GENERATION)+1 * Utility.MSEC_CONST, this,graphicObs));
+                Utility.getRandomNumberInRange(1, GameConstant.MAX_TIME_BONUS_GENERATION) * Utility.MSEC_CONST, this,graphicObs));
     }
 
     public void addAppliedBonus(BonusStrategy bs) {

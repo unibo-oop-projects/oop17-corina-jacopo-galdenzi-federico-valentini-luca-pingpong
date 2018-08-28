@@ -1,5 +1,7 @@
 package model;
 
+import observerpattern.ExpiringBonusTimerObserver;
+
 public class SpeedBonus extends BonusStrategy {
 
     private boolean canApplyBonus = false;

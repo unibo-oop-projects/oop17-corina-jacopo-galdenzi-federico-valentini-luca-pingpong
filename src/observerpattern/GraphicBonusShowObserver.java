@@ -1,6 +1,9 @@
-package model;
+package observerpattern;
 
 import java.awt.Point;
+
+import model.Bonus;
+import model.BonusType;
 
 public interface GraphicBonusShowObserver {
     void removeBonus(Point bonus);

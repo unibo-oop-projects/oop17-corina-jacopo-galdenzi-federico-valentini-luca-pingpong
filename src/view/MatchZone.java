@@ -16,8 +16,8 @@ import javax.swing.SwingUtilities;
 import model.Bonus;
 import model.BonusType;
 import model.GameConstant;
-import model.GraphicBonusShowObserver;
 import model.OptionsValues;
+import observerpattern.GraphicBonusShowObserver;
 import utilities.ImageTool;
 
 public class MatchZone extends JPanel implements GraphicBonusShowObserver{

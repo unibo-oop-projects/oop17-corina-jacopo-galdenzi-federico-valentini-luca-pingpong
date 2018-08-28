@@ -1,5 +1,7 @@
 package model;
 
+import observerpattern.ExpiringBonusTimerObserver;
+
 public class BlinkingBonus extends BonusStrategy {
 
     @Override

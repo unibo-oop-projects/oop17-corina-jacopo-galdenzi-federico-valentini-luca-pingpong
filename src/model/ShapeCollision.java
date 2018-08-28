@@ -53,7 +53,7 @@ public class ShapeCollision implements Collision {
 
         player = (this.ball.getXDirection() == Direction.LEFT) ? 0 : 1;
         firstSection = this.rackets.get(player).getYUp();
-        constant = this.rackets.get(player).getHeight() / 3;
+        constant = this.rackets.get(player).getHeight() / GameConstant.NUMBER_OF_SECTION_BAR;
 
         for (int i=0; i < GameConstant.NUMBER_OF_SECTION_BAR; i++) {
             listSec.add(new Rectangle(this.rackets.get(player).getXUp(), firstSection, this.rackets.get(player).getWidth(), constant));

@@ -9,11 +9,11 @@ import model.BonusType;
 import model.BorderCollision;
 import model.Collision;
 import model.ShapeCollision;
-import model.GraphicBonusShowObserver;
-import model.ObservableGraphicBonusShow;
-import model.ObservableScoreUpdate;
+import observerpattern.GraphicBonusShowObserver;
+import observerpattern.ObservableGraphicBonusShow;
+import observerpattern.ObservableScoreUpdate;
+import observerpattern.ScoreUpdateObserver;
 import model.Racket;
-import model.ScoreUpdateObserver;
 import resources.ResourcesManagement;
 import view.BallView;
 public class BallAgent extends Thread implements ObservableScoreUpdate,ObservableGraphicBonusShow{
@@ -110,6 +110,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                 ballModel.resetHasScore();
                 ballModel.changeXDirection();
                 ballModel.restoreOriginalPosition();
+                ballModel.randomizeSpeed();
             }
             try {
                 Thread.sleep(20);

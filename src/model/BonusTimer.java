@@ -1,5 +1,8 @@
 package model;
 
+import observerpattern.ExpiringBonusTimerObserver;
+import observerpattern.ObservableExpiringBonusTimer;
+
 public class BonusTimer extends Timer implements ObservableExpiringBonusTimer{
     private BonusStrategy bonusStrategy;
     private ExpiringBonusTimerObserver obs;

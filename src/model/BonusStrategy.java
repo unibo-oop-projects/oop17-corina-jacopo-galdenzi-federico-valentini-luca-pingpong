@@ -1,5 +1,7 @@
 package model;
 
+import observerpattern.ExpiringBonusTimerObserver;
+
 public abstract class BonusStrategy {
     protected BonusTimer timerBonus;
     protected Ball ball;

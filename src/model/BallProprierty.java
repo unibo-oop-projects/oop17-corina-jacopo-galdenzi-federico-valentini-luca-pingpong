@@ -1,17 +1,23 @@
 package model;
 
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public class Proprierty {
+import utilities.Utility;
+
+public class BallProprierty {
     private List<Integer> speed;
     private boolean visibility;
 
-    public Proprierty(int speedX, int speedY) {
+    public BallProprierty() {
         speed = IntStream.rangeClosed(1,2).boxed().collect(Collectors.toList());
-        setSpeed(speedX,speedY);
         visibility = true;
+        randomizeSpeed();
+    }
+    public BallProprierty(int speedX, int speedY) {
+        this();
+        setSpeed(speedX,speedY);
     }
 
     public List<Integer> getSpeed() {
@@ -22,6 +28,12 @@ public class Proprierty {
     public void setSpeed(int speedX, int speedY) {
         this.speed.set(0, speedX);
         this.speed.set(1, speedY);
+    }
+    public void randomizeSpeed() {
+        setSpeed( Utility.getRandomNumberInRange(GameConstant.BALL_MIN_SPEED_X, 
+                GameConstant.BALL_MAX_SPEED_X), Utility.getRandomNumberInRange(GameConstant.BALL_MIN_SPEED_Y, 
+                        GameConstant.BALL_MAX_SPEED_Y));
+        System.out.println(speed);
     }
     public void makeBallVisible() {
         this.visibility = true;

@@ -1,4 +1,4 @@
-package model;
+package observerpattern;
 
 public interface ObservableTimer{
     public void addTimerObserver(TimerObserver observer);

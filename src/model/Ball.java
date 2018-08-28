@@ -29,4 +29,5 @@ public interface Ball {
     void restoreInitialSpeed();
     List<Integer> getStateSpeed();
     Rectangle getBoundBall();
+    void randomizeSpeed();
 }

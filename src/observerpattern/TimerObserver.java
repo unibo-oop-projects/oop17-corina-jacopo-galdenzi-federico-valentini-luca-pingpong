@@ -1,4 +1,4 @@
-package model;
+package observerpattern;
 /**
  * 
  * @author Jacopo Corina

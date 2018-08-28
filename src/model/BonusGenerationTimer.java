@@ -1,5 +1,7 @@
 package model;
 
+import observerpattern.GraphicBonusShowObserver;
+
 public class BonusGenerationTimer extends Timer{
     private BonusManager bm;
     private GraphicBonusShowObserver obs;

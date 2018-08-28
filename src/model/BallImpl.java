@@ -2,11 +2,10 @@ package model;
 
 import java.awt.Dimension;
 import java.awt.Rectangle;
-
 import utilities.Direction;
+import utilities.Utility;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 
 public class BallImpl implements Ball{
@@ -15,7 +14,7 @@ public class BallImpl implements Ball{
     private int positionY;
     private int originalPositionY;
     private int radius;
-    private Proprierty state;
+    private BallProprierty state;
     private Boundary boundaries;
     private Direction directionXBall;
     private Direction directionYBall;
@@ -25,7 +24,8 @@ public class BallImpl implements Ball{
 
     public BallImpl (Dimension sizeWindow, int radius) {
         boundaries = new Boundary(sizeWindow);
-        this.state = new Proprierty(20,20);
+        this.state = new BallProprierty();
+        //this.state = new BallProprierty(GameConstant.BALL_MEDIUM_SPEED_X,GameConstant.BALL_MEDIUM_SPEED_X);
         /* this.directionXBall = Direction.LEFT;
         this.directionYBall = Direction.UP;*/
         randomizeDirection();
@@ -50,14 +50,14 @@ public class BallImpl implements Ball{
      * ALL THE METHOD THAT CHANGE SOMETHING ABOUT THE BALL ARE ACCESSIBLE TO THE CONTROLLER
      */
     private void randomizeDirection() {
-        if(new Random().nextInt(10 + 1)%2 == 0){
+        if(Utility.getRandomNumberInRange(1, 10)%2 == 0){
             this.directionXBall = Direction.LEFT;
         }
         else {
             this.directionXBall = Direction.RIGHT; 
         }
 
-        if(new Random().nextInt(10 + 1)%2 == 0){
+        if(Utility.getRandomNumberInRange(1, 10)%2 == 0){
             this.directionYBall = Direction.UP;
         }
         else {
@@ -234,6 +234,10 @@ public class BallImpl implements Ball{
     }
     public Rectangle getBoundBall() {
         return new Rectangle(this.positionX, this.positionY, this.radius, this.radius);
+    }
+    @Override
+    public void randomizeSpeed() {
+        this.state.randomizeSpeed();
     }
 
 
