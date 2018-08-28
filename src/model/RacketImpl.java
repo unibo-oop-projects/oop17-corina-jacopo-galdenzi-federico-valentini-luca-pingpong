@@ -1,6 +1,8 @@
 package model;
 
 import java.awt.Point;
+import java.awt.Rectangle;
+
 import utilities.Direction;
 
 public class RacketImpl implements Racket {
@@ -49,5 +51,13 @@ public class RacketImpl implements Racket {
     }
     public int getHeight() {
         return this.height;
+    }
+    @Override
+    public int getWidth() {
+        return this.width;
+    }
+    @Override
+    public Rectangle getBoundRacket() {
+        return new Rectangle(this.xUp, this.yUp, this.width, this.height);
     }
 }

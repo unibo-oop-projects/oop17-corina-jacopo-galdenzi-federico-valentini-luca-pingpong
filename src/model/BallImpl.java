@@ -1,6 +1,8 @@
 package model;
 
 import java.awt.Dimension;
+import java.awt.Rectangle;
+
 import utilities.Direction;
 import java.util.ArrayList;
 import java.util.List;
@@ -229,6 +231,9 @@ public class BallImpl implements Ball{
     public void restoreInitialSpeed() {
         this.getStateSpeed().set(0, GameConstant.BALL_MEDIUM_SPEED_X);
         this.getStateSpeed().set(1, GameConstant.MEDIUM_ANGLE_BALL);
+    }
+    public Rectangle getBoundBall() {
+        return new Rectangle(this.positionX, this.positionY, this.radius, this.radius);
     }
 
 

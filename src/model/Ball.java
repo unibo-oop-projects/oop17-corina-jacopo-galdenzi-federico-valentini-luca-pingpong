@@ -1,5 +1,6 @@
 package model;
 
+import java.awt.Rectangle;
 import java.util.List;
 import utilities.Direction;
 
@@ -11,7 +12,6 @@ public interface Ball {
     List<Integer> getActualSpeed();
     Boundary getBound();
     int getRadius();
-
     void setY(int i);
     void setX(int i);
     void changeYDirection();
@@ -28,4 +28,5 @@ public interface Ball {
     boolean getBallVisibility();
     void restoreInitialSpeed();
     List<Integer> getStateSpeed();
+    Rectangle getBoundBall();
 }
