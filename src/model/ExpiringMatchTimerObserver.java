@@ -1,5 +1,5 @@
 package model;
 
-public interface ExpiringTimerObserver {
+public interface ExpiringMatchTimerObserver {
     public void executeOnTimerExpiration();
 }

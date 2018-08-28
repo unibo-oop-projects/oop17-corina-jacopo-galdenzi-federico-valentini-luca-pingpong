@@ -1,35 +1,38 @@
 package model;
 
-import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.geom.Ellipse2D;
-import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-import org.omg.Messaging.SyncScopeHelper;
+import utilities.Utility;
 
-public class BonusManager {
-    private final List<Bonus> listBonus;
+public class BonusManager implements ExpiringBonusTimerObserver{
+    private final List<Bonus> generatedBonusList;
+    private final List<BonusStrategy> appliedBonusList;
+    private List<BonusGenerationTimer> bonusGenerationTimers;
+    private GraphicBonusShowObserver graphicObs;
     private final int numberOfBonus;
     private Rectangle field;
     private int x;
     private int y;
-    private Point test;
-    
-    public BonusManager(int numberOfBonus, Boundary bound) {
-        listBonus = new ArrayList<>();
+
+    public BonusManager(int numberOfBonus, Boundary bound, GraphicBonusShowObserver obs) {
+        generatedBonusList = new ArrayList<>();
+        appliedBonusList = new ArrayList<>();
+        bonusGenerationTimers = new ArrayList<>();
         this.setField(bound);
         this.numberOfBonus = numberOfBonus;
-        generateExpectedMaximumBonus();
+        this.generateExpectedMaximumBonus();        
+        this.graphicObs = obs;
     }
-    
-    public List<Bonus> getListBonus() {
-        return this.listBonus;
+
+    public List<Bonus> getGeneratedBonusList() {
+        return this.generatedBonusList;
     }
-    
+
     private void setField(Boundary bound) {
         int quarter = bound.getXBoundLaneRight() / 4;
         int middle = bound.getXBoundLaneRight() / 2;
@@ -37,13 +40,13 @@ public class BonusManager {
         int end = middle + quarter;
 
         this.field = new Rectangle(start, 
-                                   bound.getYBoundLaneUp(),
-                                   end - start,
-                                   bound.getYBoundLaneDown() - 2*GameCostant.BALL_RADIUS);
+                bound.getYBoundLaneUp(),
+                end - start,
+                bound.getYBoundLaneDown() - 2*GameConstant.BALL_RADIUS);
     }
-    
+
     public void generateExpectedMaximumBonus() { 
-        int i = this.listBonus.size();
+        int i = this.generatedBonusList.size();
         while(i < this.numberOfBonus) {
             if(generateBonus()) {
                 i++;
@@ -55,39 +58,92 @@ public class BonusManager {
         x = rnd.nextInt((int) this.field.getMaxX() - (int) this.field.getMinX()) + (int) this.field.getMinX();
         y = rnd.nextInt((int)this.field.getMaxY());
 
-      if (listBonus.stream().anyMatch(bonus -> comparePosition(bonus.getPosition(), new Point(x,y)))) {
+        if (generatedBonusList.stream().anyMatch(bonus -> comparePosition(bonus.getPosition(), new Point(x,y)))) {
             return false;
         }
         else {
             Bonus b;
             if((rnd.nextInt(10)+1) % 2 == 0) {
-                b = new BonusImpl(new Point(x,y),BonusType.SPEED,GameCostant.BONUS_RADIUS);
+                b = new BonusImpl(new Point(x,y),BonusType.SPEED,GameConstant.BONUS_RADIUS);
             }
             else {
-                b = new BonusImpl(new Point(x,y),BonusType.HIDE,GameCostant.BONUS_RADIUS); 
+                b = new BonusImpl(new Point(x,y),BonusType.BLINK,GameConstant.BONUS_RADIUS); 
             }
-            listBonus.add(b);
+            generatedBonusList.add(b);
             return true;
         }
     }
-    
+
     public Bonus getLastBonusCreated() {
-        if(this.listBonus.size() > 0) {
-            return this.listBonus.get(this.listBonus.size() - 1);
+        if(this.generatedBonusList.size() > 0) {
+            return this.generatedBonusList.get(this.generatedBonusList.size() - 1);
         }
         return null;
-   
+
     }
-    
+
     private boolean comparePosition(Point a, Point b) {
         Rectangle e1, e2;
-        e1 = new Rectangle(a.x, a.y, GameCostant.BONUS_RADIUS, GameCostant.BONUS_RADIUS);
-        e2 = new Rectangle(b.x, b.y, GameCostant.BONUS_RADIUS, GameCostant.BONUS_RADIUS);
+        e1 = new Rectangle(a.x, a.y, GameConstant.BONUS_RADIUS, GameConstant.BONUS_RADIUS);
+        e2 = new Rectangle(b.x, b.y, GameConstant.BONUS_RADIUS, GameConstant.BONUS_RADIUS);
         return e1.intersects(e2);
-      //  return ((int) Math.abs(a.distance(b)) >= 0 && (int) Math.abs(a.distance(b)) <= 6);
+        //  return ((int) Math.abs(a.distance(b)) >= 0 && (int) Math.abs(a.distance(b)) <= 6);
     }
-    
-    public boolean removeBonus(Point bonusPoint) {
-        return this.listBonus.remove(new BonusImpl(bonusPoint));
+
+    public boolean deleteGeneratedBonus(Point bonusPoint) {
+        return this.generatedBonusList.remove(new BonusImpl(bonusPoint));
     }
+    public void startNewBonusGeneration() {
+        Random rnd = new Random();
+        this.bonusGenerationTimers.add(new BonusGenerationTimer(Utility.MSEC_CONST,
+                rnd.nextInt(GameConstant.MAX_TIME_BONUS_GENERATION)+1 * Utility.MSEC_CONST, this,graphicObs));
+    }
+
+    public void addAppliedBonus(BonusStrategy bs) {
+        this.appliedBonusList.add(bs);
+    }
+
+    public void deleteAppliedBonus(BonusStrategy bs) {
+        this.appliedBonusList.remove(bs);
+    }
+
+
+    public void deleteAllAppliedBonus() {
+        List<BonusStrategy> copyList = new ArrayList<>(this.appliedBonusList);
+        copyList.forEach(x -> {
+            x.cancelTimerBonus();
+            x.resetBonus();
+            this.deleteAppliedBonus(x);
+        });
+    }
+
+    public void pauseAppliedBonus() {
+        this.appliedBonusList.forEach(bonus -> bonus.pauseTimerBonus());
+    }
+
+    public void resumeAppliedBonus() {
+        this.appliedBonusList.forEach(bonus -> bonus.resumeTimerBonus());
+    }
+    public List<BonusStrategy> getAppliedBonus() {
+        return Collections.unmodifiableList(this.appliedBonusList);
+    }
+    public void resumeBonusGeneratorTimers() {
+        this.bonusGenerationTimers.forEach(x -> x.resume());
+    }
+    public void pauseBonusGeneratorTimers() {
+        this.bonusGenerationTimers.forEach(x -> x.pause());
+    }
+    public void stopBonusGeneratorTimers() {
+        this.bonusGenerationTimers.forEach(x -> x.cancel());
+    }
+
+    @Override
+    public void executeOnBonusExpiration(BonusStrategy bs) {
+        this.deleteAppliedBonus(bs);
+        this.graphicObs.showHitBonusDescription(BonusType.NONE);
+    }
+
+
+
+
 }

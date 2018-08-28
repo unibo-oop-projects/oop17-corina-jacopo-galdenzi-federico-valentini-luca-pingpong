@@ -3,7 +3,6 @@ package controller;
 import java.awt.Point;
 
 import model.Ball;
-import model.BallImpl;
 import model.Racket;
 import utilities.Direction;
 import view.View;
@@ -34,9 +33,9 @@ public class RacketAgent extends Thread{
                     this.lastDirection = Direction.UP;
                     theView.getMatchZone().movePlayer(p, 2);
                 }
-                    sleep(50);
+                sleep(50);
             } catch (java.lang.NullPointerException e) {
-               // e.printStackTrace();
+                // e.printStackTrace();
             }
             catch (InterruptedException e) {
                 e.printStackTrace();

@@ -9,22 +9,26 @@ import java.awt.event.KeyListener;
 import java.awt.geom.AffineTransform;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-
 import model.Bonus;
+import model.BonusType;
+import model.GameConstant;
 import model.GraphicBonusShowObserver;
 import model.OptionsValues;
-import model.ScoreImpl;
 import utilities.ImageTool;
 
 public class MatchZone extends JPanel implements GraphicBonusShowObserver{
-    
+
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 5264834999364124998L;
     private JLabel time;
     private JLabel score;
+    private JLabel bonusDescription;
     private int width;
     private int height;
     private Rectangle racket1;
@@ -35,10 +39,11 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
     private double angle = 0.0;
     private List<BonusView> bonusList;
     private boolean isBallVisible = true;
-    
-    public MatchZone(JLabel score,JLabel time) {
+
+    public MatchZone(JLabel score,JLabel time,JLabel bonusDescription) {
         this.score = score;
         this.time = time;
+        this.bonusDescription = bonusDescription;
         this.ball = new BallView(this);
         this.bonusList = new ArrayList<>();
     }
@@ -46,16 +51,16 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
     public void paintComponent(Graphics g) {        
         this.setFocusable(true);
         this.requestFocus();
-        
+
         Graphics2D g2 = (Graphics2D) g;
         super.paintComponent(g2);
-        
+
         if(start) {
-                width = this.getWidth();
-                height = this.getHeight();
-                racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*10)/100);
-                start=false;
-                this.racket2=DrawRect.drawRacket((width*98)/100,(height*30)/100,(width*1)/100 , (height*10)/100);
+            width = this.getWidth();
+            height = this.getHeight();
+            racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*10)/100);
+            start=false;
+            this.racket2=DrawRect.drawRacket((width*98)/100,(height*30)/100,(width*1)/100 , (height*10)/100);
         }
         bonusList.forEach(e -> {
             g2.fill(e.getInstance());
@@ -79,36 +84,36 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
             if(isBallVisible)
                 g2.drawImage(m, t, null);
         }   
-        if(opt.getMaxScore() == ScoreImpl.NOT_SET_MAX) {
+        if(opt.getMaxScore() == GameConstant.VALUE_NOT_SET) {
             time.setVisible(true);
         }
         else {
             time.setVisible(false);
         }
-}
-    public Rectangle getRacket2() {
-    return racket2;
-}
-
-public void addMovePlayerListener(KeyListener l) {
-            this.addKeyListener(l);
-        }
-public void movePlayer(Point p,int pl) {
-    if(pl == 1) {
-        this.racket1.setLocation(p);   
-    }else if(pl == 2) {
-        this.racket2.setLocation(p);
     }
-    refresh();
-    Toolkit.getDefaultToolkit().sync();
-}
+    public Rectangle getRacket2() {
+        return racket2;
+    }
+
+    public void addMovePlayerListener(KeyListener l) {
+        this.addKeyListener(l);
+    }
+    public void movePlayer(Point p,int pl) {
+        if(pl == 1) {
+            this.racket1.setLocation(p);   
+        }else if(pl == 2) {
+            this.racket2.setLocation(p);
+        }
+        refresh();
+        Toolkit.getDefaultToolkit().sync();
+    }
     public Rectangle getRacket1() {
-            return racket1;
+        return racket1;
     }
     public void showRemainingTime(int n) {
         SwingUtilities.invokeLater(() -> {
             time.setText(String.valueOf(n));
-         });
+        });
     }
     public void setScore(int p1, int p2) {
         score.setText(String.valueOf(p1)+" - "+String.valueOf(p2)); 
@@ -116,12 +121,12 @@ public void movePlayer(Point p,int pl) {
     public void moveBall() {
         refresh();
         Toolkit.getDefaultToolkit().sync();
-        
+
     }
     public void refresh() {
         repaint();
         Toolkit.getDefaultToolkit().sync();
-        
+
     }
     public void initializeMatchGraphics() {
         start = true;
@@ -132,65 +137,79 @@ public void movePlayer(Point p,int pl) {
     }
 
     public void setOptionsValues(OptionsValues opt) {
-            this.opt = opt;
+        this.opt = opt;
     }
     public int showGameModeBox() {
-            MessageBoxGameMode myPanel = new MessageBoxGameMode();
-             int result = JOptionPane.showConfirmDialog(null, myPanel, 
-                   "Choose game mode", JOptionPane.OK_CANCEL_OPTION);
-             if(result == JOptionPane.OK_OPTION) {
-                     return myPanel.getSelected();
-             }
-             else {
-                     return -1;
-             }
+        MessageBoxGameMode myPanel = new MessageBoxGameMode();
+        int result = JOptionPane.showConfirmDialog(null, myPanel, 
+                "Choose game mode", JOptionPane.OK_CANCEL_OPTION);
+        if(result == JOptionPane.OK_OPTION) {
+            return myPanel.getSelected();
+        }
+        else {
+            return -1;
+        }
     }
     public String showPlayerNameBox(int playerNumber) {
-            String name = JOptionPane.showInputDialog("Choose Player "+playerNumber+" name:");
-            if(name == null || name.equals("")) {
-                    if(playerNumber == 1) {
-                            name = ScoreImpl.DEFAULT_P1_NAME;
-                    }
-                    else if(playerNumber == 2) {
-                            name = ScoreImpl.DEFAULT_P2_NAME;
-                    }
-                    else {
-                            name = "";
-                    }
-                    
+        String name = JOptionPane.showInputDialog("Choose Player "+playerNumber+" name:");
+        if(name == null || name.equals("")) {
+            if(playerNumber == 1) {
+                name = GameConstant.DEFAULT_P1_NAME;
             }
-            return name;
-            
+            else if(playerNumber == 2) {
+                name = GameConstant.DEFAULT_P2_NAME;
+            }
+            else {
+                name = "";
+            }
+
+        }
+        return name;
+
     }
 
-@Override
-public void removeBonus(Point bonus) {
-    SwingUtilities.invokeLater(() -> {
-        bonusList.remove(new BonusView(bonus));
-        refresh();
-    });
+    @Override
+    public void removeBonus(Point bonus) {
+        SwingUtilities.invokeLater(() -> {
+            bonusList.remove(new BonusView(bonus));
+            refresh();
+        });
 
-}
+    }
 
-@Override
-public void addBonus(Bonus bonus) {
-    SwingUtilities.invokeLater(() -> {
-        bonusList.add(new BonusView(bonus.getPosition(),bonus.getRadius()));
-    });
-}
+    @Override
+    public void addBonus(Bonus bonus) {
+        SwingUtilities.invokeLater(() -> {
+            bonusList.add(new BonusView(bonus.getPosition(),bonus.getRadius()));
+        });
+    }
 
-@Override
-public void clearBonus() {
-    SwingUtilities.invokeLater(() -> {
-        bonusList.clear();
-    });
-}
+    @Override
+    public void clearBonus() {
+        SwingUtilities.invokeLater(() -> {
+            bonusList.clear();
+        });
+    }
 
-@Override
-public void applyBallVisibility(boolean state) {
-    SwingUtilities.invokeLater(()->{
-         this.isBallVisible = state;
-    });  
-}
+    @Override
+    public void applyBallVisibility(boolean state) {
+        SwingUtilities.invokeLater(()->{
+            this.isBallVisible = state;
+        });  
+    }
+    @Override
+    public void showHitBonusDescription(BonusType bt) {
+        SwingUtilities.invokeLater(()->{
+            if(bt == BonusType.BLINK) {
+                bonusDescription.setText(GameConstant.SPEED_BONUS_TIMER_DURATION+" seconds blinking bonus applied");
+            }
+            else if(bt == BonusType.SPEED){
+                bonusDescription.setText(GameConstant.BLINKING_BONUS_TIMER_DURATION+" seconds speeding bonus applied");
+            }
+            else {
+                bonusDescription.setText("");
+            }
+        }); 
+    }
 
 }

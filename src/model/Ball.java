@@ -1,9 +1,6 @@
 package model;
 
-import java.awt.Point;
 import java.util.List;
-import java.util.Optional;
-
 import utilities.Direction;
 
 public interface Ball {
@@ -14,11 +11,7 @@ public interface Ball {
     List<Integer> getActualSpeed();
     Boundary getBound();
     int getRadius();
-    Proprierty getState();
-    void addAppliedBonus(BonusStrategy bs);
-    void deleteAppliedBonus(BonusStrategy bs);
-    void pauseAppliedBonus();
-    void resumeAppliedBonus();
+
     void setY(int i);
     void setX(int i);
     void changeYDirection();
@@ -29,12 +22,10 @@ public interface Ball {
     int getNewPointTo();
     void resetHasScore();
     void restoreOriginalPosition();
-    void deleteAllAppliedBonus();
     void makeBallVisible();
     void makeBallInvisible();
-    void handleHiding();
+    void handleBlinking();
     boolean getBallVisibility();
     void restoreInitialSpeed();
     List<Integer> getStateSpeed();
-    List<BonusStrategy> getAppliedBonus();
 }

@@ -1,15 +1,20 @@
-package model;
+package controller;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
-import java.util.stream.Stream;
-
-import javax.swing.JOptionPane;
-
-import controller.GameController;
+import model.Ball;
+import model.BonusCollision;
+import model.BonusManager;
+import model.BonusType;
+import model.BorderCollision;
+import model.Collision;
+import model.ShapeCollision;
+import model.GraphicBonusShowObserver;
+import model.ObservableGraphicBonusShow;
+import model.ObservableScoreUpdate;
+import model.Racket;
+import model.ScoreUpdateObserver;
 import resources.ResourcesManagement;
-import utilities.Utility;
 import view.BallView;
 public class BallAgent extends Thread implements ObservableScoreUpdate,ObservableGraphicBonusShow{
     private boolean stopped;
@@ -20,90 +25,89 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
 
     private BonusManager bm;
     private GraphicBonusShowObserver graphicObs;
-    private List<BonusGenerationTimer> bonusGenerationTimers;
-    
+
     public BallAgent(final Ball ballModel, final BallView ballView,final Racket racketOne, final Racket racketTwo,final ScoreUpdateObserver obs,final GraphicBonusShowObserver obs2) {
-        
+
         this.ballModel = ballModel;
         this.ballView = ballView;
         this.stopped = false;
         this.obs = obs;
         this.graphicObs = obs2;
-        bm = new BonusManager(5,this.ballModel.getBound());
+        bm = new BonusManager(3,this.ballModel.getBound(),graphicObs);
         this.bm.generateExpectedMaximumBonus();
-        this.bm.getListBonus().forEach(x -> this.graphicObs.addBonus(x));
-        
+        this.bm.getGeneratedBonusList().forEach(x -> this.graphicObs.addBonus(x));
+
         collisionList = new ArrayList<>();
-        collisionList.add(new CollisionBorder(ballModel));
-        collisionList.add(new CollisionShape(ballModel,racketOne,racketTwo));
-        collisionList.add(new CollisionBonus(ballModel,this.bm.getListBonus()));
-        bonusGenerationTimers = new ArrayList<>();
+        collisionList.add(new BorderCollision(ballModel));
+        collisionList.add(new ShapeCollision(ballModel,bm,racketOne,racketTwo));
+        collisionList.add(new BonusCollision(ballModel,bm));
+
     }
-   
-	public final void pauseAgent() {
-    	stopped = true;
-    	this.ballModel.pauseAppliedBonus();
-    	this.pauseBonusGeneratorTimers();
-    	this.suspend();
+
+    @SuppressWarnings("deprecation")
+    public final void pauseAgent() {
+        stopped = true;
+        this.bm.pauseAppliedBonus();
+        this.bm.pauseBonusGeneratorTimers();
+        this.suspend();
     }
+    @SuppressWarnings("deprecation")
     public final void resumeAgent() {
-    	stopped = false;
-    	this.ballModel.resumeAppliedBonus();
-    	this.resumeBonusGeneratorTimers();
-    	this.resume();
+        stopped = false;
+        this.bm.resumeAppliedBonus();
+        this.bm.resumeBonusGeneratorTimers();
+        this.resume();
     }
+    @SuppressWarnings("deprecation")
     public final void stopAgent() {
-    	stopped = true;
-    	this.stopBonusGeneratorTimers();
-    	this.ballModel.deleteAllAppliedBonus();
-    	this.graphicObs.clearBonus();
-    	this.resume();
+        stopped = true;
+        this.bm.stopBonusGeneratorTimers();
+        this.bm.deleteAllAppliedBonus();
+        this.graphicObs.clearBonus();
+        this.resume();
     }
     public final boolean hasStopped() {
-		return stopped;
-	}
+        return stopped;
+    }
     public final void run() {
-        
+
         stopped = false;
         while(!hasStopped()) {
-         
+
             if(!ballModel.hasScore()) {
                 try {
                     collisionList.forEach(c -> c.hasCollision());
                 }catch (Exception ex ) {
                     ex.printStackTrace();
                 }
-                
-                
-                
-                
+
                 if (collisionList.stream().allMatch(c -> c.canMove())) {
                     this.ballModel.move();
                 } 
-                
+
                 if(collisionList.get(0).getCollisionPoint().isPresent()) {
                     ResourcesManagement.playSound(ResourcesManagement.getBorderHitSoundPath());
                 }
                 if(collisionList.get(1).getCollisionPoint().isPresent()) {
                     ResourcesManagement.playSound(ResourcesManagement.getRacketHitSoundPath());
                 }
-                    if(collisionList.get(2).getCollisionPoint().isPresent()) {
-                        Random rnd = new Random();
-                        graphicObs.removeBonus(collisionList.get(2).getCollisionPoint().get());
-                        this.bm.removeBonus(collisionList.get(2).getCollisionPoint().get());
-                        int n =   rnd.nextInt(15)+1;
-                        this.bonusGenerationTimers.add(new BonusGenerationTimer(Utility.MSEC_CONST,
-                                                       n * Utility.MSEC_CONST, bm,graphicObs));
-                    }
+                if(collisionList.get(2).getCollisionPoint().isPresent()) {
+                    ResourcesManagement.playSound(ResourcesManagement.getBonusHitSoundPath());
+                    graphicObs.showHitBonusDescription(((BonusCollision) collisionList.get(2)).getHitBonusType().get());
+                    graphicObs.removeBonus(collisionList.get(2).getCollisionPoint().get());
+                    this.bm.deleteGeneratedBonus(collisionList.get(2).getCollisionPoint().get());
+                    this.bm.startNewBonusGeneration();
+                }
                 graphicObs.applyBallVisibility(this.ballModel.getBallVisibility());
                 this.ballView.drawBall(ballModel.getX(), ballModel.getY(), ballModel.getRadius());
-               
+
             }
             else {
                 ResourcesManagement.playSound(ResourcesManagement.getPlayerGoalSoundPath());
+                this.bm.deleteAllAppliedBonus();
+                this.graphicObs.showHitBonusDescription(BonusType.NONE);
                 notifyScoreUpdate(ballModel.getNewPointTo());
                 ballModel.resetHasScore();
-                ballModel.deleteAllAppliedBonus();
                 ballModel.changeXDirection();
                 ballModel.restoreOriginalPosition();
             }
@@ -128,14 +132,6 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
     public final void addGraphicBonusShowObserver(final GraphicBonusShowObserver obs) {
         this.graphicObs = obs;
     }
-    private void resumeBonusGeneratorTimers() {
-        this.bonusGenerationTimers.forEach(x -> x.resume());
-    }
-    private void pauseBonusGeneratorTimers() {
-        this.bonusGenerationTimers.forEach(x -> x.pause());
-    }
-    private void stopBonusGeneratorTimers() {
-        this.bonusGenerationTimers.forEach(x -> x.cancel());
-    }
-	
+
+
 }

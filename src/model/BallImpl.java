@@ -3,13 +3,9 @@ package model;
 import java.awt.Dimension;
 import utilities.Direction;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
-import java.util.ListIterator;
-import java.util.Optional;
 import java.util.Random;
-import java.util.stream.IntStream;
+
 
 public class BallImpl implements Ball{
     private int positionX;
@@ -24,13 +20,11 @@ public class BallImpl implements Ball{
     private boolean hasScore;
     private int newPointTo;
     private List<Integer> actualSpeed;
-    private List<BonusStrategy> listBonusApplied;
-    
+
     public BallImpl (Dimension sizeWindow, int radius) {
         boundaries = new Boundary(sizeWindow);
-        listBonusApplied = new ArrayList<>();
         this.state = new Proprierty(20,20);
-       /* this.directionXBall = Direction.LEFT;
+        /* this.directionXBall = Direction.LEFT;
         this.directionYBall = Direction.UP;*/
         randomizeDirection();
         this.hasScore = false;
@@ -41,7 +35,7 @@ public class BallImpl implements Ball{
         this.originalPositionY = this.positionY ;
         actualSpeed = getSpeedWithSigns();
         newPointTo = -1;
-        
+
     }
     /*
      * IN THIS LOGIC MODEL I WANT TO CHECK THE COLLISION OR IF SOME PLAYER GET SCORE.
@@ -60,7 +54,7 @@ public class BallImpl implements Ball{
         else {
             this.directionXBall = Direction.RIGHT; 
         }
-        
+
         if(new Random().nextInt(10 + 1)%2 == 0){
             this.directionYBall = Direction.UP;
         }
@@ -76,7 +70,7 @@ public class BallImpl implements Ball{
         if((directionYBall == Direction.UP && l.get(1) > 0) || (directionYBall == Direction.DOWN && l.get(1) < 0)) {
             l.set(1, -(l.get(1)));
         }
-       
+
         return l;
     }
     public List<Integer> getStateSpeed() {
@@ -112,11 +106,11 @@ public class BallImpl implements Ball{
             }
         }
         if(directionYBall == Direction.DOWN) {
-           if(positionY <= boundaries.getYBoundLaneDown())
-               this.positionY += this.actualSpeed.get(1);
-       
+            if(positionY <= boundaries.getYBoundLaneDown())
+                this.positionY += this.actualSpeed.get(1);
+
         }
-        
+
         if (directionXBall == Direction.LEFT) {
             /*
              * CHECK THE COLLISION OF THE BALL WITH THE PLAYER?
@@ -129,7 +123,7 @@ public class BallImpl implements Ball{
             /*
              * We checked the direction of ball, now we want to know if the ball can move or not
              */
-            
+
             if (positionX > boundaries.getXBoundLaneLeft()) {
                 this.hasScore = false;
                 this.positionX += this.actualSpeed.get(0);
@@ -142,7 +136,7 @@ public class BallImpl implements Ball{
                 //PLAYER LEFT SCORES
                 //I have to notify to someone that the left's player score
                 //Controller maybe?
-               
+
                 this.hasScore = true;
                 this.newPointTo = 2;
             }
@@ -154,24 +148,24 @@ public class BallImpl implements Ball{
             if(positionX < boundaries.getXBoundLaneRight()) {
                 hasScore = false;
                 this.positionX += this.actualSpeed.get(0);
-             //   this.positionY += this.state.getSpeed().get(1);
+                //   this.positionY += this.state.getSpeed().get(1);
             }
             else
             {
-               
+
                 this.hasScore = true;
                 this.newPointTo = 1;
             }
-        
+
         }
-       
+
     }
 
     public boolean hasScore() {
         return this.hasScore;
     }
     public void resetHasScore() {
-     //  randomizeDirection();
+        //  randomizeDirection();
         this.hasScore = false;
         this.newPointTo = -1;
     }
@@ -186,14 +180,12 @@ public class BallImpl implements Ball{
         this.positionX = this.originalPositionX;
     }
     public void bounce() {
-        
+
     }
     public Boundary getBound() {
         return this.boundaries;
     }
-    public Proprierty getState() {
-        return this.state;
-    }
+
     public int getRadius() {
         return this.radius;
     }
@@ -212,39 +204,15 @@ public class BallImpl implements Ball{
     public Direction getYDirection() {
         return this.directionYBall;
     }
-    public void addAppliedBonus(BonusStrategy bs) {
-        this.listBonusApplied.add(bs);
-    }
-    
-    public void deleteAppliedBonus(BonusStrategy bs) {
-        this.listBonusApplied.remove(bs);
-    }
-    
-    
-    public void deleteAllAppliedBonus() {
-        List<BonusStrategy> copyList = new ArrayList<>(this.listBonusApplied);
-        copyList.forEach(x -> {
-            x.cancelTimerBonus();
-            x.resetBonus();
-            this.deleteAppliedBonus(x);
-        });
-    }
-    
-    public void pauseAppliedBonus() {
-        this.listBonusApplied.forEach(bonus -> bonus.pauseTimerBonus());
-    }
-    
-    public void resumeAppliedBonus() {
-        this.listBonusApplied.forEach(bonus -> bonus.resumeTimerBonus());
-    }
-    
+
+
     public void makeBallVisible() {
-       this.state.makeBallVisible();;
+        this.state.makeBallVisible();;
     }
     public void makeBallInvisible() {
         this.state.makeBallInvisible();;
-     }
-    public void handleHiding() {
+    }
+    public void handleBlinking() {
         if(this.state.getVisibility()) {
             this.state.makeBallInvisible();
         }
@@ -253,17 +221,16 @@ public class BallImpl implements Ball{
             this.state.makeBallVisible();
         }
     }
-    
+
     public boolean getBallVisibility() {
         return this.state.getVisibility();
     }
-    @Override
-    public List<BonusStrategy> getAppliedBonus() {
-        return Collections.unmodifiableList(this.listBonusApplied);
-    }
+
     public void restoreInitialSpeed() {
-        this.getStateSpeed().set(0, GameCostant.BALL_MEDIUM_SPEED_X);
-        this.getStateSpeed().set(1, GameCostant.MEDIUM_ANGLE_BALL);
+        this.getStateSpeed().set(0, GameConstant.BALL_MEDIUM_SPEED_X);
+        this.getStateSpeed().set(1, GameConstant.MEDIUM_ANGLE_BALL);
     }
+
+
 }
 

@@ -35,17 +35,17 @@ public class SoundPlayer extends Thread {
      * @param s The path of the wav file.
      * @return The sound data loaded into the WavSound object
      */
-	 // Private variables
+    // Private variables
     private WavSound sound = null;
 
     public static WavSound loadSound(String s){
         // Get an input stream
-    	//System.out.println(s);
-  //      InputStream is = SoundPlayer.class.getClassLoader().getResourceAsStream(s);
+        //System.out.println(s);
+        //      InputStream is = SoundPlayer.class.getClassLoader().getResourceAsStream(s);
         AudioInputStream audioStream;
         try {
             // Buffer the input stream
-     //       BufferedInputStream bis = new BufferedInputStream(is);
+            //       BufferedInputStream bis = new BufferedInputStream(is);
             // Create the audio input stream and audio format
             File soundFile = new File(s);
             audioStream = AudioSystem.getAudioInputStream(soundFile);
@@ -63,17 +63,17 @@ public class SoundPlayer extends Thread {
             // Don't start the sound on load
             sound.setState(SoundState.STATE_STOPPED);
             // Create a new player for each sound
-           // new SoundPlayer(sound);
+            // new SoundPlayer(sound);
             return sound;
         } catch (Exception e) {
             // An error. Mustn't happen
-        e.printStackTrace();
+            e.printStackTrace();
         }
         return null;
     }
-   
+
     public void setWavSound(WavSound s) {
-    	this.sound = s;
+        this.sound = s;
     }
     /**
      * Constructs a new player with a sound and with an optional looping
@@ -89,7 +89,7 @@ public class SoundPlayer extends Thread {
     /**
      * Runs the player in a separate thread
      */
-   
+
     public void run(){
         // Get the byte samples from the container
         byte[] data = sound.getData();
@@ -136,7 +136,7 @@ public class SoundPlayer extends Thread {
                         // If the sound is not looping, stop it
                         if (sound.getState() == SoundState.STATE_PLAYING) {
                             //sound.setState(SoundState.STATE_STOPPED);
-                        	sound.setState(SoundState.STATE_DESTROYED);
+                            sound.setState(SoundState.STATE_DESTROYED);
                         }
                     }
                 } else {
@@ -146,7 +146,7 @@ public class SoundPlayer extends Thread {
             }
         } catch (Exception e) {
             // Do nothing
-        	e.printStackTrace();
+            e.printStackTrace();
         }
         //System.out.println("suono terminato");
     }

@@ -51,9 +51,9 @@ public class RoundedCornerButton extends JButton {
             base = getBounds();
             shape = new RoundRectangle2D.Double(0, 0, getWidth() - 1, getHeight() - 1, ARC_WIDTH, ARC_HEIGHT);
             border = new RoundRectangle2D.Double(FOCUS_STROKE, FOCUS_STROKE,
-                                                 getWidth() - 1 - FOCUS_STROKE * 2,
-                                                 getHeight() - 1 - FOCUS_STROKE * 2,
-                                                 ARC_WIDTH, ARC_HEIGHT);
+                    getWidth() - 1 - FOCUS_STROKE * 2,
+                    getHeight() - 1 - FOCUS_STROKE * 2,
+                    ARC_WIDTH, ARC_HEIGHT);
         }
     }
     private void paintFocusAndRollover(Graphics2D g2, Color color) {

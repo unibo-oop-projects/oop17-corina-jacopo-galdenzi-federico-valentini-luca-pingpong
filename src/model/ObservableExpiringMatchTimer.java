@@ -1,6 +1,6 @@
 package model;
 
-public interface ObservableExpiringTimer {
-    void addExpiringTimerObserver(ExpiringTimerObserver observer);
+public interface ObservableExpiringMatchTimer {
+    void addExpiringTimerObserver(ExpiringMatchTimerObserver observer);
     void notifyExpiringTimerObserver();
 }

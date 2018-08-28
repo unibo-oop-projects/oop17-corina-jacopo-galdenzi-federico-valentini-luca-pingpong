@@ -1,15 +1,15 @@
 package model;
 
-public class HidingBonus extends BonusStrategy {
+public class BlinkingBonus extends BonusStrategy {
 
     @Override
     protected void resetBonus() {
         this.ball.makeBallVisible();
     }
-    
+
     @Override
-    protected void applyBonus(Ball ball,int interval,int duration) {
-        super.applyBonus(ball,interval,duration);
+    protected void applyBonus(Ball ball, int interval, int duration,ExpiringBonusTimerObserver observer) {
+        super.applyBonus(ball,interval,duration,observer);
         this.startTimer();
         this.ball.makeBallInvisible();
     }

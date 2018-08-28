@@ -1,33 +1,51 @@
 package model;
+/**
+ * This class contains constants about the game
+ * @author Jacopo Corina
+ *
+ */
+public class GameConstant {
+    public static final int VALUE_NOT_SET = -1;
 
-public class GameCostant {
+    public static final String DEFAULT_P1_NAME = "P1";
+
+    public static final String DEFAULT_P2_NAME = "P2";
+
+    public static final int SPEED_BONUS_TIMER_INTERVAL = 1;
+
     public static final int SPEED_BONUS_TIMER_DURATION = 5;
-    
-    public static final int SPEED_BONUS_TIMER_INTERVAL = 1000;
 
-    public static final int VISIBILITY_BONUS_TIMER_INTERVAL = 100;
-    
-    public static final int VISIBILITY_BONUS_TIMER_DURATION = 2;
-    
+    public static final double BLINKING_BONUS_TIMER_INTERVAL = 0.1;
+
+    public static final int BLINKING_BONUS_TIMER_DURATION = 2;
+
+    public final static int MAX_TIME_BONUS_GENERATION = 15;
+
+    public final static int DEFAULT_MATCH_TIMER_VALUE = 60;
+
     public final static int BALL_MAX_SPEED_X = 25;
-    
+
     public final static int BALL_MEDIUM_SPEED_X = 20;
-    
+
     public final static int BALL_MIN_SPEED_X = 15;
-    
-    
-    
+
+
     public final static int BALL_SPEED_Y = 5;
-    
+
     public final static int BONUS_SPEED_X = 10;
-    
+
     public final static int NUMBER_OF_SECTION_BAR = 5;
-    
+
     public final static int MAX_ANGLE_BALL = 30;
-    
+
     public final static int MEDIUM_ANGLE_BALL = 20;
-    
+
     public final static int MIN_ANGLE_BALL = 10;
+
     public static final int BALL_RADIUS = 20;
+
     public static final int BONUS_RADIUS = 20;
+
+    public static final int SLIDING_CONSTANT = 4;
+
 }

@@ -8,7 +8,7 @@ public class Boundary {
     private int xBoundLaneRight;
     private int yBoundLaneDown;
     private int yBoundLaneUp;
-    
+
     public Boundary(Dimension sizeWindow) {
         this.sizeWindow = sizeWindow;
         this.xBoundLaneLeft = (int) ((10/100) * (int) this.sizeWindow.getWidth());
@@ -16,19 +16,19 @@ public class Boundary {
         this.yBoundLaneDown = (int) this.sizeWindow.getHeight();
         this.yBoundLaneUp = 0;
     }
-    
+
     public int getXBoundLaneLeft() {
         return this.xBoundLaneLeft;
     }
-    
+
     public int getXBoundLaneRight() {
         return this.xBoundLaneRight;
     }
-    
+
     public int getYBoundLaneDown() {
         return this.yBoundLaneDown;
     }
-    
+
     public int getYBoundLaneUp() {
         return this.yBoundLaneUp;
     }

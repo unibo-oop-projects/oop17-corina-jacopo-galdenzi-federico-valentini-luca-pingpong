@@ -5,5 +5,5 @@ package model;
  *
  */
 public interface TimerObserver {
-	public void executeOnTimerUpdate(long remainingTime);
+    public void executeOnTimerUpdate(long remainingTime);
 }

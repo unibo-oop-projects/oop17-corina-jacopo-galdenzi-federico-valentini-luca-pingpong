@@ -5,34 +5,34 @@ import java.util.Optional;
 
 import utilities.Direction;
 
-public class CollisionBorder implements Collision {
+public class BorderCollision implements Collision {
     private Ball ball;
     private boolean collisionInUpLane;
     private boolean collisionInDownLane;
     private Optional<Point> collisionPoint;
     private boolean canMove;
-    public CollisionBorder(Ball ballModel) {
+    public BorderCollision(Ball ballModel) {
         this.ball = ballModel;
     }
 
     public boolean check() {
         collisionInDownLane = false;
         collisionInUpLane = false;
-        
+
         if(this.ball.getY() + this.ball.getActualSpeed().get(1) + this.ball.getRadius() > this.ball.getBound().getYBoundLaneDown()) {
             collisionInDownLane = true;
 
         }
         //else if(this.ball.getY() > 0 && this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
-       else if(this.ball.getYDirection() == Direction.UP && this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
-         
+        else if(this.ball.getYDirection() == Direction.UP && this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
+
             collisionInUpLane = true;
         }
         //System.out.println(    this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1))+";"+this.ball.getBound().getYBoundLaneUp());
-    
+
         return collisionInDownLane || collisionInUpLane;
     }
-    
+
     @Override
     public boolean hasCollision() {
         if (check()) {
@@ -54,7 +54,7 @@ public class CollisionBorder implements Collision {
         this.canMove = true;
         return false;
     }
-    
+
 
     @Override
     public Optional<Point> getCollisionPoint() {
@@ -65,7 +65,7 @@ public class CollisionBorder implements Collision {
     public boolean canMove() {
         return this.canMove;
     }
-    
-    
-    
+
+
+
 }
