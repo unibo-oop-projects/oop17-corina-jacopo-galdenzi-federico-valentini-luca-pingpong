@@ -33,4 +33,9 @@ public class SpeedBonus extends BonusStrategy {
         return this.canApplyBonus;
     }
 
+    @Override
+    protected void handleBehaviour() {
+        return;
+    }
+
 }

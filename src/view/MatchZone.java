@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -19,7 +20,6 @@ import model.GameConstant;
 import model.OptionsValues;
 import observerpattern.GraphicBonusShowObserver;
 import utilities.ImageTool;
-
 public class MatchZone extends JPanel implements GraphicBonusShowObserver{
 
     /**
@@ -29,8 +29,6 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
     private JLabel time;
     private JLabel score;
     private JLabel bonusDescription;
-    private int width;
-    private int height;
     private Rectangle racket1;
     private BallView ball;
     private boolean start = true;
@@ -56,13 +54,24 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
         super.paintComponent(g2);
 
         if(start) {
-            width = this.getWidth();
-            height = this.getHeight();
-            racket1=DrawRect.drawRacket((width*2)/100, (height*30)/100,(width*1)/100 , (height*10)/100);
+            this.racket1= new Rectangle(GameConstant.RACKET_ONE_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT);
             start=false;
-            this.racket2=DrawRect.drawRacket((width*98)/100,(height*30)/100,(width*1)/100 , (height*10)/100);
+            this.racket2 = new Rectangle(GameConstant.RACKET_TWO_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT);
         }
         bonusList.forEach(e -> {
+            switch (e.getType()) {
+            case SPEED:
+                g2.setColor(Color.GREEN);
+                break;
+            case BLINK:
+                g2.setColor(Color.MAGENTA);
+                break;
+            case SIZE:
+                g2.setColor(Color.CYAN);
+                break;
+            default:
+                break;
+            }
             g2.fill(e.getInstance());
         });
         setBackground(opt.getBackgroundColor());
@@ -169,9 +178,9 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
     }
 
     @Override
-    public void removeBonus(Point bonus) {
+    public void removeBonus(Point bonusPosition) {
         SwingUtilities.invokeLater(() -> {
-            bonusList.remove(new BonusView(bonus));
+            bonusList.remove(new BonusView(bonusPosition));
             refresh();
         });
 
@@ -180,7 +189,7 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
     @Override
     public void addBonus(Bonus bonus) {
         SwingUtilities.invokeLater(() -> {
-            bonusList.add(new BonusView(bonus.getPosition(),bonus.getRadius()));
+            bonusList.add(new BonusView(bonus.getPosition(), bonus.getType()));
         });
     }
 

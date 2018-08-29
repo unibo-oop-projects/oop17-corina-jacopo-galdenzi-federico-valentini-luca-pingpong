@@ -53,6 +53,11 @@ public class BonusCollision implements Collision {
             // System.out.println("intervallo blinking int è "+interval);
             bonusSeconds = GameConstant.BLINKING_BONUS_TIMER_DURATION*Utility.MSEC_CONST;
         }
+        else if(bt == BonusType.SIZE) {
+            bs = new SizeBonus();
+            interval = 20;
+            bonusSeconds = 10 * Utility.MSEC_CONST;
+        }
         if(bs != null) {
             bs.applyBonus(this.ball,interval,bonusSeconds,bonusManager);
             if(bs.getClass().isAssignableFrom(SpeedBonus.class)) {

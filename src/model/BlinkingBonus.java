@@ -13,7 +13,18 @@ public class BlinkingBonus extends BonusStrategy {
     protected void applyBonus(Ball ball, int interval, int duration,ExpiringBonusTimerObserver observer) {
         super.applyBonus(ball,interval,duration,observer);
         this.startTimer();
-        this.ball.makeBallInvisible();
+        //this.ball.makeBallInvisible();
+    }
+
+    @Override
+    protected void handleBehaviour() {
+        if(this.ball.getBallProprierty().getVisibility()) {
+            this.ball.getBallProprierty().makeBallInvisible();
+        }
+        else
+        {
+            this.ball.getBallProprierty().makeBallVisible();
+        }
     }
 
 }

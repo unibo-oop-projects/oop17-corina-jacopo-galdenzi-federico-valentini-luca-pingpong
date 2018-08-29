@@ -66,8 +66,9 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
             width = this.theView.getMatchZone().getWidth();
             height = this.theView.getMatchZone().getHeight();
             this.boundary = new Boundary(new Dimension(theView.getMatchZone().getWidth(),theView.getMatchZone().getHeight()));
-            this.player1 = new RacketImpl((width*2)/100, (height*30)/100,(width*1)/100 , (height*10)/100,this.boundary);
-            this.player2 = new RacketImpl((width*98)/100,(height*30)/100,(width*1)/100 , (height*10)/100,this.boundary);
+            this.player1 = new RacketImpl(GameConstant.RACKET_ONE_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT,this.boundary);
+            this.player2 = new RacketImpl(GameConstant.RACKET_TWO_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT,this.boundary);
+            
             this.ballModel = new BallImpl(new Dimension(this.theView.getMatchZone().getWidth(),this.theView.getMatchZone().getHeight()),GameConstant.BALL_RADIUS);
             ball = new BallAgent(ballModel,theView.getMatchZone().getBall(),player1,player2,this,theView.getMatchZone());
             if((result=theView.getMatchZone().showGameModeBox()) != -1) {

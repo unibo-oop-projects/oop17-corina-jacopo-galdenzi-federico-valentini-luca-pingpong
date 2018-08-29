@@ -72,7 +72,8 @@ public class ShapeCollision implements Collision {
                     break;
                 case 1:
                     this.ball.getStateSpeed().set(1, 0);
-                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameConstant.BALL_MAX_SPEED_X - GameConstant.BALL_MEDIUM_SPEED_X) + 1) + GameConstant.BALL_MEDIUM_SPEED_X + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
+                    this.ball.getStateSpeed().set(0, GameConstant.BALL_MAX_SPEED_X + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
+                    //this.ball.getStateSpeed().set(0, rnd.nextInt((GameConstant.BALL_MAX_SPEED_X - GameConstant.BALL_MEDIUM_SPEED_X) + 1) + GameConstant.BALL_MEDIUM_SPEED_X + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
                     break;
                 case 2:
                     if(this.ball.getYDirection() != Direction.DOWN) {

@@ -28,8 +28,15 @@ public abstract class BonusStrategy {
     }
 
     protected void cancelTimerBonus() {
-        this.timerBonus.cancel(); 
+        try {
+            this.timerBonus.cancel(); 
+        }catch(Exception ex) {
+            
+        }
+        
     }
     protected abstract void resetBonus();
+    
+    protected abstract void handleBehaviour();
 
 }

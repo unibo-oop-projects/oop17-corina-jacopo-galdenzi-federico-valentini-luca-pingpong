@@ -37,7 +37,7 @@ public class RacketAgent extends Thread{
                     this.lastDirection = Direction.UP;
                     theView.getMatchZone().movePlayer(p, 2);
                 }
-                sleep(50);
+                sleep(35);
             } catch (java.lang.NullPointerException e) {
                 e.printStackTrace();
             }

@@ -33,7 +33,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
         this.stopped = false;
         this.obs = obs;
         this.graphicObs = obs2;
-        bm = new BonusManager(3,this.ballModel.getBound(),graphicObs);
+        bm = new BonusManager(5,this.ballModel.getBound(),graphicObs);
         this.bm.generateExpectedMaximumBonus();
         this.bm.getGeneratedBonusList().forEach(x -> this.graphicObs.addBonus(x));
 

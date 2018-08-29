@@ -12,15 +12,9 @@ public class BonusTimer extends Timer implements ObservableExpiringBonusTimer{
         this.bonusStrategy = bs;
         this.setExpiringBonusObserver(obs);
     }
-    private static boolean isBlinkingBonus(BonusStrategy bs) {
-        return bs.getClass().isAssignableFrom(BlinkingBonus.class);
-    }
     @Override
     protected void onTick() {
-        if(isBlinkingBonus(this.bonusStrategy)) {
-            this.bonusStrategy.ball.handleBlinking();
-        }
-        System.out.println(getRemainingTime());
+        this.bonusStrategy.handleBehaviour();
     }
 
     @Override

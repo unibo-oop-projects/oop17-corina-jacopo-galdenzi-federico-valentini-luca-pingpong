@@ -12,6 +12,7 @@ public interface Ball {
     List<Integer> getActualSpeed();
     Boundary getBound();
     int getRadius();
+    void setRadius(int newRadius);
     void setY(int i);
     void setX(int i);
     void changeYDirection();
@@ -24,10 +25,10 @@ public interface Ball {
     void restoreOriginalPosition();
     void makeBallVisible();
     void makeBallInvisible();
-    void handleBlinking();
     boolean getBallVisibility();
     void restoreInitialSpeed();
     List<Integer> getStateSpeed();
     Rectangle getBoundBall();
     void randomizeSpeed();
+    BallProprierty getBallProprierty();
 }

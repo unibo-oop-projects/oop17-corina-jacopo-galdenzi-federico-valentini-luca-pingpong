@@ -69,7 +69,7 @@ public class Move extends Thread{
                     p = player2.get().move(Direction.UP);
                     theView.getMatchZone().movePlayer(p, 2);
                 }
-                sleep(70);
+                sleep(60);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
