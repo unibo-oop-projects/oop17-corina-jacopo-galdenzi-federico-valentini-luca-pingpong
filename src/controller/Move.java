@@ -40,7 +40,7 @@ public class Move extends Thread {
      * @param player2
      * @param theView
      */
-    public Move(Racket player1,Racket player2, View theView) {
+    public Move(final Racket player1, final Racket player2, final View theView) {
         this.player1 = player1;
         this.theView = theView;
         this.upPlayer1 = false;
