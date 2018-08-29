@@ -5,21 +5,22 @@ import java.awt.event.KeyEvent;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
-
+/**
+ * 
+ * @author Luca Valentini
+ *
+ */
 public class MyKeyEvent extends KeyAdapter {
     private GameController ctrl;        // sistemare questa cosa perche' non dovrebbe avere il controller
-    public MyKeyEvent(GameController ctrl) {
+    /**
+     * 
+     * @param ctrl
+     */
+    public MyKeyEvent(final GameController ctrl) {
         this.ctrl = ctrl;
     }
-    public synchronized void keyPressed(KeyEvent e){
-        /*l.add(e.getKeyCode());
-        Iterator<Integer> it = l.iterator();
-        while (it.hasNext()) {
-            int el = it.next();
-            if (el != KeyEvent.VK_ESCAPE) {
-                this.ctrl.movePlayer(el);
-            }
-        }*/
+    @Override
+    public final synchronized void keyPressed(final KeyEvent e) {
         switch (e.getKeyCode()) {
         case KeyEvent.VK_S:
             this.ctrl.setDownPlayer1(true);
@@ -38,7 +39,7 @@ public class MyKeyEvent extends KeyAdapter {
         }
     }
     @Override
-    public synchronized void keyReleased(final KeyEvent e) {
+    public final synchronized void keyReleased(final KeyEvent e) {
         switch (e.getKeyCode()) {
         case KeyEvent.VK_S:
             this.ctrl.setDownPlayer1(false);
@@ -59,7 +60,5 @@ public class MyKeyEvent extends KeyAdapter {
     }
 
     @Override
-    public void keyTyped(final KeyEvent e) {
-
-    }
+    public void keyTyped(final KeyEvent e) {}
 }

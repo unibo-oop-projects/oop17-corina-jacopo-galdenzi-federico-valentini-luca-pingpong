@@ -8,12 +8,44 @@ import javax.swing.JPanel;
  *
  */
 public interface View {
-    public JPanel getMainPane();
-    public JMenuBar getMenuBar();
-    public StartView getStartView();
-    public GameView getGameView();
-    public MatchZone getMatchZone();
-    public StatisticsView getStatisticsView();
-    public PauseView getPauseView();
-    public OptionsView getOptionsView();
+    /**
+     * 
+     * @return
+     */
+    JPanel getMainPane();
+    /**
+     * 
+     * @return
+     */
+    JMenuBar getMenuBar();
+    /**
+     * 
+     * @return
+     */
+    StartView getStartView();
+    /**
+     * 
+     * @return
+     */
+    GameView getGameView();
+    /**
+     * 
+     * @return
+     */
+    MatchZone getMatchZone();
+    /**
+     * 
+     * @return
+     */
+    StatisticsView getStatisticsView();
+    /**
+     * 
+     * @return
+     */
+    PauseView getPauseView();
+    /**
+     * 
+     * @return
+     */
+    OptionsView getOptionsView();
 }

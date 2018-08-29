@@ -33,9 +33,8 @@ import resources.ResourcesManagement;
 /**
  * This class represents the game controller
  * @author Jacopo Corina
- *
+ * 
  */
-//commento di luca, aggiungere nel metodo costruttore di gameview le proprieta' della racchetta da disegnare
 public class GameController implements TimerObserver,ExpiringMatchTimerObserver,ScoreUpdateObserver{
     private View theView;
     private GameModel theModel;

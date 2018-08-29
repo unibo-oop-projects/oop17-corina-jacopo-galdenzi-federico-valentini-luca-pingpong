@@ -40,7 +40,7 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
     private List<BonusView> bonusList;
     private boolean isBallVisible = true;
 
-    public MatchZone(JLabel score,JLabel time,JLabel bonusDescription) {
+    public MatchZone(final JLabel score,JLabel time,JLabel bonusDescription) {
         this.score = score;
         this.time = time;
         this.bonusDescription = bonusDescription;

@@ -56,4 +56,5 @@ public class GameConstant {
 
     public static final int SLIDING_CONSTANT = 4;
 
+    public static final int WAITING_TIME_PLAYER = 70;
 }
