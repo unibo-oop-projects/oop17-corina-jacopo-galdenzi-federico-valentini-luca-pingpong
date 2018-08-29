@@ -61,14 +61,12 @@ public class Move extends Thread{
                 }
                 if(this.player2.isPresent() && this.downPlayer2) {
                     Point p;
-                    Racket pl2 = player2.get();
-                    p = pl2.move(Direction.DOWN);
+                    p = player2.get().move(Direction.DOWN);
                     theView.getMatchZone().movePlayer(p, 2);
                 }
                 if(this.player2.isPresent() && this.upPlayer2) {
                     Point p;
-                    Racket pl2 = player2.get();
-                    p = pl2.move(Direction.UP);
+                    p = player2.get().move(Direction.UP);
                     theView.getMatchZone().movePlayer(p, 2);
                 }
                 sleep(70);
