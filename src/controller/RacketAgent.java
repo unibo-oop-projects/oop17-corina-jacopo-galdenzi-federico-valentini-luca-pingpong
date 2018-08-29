@@ -8,6 +8,7 @@ import utilities.Direction;
 import view.View;
 
 public class RacketAgent extends Thread{
+    private boolean stopped;
     private Ball b;
     private Racket player2;
     private View theView;
@@ -17,6 +18,9 @@ public class RacketAgent extends Thread{
         this.player2 = player2;
         this.theView = v;
         this.lastDirection = Direction.UP;
+    }
+    public final boolean hasStopped() {
+        return stopped;
     }
     public void run() {
         Point p;
@@ -35,7 +39,7 @@ public class RacketAgent extends Thread{
                 }
                 sleep(50);
             } catch (java.lang.NullPointerException e) {
-                // e.printStackTrace();
+                e.printStackTrace();
             }
             catch (InterruptedException e) {
                 e.printStackTrace();
