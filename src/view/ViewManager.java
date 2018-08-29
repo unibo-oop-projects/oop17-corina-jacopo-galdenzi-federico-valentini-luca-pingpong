@@ -19,6 +19,9 @@ public class ViewManager implements View {
     private StatisticsView statisticsView;
     private OptionsView optionsView;
     private PauseView pauseView;
+    /**
+     * 
+     */
     public ViewManager() {
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         mainFrame = new JFrame("PingPongGame");
@@ -34,48 +37,60 @@ public class ViewManager implements View {
         mainPane.setLayout(new CardLayout());
         startView = new StartView();
         startView.setName("STARTVIEW");
-        mainPane.add(startView,startView.getName());
+        mainPane.add(startView, startView.getName());
         gameView = new GameView();
         gameView.setName("GAMEVIEW");
-        mainPane.add(gameView,gameView.getName());
+        mainPane.add(gameView, gameView.getName());
         statisticsView = new StatisticsView();
         statisticsView.setName("STATISTICSVIEW");
-        mainPane.add(statisticsView,statisticsView.getName());
+        mainPane.add(statisticsView, statisticsView.getName());
         pauseView = new PauseView();
         pauseView.setName("PAUSEVIEW");
-        mainPane.add(pauseView,pauseView.getName());
+        mainPane.add(pauseView, pauseView.getName());
         optionsView = new OptionsView();
         optionsView.setName("OPTIONSVIEW");
-        mainPane.add(optionsView,optionsView.getName());
+        mainPane.add(optionsView, optionsView.getName());
         new GameController(this);
         mainFrame.setVisible(true);
     }
-    public static void main(String[] args) {
+    /**
+     * 
+     * @param args
+     */
+    public static void main(final String[] args) {
         new ViewManager();
 
     }
-    public JPanel getMainPane() {
+    @Override
+    public final JPanel getMainPane() {
         return (JPanel) mainFrame.getContentPane();
     }
-    public JMenuBar getMenuBar() {
+    @Override
+    public final JMenuBar getMenuBar() {
         return this.mainFrame.getJMenuBar();
     }
-    public StartView getStartView() {
+    @Override
+    public final StartView getStartView() {
         return startView;
     }
-    public GameView getGameView() {
+    @Override
+    public final GameView getGameView() {
         return gameView;
     }
-    public MatchZone getMatchZone() {
+    @Override
+    public final MatchZone getMatchZone() {
         return gameView.getMatchZone();
     }
-    public StatisticsView getStatisticsView() {
+    @Override
+    public final StatisticsView getStatisticsView() {
         return statisticsView;
     }
-    public PauseView getPauseView() {
+    @Override
+    public final PauseView getPauseView() {
         return pauseView;
     }
-    public OptionsView getOptionsView() {
+    @Override
+    public final OptionsView getOptionsView() {
         return optionsView;
     }
 
