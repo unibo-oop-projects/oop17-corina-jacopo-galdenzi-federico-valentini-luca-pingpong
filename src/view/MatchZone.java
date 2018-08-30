@@ -104,13 +104,13 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
         return racket2;
     }
 
-    public void addMovePlayerListener(KeyListener l) {
+    public void addMovePlayerListener(final KeyListener l) {
         this.addKeyListener(l);
     }
     public void movePlayer(Point p,int pl) {
-        if(pl == 1) {
+        if (pl == 1) {
             this.racket1.setLocation(p);   
-        }else if(pl == 2) {
+        } else if (pl == 2) {
             this.racket2.setLocation(p);
         }
         refresh();

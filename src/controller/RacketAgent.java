@@ -28,7 +28,7 @@ public class RacketAgent extends Thread {
     }
     @Override
     public final void run() {
-        Point p;
+        Point p = null;
         while (true) {
             try {
                 if (b.getYDirection() == Direction.DOWN && Direction.DOWN == this.lastDirection && b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {}
@@ -42,9 +42,9 @@ public class RacketAgent extends Thread {
                     this.lastDirection = Direction.UP;
                     theView.getMatchZone().movePlayer(p, 2);
                 }
+                p = null;
                 sleep(35);
             } catch (java.lang.NullPointerException e) {
-                e.printStackTrace();
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
