@@ -89,16 +89,7 @@ public class TestJUnit {
         }
         assertTrue(ball.getX() >= screenX);
     }
-    
-   /* @Test
-    public void testBonusCollision() {
-      BonusManager bm = new BonusManager(1, new Boundary(new Dimension(screenX,screenY)), null);
-      bm.generateBonus();
-      Bonus b = bm.getLastBonusCreated();
-      
-      BallImpl ball = new BallImpl(new Dimension(screenX,screenY), GameConstant.BALL_RADIUS,GameConstant.BALL_MEDIUM_SPEED_X,GameConstant.BALL_MAX_SPEED_Y);
-      
-    }*/
+   
     @Test
     public void testRacket1Collision(){
      
