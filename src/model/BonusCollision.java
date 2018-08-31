@@ -55,8 +55,8 @@ public class BonusCollision implements Collision {
         }
         else if(bt == BonusType.SIZE) {
             bs = new SizeBonus();
-            interval = 20;
-            bonusSeconds = 10 * Utility.MSEC_CONST;
+            interval = GameConstant.SIZE_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST;
+            bonusSeconds = GameConstant.SIZE_BONUS_TIMER_DURATION * Utility.MSEC_CONST;
         }
         if(bs != null) {
             bs.applyBonus(this.ball,interval,bonusSeconds,bonusManager);

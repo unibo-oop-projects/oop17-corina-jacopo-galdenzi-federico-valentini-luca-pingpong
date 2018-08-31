@@ -156,7 +156,7 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
             return myPanel.getSelected();
         }
         else {
-            return -1;
+            return GameConstant.VALUE_NOT_SET;
         }
     }
     public String showPlayerNameBox(int playerNumber) {
@@ -175,6 +175,17 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
         }
         return name;
 
+    }
+    public int showDifficultyBox() {
+        MessageBoxAIDifficulty myPanel = new MessageBoxAIDifficulty();
+        int result = JOptionPane.showConfirmDialog(null, myPanel, 
+                "Choose COM skills", JOptionPane.DEFAULT_OPTION);
+        if(result == JOptionPane.OK_OPTION) {
+            return myPanel.getSelected();
+        }
+        else {
+            return GameConstant.VALUE_NOT_SET;
+        }
     }
 
     @Override

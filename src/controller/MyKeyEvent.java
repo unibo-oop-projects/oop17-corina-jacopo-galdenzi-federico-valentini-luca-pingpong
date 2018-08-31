@@ -2,9 +2,6 @@ package controller;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
 /**
  * 
  * @author Luca Valentini

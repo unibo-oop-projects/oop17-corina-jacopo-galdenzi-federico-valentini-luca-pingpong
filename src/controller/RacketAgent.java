@@ -14,17 +14,19 @@ public class RacketAgent extends Thread {
     private Racket player2;
     private View theView;
     private Direction lastDirection;
+    private int waitingTime;
     /**
      * 
      * @param ballModel 
      * @param player2 
      * @param v 
      */
-    public RacketAgent(final Ball ballModel, final Racket player2, final View v) {
+    public RacketAgent(final Ball ballModel, final Racket player2, final View v,final int waitingTime) {
         this.b = ballModel;
         this.player2 = player2;
         this.theView = v;
         this.lastDirection = Direction.UP;
+        this.waitingTime = waitingTime;
     }
     @Override
     public final void run() {
@@ -43,7 +45,7 @@ public class RacketAgent extends Thread {
                     theView.getMatchZone().movePlayer(p, 2);
                 }
                 p = null;
-                sleep(35);
+                sleep(waitingTime);
             } catch (java.lang.NullPointerException e) {
             } catch (InterruptedException e) {
                 e.printStackTrace();

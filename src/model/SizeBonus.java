@@ -21,7 +21,7 @@ public class SizeBonus extends BonusStrategy {
         super.applyBonus(ball,interval,duration,observer);
         if(this.ball.getRadius() == GameConstant.BALL_RADIUS) {
             this.direction = ball.getXDirection();
-            leftLane = new Rectangle(0,0,this.ball.getBound().getXBoundLaneRight() / 2, this.ball.getBound().getYBoundLaneDown());
+            this.leftLane = new Rectangle(0,0,this.ball.getBound().getXBoundLaneRight() / 2, this.ball.getBound().getYBoundLaneDown());
             this.xField = (int) (this.ball.getBound().getXBoundLaneRight() / 2);
             this.startTimer();
         }

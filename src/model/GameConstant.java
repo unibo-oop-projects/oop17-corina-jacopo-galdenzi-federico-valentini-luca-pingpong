@@ -66,7 +66,10 @@ public final class GameConstant {
      */
     public static final int BLINKING_BONUS_TIMER_DURATION = 2;
 
-
+    public static final int SIZE_BONUS_TIMER_INTERVAL = 1; 
+    
+    public static final int SIZE_BONUS_TIMER_DURATION = 2; 
+            
     public final static int MAX_TIME_BONUS_GENERATION = 15;
 
     public final static int DEFAULT_MATCH_TIMER_VALUE = 60;
@@ -107,5 +110,9 @@ public final class GameConstant {
      * 
      */
     public static final int WAITING_TIME_PLAYER = 70;
+    
+    public static final int WAITING_TIME_IA_NORMAL = GameConstant.WAITING_TIME_PLAYER;
+    
+    public static final int WAITING_TIME_IA_HARD = GameConstant.WAITING_TIME_PLAYER/2;
 
 }

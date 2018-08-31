@@ -32,18 +32,15 @@ public class StartView extends JPanel{
         statisticsButton = new RoundedCornerButton("Scores");
         creditsButton = new RoundedCornerButton("Credits");
         optionsButton = new RoundedCornerButton("Options");
-        //System.out.println(ResourcesManagement.getCustomFontPath());
         this.add(playButton);
         this.add(statisticsButton);
         this.add(optionsButton);
         this.add(creditsButton);
         appFont.ifPresent(x ->{
-            //x = x.deriveFont(Font.PLAIN,(int)Utility.getFrameDimension(this).getWidth());
             playButton.setFont(x);
             statisticsButton.setFont(x);
             creditsButton.setFont(x);
             optionsButton.setFont(x);
-            //System.out.println(Utility.getFrameDimension(this).getWidth());
         });	
     }
 
