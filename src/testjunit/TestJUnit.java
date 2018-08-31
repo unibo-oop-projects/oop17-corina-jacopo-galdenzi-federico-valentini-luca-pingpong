@@ -3,6 +3,8 @@ package testjunit;
 import static org.junit.Assert.*;
 
 import java.awt.Dimension;
+import java.awt.Rectangle;
+import java.awt.Toolkit;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -23,8 +25,8 @@ import utilities.Direction;
  *
  */
 public class TestJUnit {
-    private int screenX = 800;
-    private int screenY = 600;
+    private int screenX = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth();
+    private int screenY = (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight();
     private int racketWidth = 5;
     private int racketHeight = 100;
     private int y1Before;
@@ -71,7 +73,7 @@ public class TestJUnit {
         while(!ball.hasScore()) {
             ball.move();
         }
-        assertTrue(ball.getX() < 0);
+        assertTrue(ball.getX() <= 0);
         
     }
     
@@ -85,7 +87,7 @@ public class TestJUnit {
         while(!ball.hasScore()) {
             ball.move();
         }
-        assertTrue(ball.getX() > screenX);
+        assertTrue(ball.getX() >= screenX);
     }
     
    /* @Test
@@ -106,13 +108,11 @@ public class TestJUnit {
        }
        Racket racket = new RacketImpl(ball.getX() - 100, screenY/2, racketWidth, racketHeight, boundary);
        Collision collision = new ShapeCollision(ball,new BonusManager(0, boundary, null), racket, null);
-       ball.move();
-       ball.move();
-       ball.move();
-       assertFalse(collision.hasCollision());
-       ball.move();
+       while(!racket.getBoundRacket().intersects(ball.getBoundBall())) {
+           assertFalse(collision.hasCollision());
+           ball.move();
+       }
        assertTrue(collision.hasCollision());
-       assertFalse(ball.getX() > racket.getXDown());
        assertTrue(ball.getXDirection() == Direction.RIGHT);
       
     }
@@ -124,13 +124,11 @@ public class TestJUnit {
         }
         Racket racket = new RacketImpl(ball.getX() + 100, screenY/2, racketWidth, racketHeight, boundary);
         Collision collision = new ShapeCollision(ball,new BonusManager(0, boundary, null), null, racket);
-        ball.move();
-        ball.move();
-        ball.move();
-        assertFalse(collision.hasCollision());
-        ball.move();
-        assertTrue(collision.hasCollision());
-        assertFalse(ball.getX() < racket.getXUp());
+        while(!racket.getBoundRacket().intersects(ball.getBoundBall())) {
+            assertFalse(collision.hasCollision());
+            ball.move();
+        }
+        assertTrue(collision.hasCollision());        
         assertTrue(ball.getXDirection() == Direction.LEFT);
     }
     @Test
@@ -140,17 +138,9 @@ public class TestJUnit {
             ball.changeYDirection();
         }
         Collision collision = new BorderCollision(ball);
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
+        while(!ball.getBoundBall().intersects(new Rectangle(0,0,ball.getBound().getXBoundLaneRight(),1))) {
+            ball.move();
+        }
         assertTrue(collision.hasCollision());
         assertFalse(ball.getYDirection() == Direction.UP);
     }
@@ -161,17 +151,9 @@ public class TestJUnit {
             ball.changeYDirection();
         }
         Collision collision = new BorderCollision(ball);
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
-        ball.move();
+        while(!ball.getBoundBall().intersects(new Rectangle(0,ball.getBound().getYBoundLaneDown(), ball.getBound().getXBoundLaneRight(),1))) {
+            ball.move();
+        }
         assertTrue(collision.hasCollision());
         assertFalse(ball.getYDirection() == Direction.DOWN);
     }

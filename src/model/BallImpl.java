@@ -218,15 +218,6 @@ public class BallImpl implements Ball{
     public void makeBallInvisible() {
         this.state.makeBallInvisible();;
     }
-    public void handleBlinking() {
-        if(this.state.getVisibility()) {
-            this.state.makeBallInvisible();
-        }
-        else
-        {
-            this.state.makeBallVisible();
-        }
-    }
 
     public boolean getBallVisibility() {
         return this.state.getVisibility();
@@ -244,6 +235,11 @@ public class BallImpl implements Ball{
         this.state.randomizeSpeed();
     }
 
-
+    public void setRadius(int newRadius) {
+        this.radius = newRadius;
+    }
+    public BallProprierty getBallProprierty() {
+        return this.state;
+    }
 }
 

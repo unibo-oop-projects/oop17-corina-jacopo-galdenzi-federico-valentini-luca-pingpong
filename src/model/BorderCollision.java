@@ -1,21 +1,30 @@
 package model;
 
 import java.awt.Point;
+import java.awt.Rectangle;
 import java.util.Optional;
-
-import utilities.Direction;
 
 public class BorderCollision implements Collision {
     private Ball ball;
-    private boolean collisionInUpLane;
-    private boolean collisionInDownLane;
     private Optional<Point> collisionPoint;
     private boolean canMove;
     public BorderCollision(Ball ballModel) {
         this.ball = ballModel;
     }
 
-    private  boolean checkUpLane() {
+    private boolean check() {
+        if(this.ball.getBoundBall().intersects(new Rectangle(0,this.ball.getBound().getYBoundLaneDown(), this.ball.getBound().getXBoundLaneRight(),1))) {
+            return true;
+        }
+        else if(this.ball.getBoundBall().intersects(new Rectangle(0,0,this.ball.getBound().getXBoundLaneRight(),1))) {
+            return true;
+        }
+        return false;
+    }
+    /*
+    public boolean check() {
+        collisionInDownLane = false;
+>>>>>>> ffb3d38ea1332eb394b5a7640f66f84f1638dc05
         collisionInUpLane = false;
         
        if(this.ball.getYDirection() == Direction.UP && this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
@@ -35,11 +44,12 @@ public class BorderCollision implements Collision {
         
         return collisionInDownLane;
     }
-
+    */
     @Override
     public boolean hasCollision() {
-        if (checkUpLane() || checkDownLane()) {
+        if (check()) {
             this.ball.changeYDirection();
+            /*
             if(this.collisionInDownLane) {
                 this.ball.setY(this.ball.getBound().getYBoundLaneDown() - this.ball.getRadius());
                 this.ball.setX(this.ball.getX() + this.ball.getActualSpeed().get(0));
@@ -48,8 +58,9 @@ public class BorderCollision implements Collision {
                 this.ball.setY(this.ball.getBound().getYBoundLaneUp() + this.ball.getRadius());
                 this.ball.setX(this.ball.getX() + this.ball.getActualSpeed().get(0));
             }
+            */
             collisionPoint = Optional.of(new Point(this.ball.getX(), this.ball.getY()));
-            this.canMove = false;
+            this.canMove = true;
             //this.ball.getState().setSpeed(this.ball.getState().getSpeed().get(0), this.ball.getState().getSpeed().get(1) * (-1));
             return true;
         }

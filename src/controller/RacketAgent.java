@@ -6,25 +6,34 @@ import model.Ball;
 import model.Racket;
 import utilities.Direction;
 import view.View;
-
-public class RacketAgent extends Thread{
+/**
+ * 
+ */
+public class RacketAgent extends Thread {
     private Ball b;
     private Racket player2;
     private View theView;
     private Direction lastDirection;
-    public RacketAgent(Ball ballModel,Racket player2,View v) {
+    /**
+     * 
+     * @param ballModel 
+     * @param player2 
+     * @param v 
+     */
+    public RacketAgent(final Ball ballModel, final Racket player2, final View v) {
         this.b = ballModel;
         this.player2 = player2;
         this.theView = v;
         this.lastDirection = Direction.UP;
     }
-    public void run() {
-        Point p;
+    @Override
+    public final void run() {
+        Point p = null;
         while (true) {
             try {
-                if(b.getYDirection() == Direction.DOWN && Direction.DOWN == this.lastDirection && b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {}
-                else if(b.getYDirection() == Direction.UP && Direction.UP== this.lastDirection && b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {}
-                else if (b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0 ) {             //vai in una direzione, se hai  superato la pallina verifica se la direzione della pallina e' uguale all'ultimo movimento della racchetta
+                if (b.getYDirection() == Direction.DOWN && Direction.DOWN == this.lastDirection && b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {}
+                else if (b.getYDirection() == Direction.UP && Direction.UP == this.lastDirection && b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {}
+                else if (b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {
                     p = player2.move(Direction.DOWN);
                     this.lastDirection = Direction.DOWN;
                     theView.getMatchZone().movePlayer(p, 2);
@@ -33,11 +42,10 @@ public class RacketAgent extends Thread{
                     this.lastDirection = Direction.UP;
                     theView.getMatchZone().movePlayer(p, 2);
                 }
-                sleep(50);
+                p = null;
+                sleep(35);
             } catch (java.lang.NullPointerException e) {
-                // e.printStackTrace();
-            }
-            catch (InterruptedException e) {
+            } catch (InterruptedException e) {
                 e.printStackTrace();
             }
         }

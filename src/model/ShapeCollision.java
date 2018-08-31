@@ -27,16 +27,18 @@ public class ShapeCollision implements Collision {
     private boolean check() {
         if(this.ball.getXDirection() == Direction.LEFT) {
             if(this.rackets.get(0).getBoundRacket().intersects(this.ball.getBoundBall())) {
-                if(this.ball.getX() <= (this.rackets.get(0).getXDown())) {
+               /* if(this.ball.getX() <= (this.rackets.get(0).getXDown())) {
                     return true;
-                }
+                }*/
+                return true;
             }
         }
         else {
             if(this.rackets.get(1).getBoundRacket().intersects(this.ball.getBoundBall())) {
-                if(this.ball.getX() <= (this.rackets.get(1).getXDown())) {
+                /*if(this.ball.getX() <= (this.rackets.get(1).getXDown())) {
                     return true;
-                }
+                }*/
+                return true;
             }
         }
         return false;
@@ -72,7 +74,8 @@ public class ShapeCollision implements Collision {
                     break;
                 case 1:
                     this.ball.getStateSpeed().set(1, 0);
-                    this.ball.getStateSpeed().set(0, rnd.nextInt((GameConstant.BALL_MAX_SPEED_X - GameConstant.BALL_MEDIUM_SPEED_X) + 1) + GameConstant.BALL_MEDIUM_SPEED_X + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
+                    this.ball.getStateSpeed().set(0, GameConstant.BALL_MAX_SPEED_X + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
+                    //this.ball.getStateSpeed().set(0, rnd.nextInt((GameConstant.BALL_MAX_SPEED_X - GameConstant.BALL_MEDIUM_SPEED_X) + 1) + GameConstant.BALL_MEDIUM_SPEED_X + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
                     break;
                 case 2:
                     if(this.ball.getYDirection() != Direction.DOWN) {

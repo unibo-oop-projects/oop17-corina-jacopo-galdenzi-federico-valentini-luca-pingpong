@@ -64,11 +64,15 @@ public class BonusManager implements ExpiringBonusTimerObserver{
         }
         else {
             Bonus b;
-            if(Utility.getRandomNumberInRange(1, 10) % 2 == 0) {
+            int random = Utility.getRandomNumberInRange(1, 10);
+            if(random >= 1 && random <= 3) {
                 b = new BonusImpl(new Point(x,y),BonusType.SPEED,GameConstant.BONUS_RADIUS);
             }
-            else {
+            else if(random >= 4 && random <= 7)  {
                 b = new BonusImpl(new Point(x,y),BonusType.BLINK,GameConstant.BONUS_RADIUS); 
+            }
+            else { //if(random >= 8 && random <= 10) {
+                b = new BonusImpl(new Point(x,y),BonusType.SIZE,GameConstant.BONUS_RADIUS); 
             }
             generatedBonusList.add(b);
             return true;

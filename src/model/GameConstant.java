@@ -1,54 +1,111 @@
 package model;
-/**
+
+import java.awt.Toolkit;
+
+/**.
  * This class contains constants about the game
  * @author Jacopo Corina
  *
  */
-public class GameConstant {
+/**
+ * @author Luca Valentini
+ *
+ */
+/**
+ * @author Luca Valentini
+ *
+ */
+public final class GameConstant {
+    private GameConstant() { }
+    private static final int WIDTH = 1366;
+    private static final int HEIGHT = 768;
+    /**
+     * 
+     */
+    public static final double COSTANT_OF_PROPORTION_X = (Toolkit.getDefaultToolkit().getScreenSize().getWidth() / WIDTH);
+
+    public static final double COSTANT_OF_PROPORTION_Y = (Toolkit.getDefaultToolkit().getScreenSize().getHeight() / HEIGHT);
+    
+    public static final int RACKET_ONE_POSITION_X = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 2) / 100);
+    
+    public static final int RACKET_TWO_POSITION_X = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 98) /100);
+    
+    public static final int RACKET_POSITION_Y = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 30) /100);
+    
+    public static final int RACKET_WIDTH = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 100));
+    
+    public static final int RACKET_HEIGHT = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 10) /100);
+    
+
+    /**
+     * 
+     */
     public static final int VALUE_NOT_SET = -1;
-
+    /**
+     * 
+     */
     public static final String DEFAULT_P1_NAME = "P1";
-
+    /**
+     * 
+     */
     public static final String DEFAULT_P2_NAME = "P2";
-
+    /**
+     * 
+     */
     public static final int SPEED_BONUS_TIMER_INTERVAL = 1;
-
+    /**
+     * 
+     */
     public static final int SPEED_BONUS_TIMER_DURATION = 5;
-
+    /**
+     * 
+     */
     public static final double BLINKING_BONUS_TIMER_INTERVAL = 0.1;
-
+    /**
+     * 
+     */
     public static final int BLINKING_BONUS_TIMER_DURATION = 2;
+
 
     public final static int MAX_TIME_BONUS_GENERATION = 15;
 
     public final static int DEFAULT_MATCH_TIMER_VALUE = 60;
 
-    public final static int BALL_MAX_SPEED_X = 25;
+    public final static int BALL_MAX_SPEED_X = (int) (10 * COSTANT_OF_PROPORTION_X);
 
-    public final static int BALL_MEDIUM_SPEED_X = 20;
+    public final static int BALL_MEDIUM_SPEED_X = (int) (7 * COSTANT_OF_PROPORTION_X);
 
-    public final static int BALL_MIN_SPEED_X = 15;
+    public final static int BALL_MIN_SPEED_X = (int) (5 * COSTANT_OF_PROPORTION_X);
 
     public final static int BALL_MIN_SPEED_Y = 0;
 
-    public final static int BALL_MAX_SPEED_Y = 30;
+    public final static int BALL_MAX_SPEED_Y = (int) (15 * COSTANT_OF_PROPORTION_Y);
 
-    public final static int BONUS_SPEED_X = 10;
+    public final static int BONUS_SPEED_X = (int) (10 * COSTANT_OF_PROPORTION_X);
 
     public final static int NUMBER_OF_SECTION_BAR = 3;
 
-    public final static int MAX_ANGLE_BALL = 30;
+    public final static int MAX_ANGLE_BALL = (int) (17 * COSTANT_OF_PROPORTION_X);
 
-    public final static int MEDIUM_ANGLE_BALL = 20;
+    public final static int MEDIUM_ANGLE_BALL = (int) (12 * COSTANT_OF_PROPORTION_X);
 
-    public final static int MIN_ANGLE_BALL = 10;
+    public final static int MIN_ANGLE_BALL = (int) (8 * COSTANT_OF_PROPORTION_X);
 
-    public static final int BALL_RADIUS = 20;
-
-    public static final int BONUS_RADIUS = 20;
-
+    public static final int BALL_RADIUS = (int) (20 * COSTANT_OF_PROPORTION_X);
+    /**
+     * 
+     */
+    public static final int BONUS_RADIUS = (int) (17 * COSTANT_OF_PROPORTION_X);
+    /**
+     * 
+     */
     public static final int SLIDING_CONSTANT = 4;
-    
+
     public static final int MAX_BONUS = 3;
+
+    /**
+     * 
+     */
+    public static final int WAITING_TIME_PLAYER = 70;
 
 }

@@ -1,5 +1,5 @@
 package model;
 
 public enum BonusType {
-    SPEED, BLINK, NONE;
+    SPEED, BLINK, SIZE, NONE;
 }
