@@ -15,27 +15,30 @@ public class BorderCollision implements Collision {
         this.ball = ballModel;
     }
 
-    public boolean check() {
-        collisionInDownLane = false;
+    private  boolean checkUpLane() {
         collisionInUpLane = false;
+        
+       if(this.ball.getYDirection() == Direction.UP && this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
 
+            collisionInUpLane = true;
+        }
+       
+        return collisionInUpLane;
+    }
+    private boolean checkDownLane() {
+        collisionInDownLane = false;
+        
         if(this.ball.getY() + this.ball.getActualSpeed().get(1) + this.ball.getRadius() > this.ball.getBound().getYBoundLaneDown()) {
             collisionInDownLane = true;
 
         }
-        //else if(this.ball.getY() > 0 && this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
-        else if(this.ball.getYDirection() == Direction.UP && this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
-
-            collisionInUpLane = true;
-        }
-        //System.out.println(    this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1))+";"+this.ball.getBound().getYBoundLaneUp());
-
-        return collisionInDownLane || collisionInUpLane;
+        
+        return collisionInDownLane;
     }
 
     @Override
     public boolean hasCollision() {
-        if (check()) {
+        if (checkUpLane() || checkDownLane()) {
             this.ball.changeYDirection();
             if(this.collisionInDownLane) {
                 this.ball.setY(this.ball.getBound().getYBoundLaneDown() - this.ball.getRadius());

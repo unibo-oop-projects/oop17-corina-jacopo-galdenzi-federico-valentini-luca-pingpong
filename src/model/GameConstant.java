@@ -48,5 +48,7 @@ public class GameConstant {
     public static final int BONUS_RADIUS = 20;
 
     public static final int SLIDING_CONSTANT = 4;
+    
+    public static final int MAX_BONUS = 3;
 
 }

@@ -8,6 +8,7 @@ import model.BonusManager;
 import model.BonusType;
 import model.BorderCollision;
 import model.Collision;
+import model.GameConstant;
 import model.ShapeCollision;
 import observerpattern.GraphicBonusShowObserver;
 import observerpattern.ObservableGraphicBonusShow;
@@ -33,7 +34,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
         this.stopped = false;
         this.obs = obs;
         this.graphicObs = obs2;
-        bm = new BonusManager(3,this.ballModel.getBound(),graphicObs);
+        bm = new BonusManager(GameConstant.MAX_BONUS,this.ballModel.getBound(),graphicObs);
         this.bm.generateExpectedMaximumBonus();
         this.bm.getGeneratedBonusList().forEach(x -> this.graphicObs.addBonus(x));
 

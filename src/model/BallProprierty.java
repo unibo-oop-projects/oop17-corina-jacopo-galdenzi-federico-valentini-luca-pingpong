@@ -33,7 +33,6 @@ public class BallProprierty {
         setSpeed( Utility.getRandomNumberInRange(GameConstant.BALL_MIN_SPEED_X, 
                 GameConstant.BALL_MAX_SPEED_X), Utility.getRandomNumberInRange(GameConstant.BALL_MIN_SPEED_Y, 
                         GameConstant.BALL_MAX_SPEED_Y));
-        System.out.println(speed);
     }
     public void makeBallVisible() {
         this.visibility = true;

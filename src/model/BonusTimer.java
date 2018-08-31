@@ -20,7 +20,6 @@ public class BonusTimer extends Timer implements ObservableExpiringBonusTimer{
         if(isBlinkingBonus(this.bonusStrategy)) {
             this.bonusStrategy.ball.handleBlinking();
         }
-        System.out.println(getRemainingTime());
     }
 
     @Override

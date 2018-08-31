@@ -39,6 +39,10 @@ public class BallImpl implements Ball{
         newPointTo = -1;
 
     }
+    public BallImpl (Dimension sizeWindow, int radius,int xSpeed, int ySpeed) {
+        this(sizeWindow,radius);
+        this.state = new BallProprierty(xSpeed,ySpeed);
+    }
     /*
      * IN THIS LOGIC MODEL I WANT TO CHECK THE COLLISION OR IF SOME PLAYER GET SCORE.
      * EVENT TO NOTIFY TO CONTROLLER:
