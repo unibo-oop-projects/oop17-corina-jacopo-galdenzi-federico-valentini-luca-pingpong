@@ -36,7 +36,7 @@ public class BonusCollision implements Collision {
         return false;
     }
     private void applyBonusStrategy(BonusType bt) {
-
+        boolean appliable = false;
         BonusStrategy bs = null;
         int bonusSeconds = 0;
         int interval = 0;
@@ -59,13 +59,30 @@ public class BonusCollision implements Collision {
             bonusSeconds = GameConstant.SIZE_BONUS_TIMER_DURATION * Utility.MSEC_CONST;
         }
         if(bs != null) {
-            bs.applyBonus(this.ball,interval,bonusSeconds,bonusManager);
+            
             if(bs.getClass().isAssignableFrom(SpeedBonus.class)) {
                 if (((SpeedBonus) bs).getCanApplyBonus()) {
-                    this.bonusManager.addAppliedBonus(bs);
+                    appliable = true;
                 }
             }
-            else {
+            else if(bs.getClass().isAssignableFrom(BlinkingBonus.class)){
+                if(this.bonusManager.getAppliedBonus().stream().noneMatch(x -> x.getClass().isAssignableFrom(BlinkingBonus.class))) {
+                    appliable = true;
+                } 
+                else {
+                    System.out.println("blinking bonus already applied");
+                }
+            }
+            else if(bs.getClass().isAssignableFrom(SizeBonus.class)){
+                if(this.bonusManager.getAppliedBonus().stream().noneMatch(x -> x.getClass().isAssignableFrom(SizeBonus.class))) {
+                    appliable = true;
+                }
+                else {
+                    System.out.println("sizebonus already applied");
+                }
+            }
+            if(appliable) {
+                bs.applyBonus(this.ball,interval,bonusSeconds,bonusManager);
                 this.bonusManager.addAppliedBonus(bs);
             }
         }    

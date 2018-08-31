@@ -68,7 +68,7 @@ public final class GameConstant {
 
     public static final int SIZE_BONUS_TIMER_INTERVAL = 1; 
     
-    public static final int SIZE_BONUS_TIMER_DURATION = 2; 
+    public static final int SIZE_BONUS_TIMER_DURATION = 5; 
             
     public final static int MAX_TIME_BONUS_GENERATION = 15;
 
@@ -98,7 +98,7 @@ public final class GameConstant {
     /**
      * 
      */
-    public static final int BONUS_RADIUS = (int) (17 * COSTANT_OF_PROPORTION_X);
+    public static final int BONUS_RADIUS = (int) (30 * COSTANT_OF_PROPORTION_X);
     /**
      * 
      */
