@@ -66,7 +66,7 @@ public class GameModel {
             startMatchTimer(timerValue);
         }
     }
-    public void startMatchTimer(int seconds) {
+    private void startMatchTimer(int seconds) {
         timer = new MatchTimer(Utility.MSEC_CONST,Utility.MSEC_CONST*seconds,obs.get(), obs2.get());
         timer.start();		
     }

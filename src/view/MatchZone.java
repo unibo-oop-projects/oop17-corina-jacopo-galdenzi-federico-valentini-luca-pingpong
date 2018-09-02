@@ -187,7 +187,17 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
             return GameConstant.VALUE_NOT_SET;
         }
     }
-
+    
+   public void showWinner(int winner) {
+       String s;
+       if(winner == 0) {
+           s = "Parity";
+       }
+       else {
+           s = "Player "+winner+" wins";
+       }
+       JOptionPane.showMessageDialog(null, s);
+   }
     @Override
     public void removeBonus(Point bonusPosition) {
         SwingUtilities.invokeLater(() -> {
@@ -221,10 +231,13 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
     public void showHitBonusDescription(BonusType bt) {
         SwingUtilities.invokeLater(()->{
             if(bt == BonusType.BLINK) {
-                bonusDescription.setText(GameConstant.SPEED_BONUS_TIMER_DURATION+" seconds blinking bonus applied");
+                bonusDescription.setText(GameConstant.BLINKING_BONUS_TIMER_DURATION+" seconds blinking bonus applied");
             }
             else if(bt == BonusType.SPEED){
-                bonusDescription.setText(GameConstant.BLINKING_BONUS_TIMER_DURATION+" seconds speeding bonus applied");
+                bonusDescription.setText(GameConstant.SPEED_BONUS_TIMER_DURATION+" seconds speed bonus applied");
+            }
+            else if(bt == BonusType.SIZE) {
+                bonusDescription.setText(GameConstant.SIZE_BONUS_TIMER_DURATION+" seconds size bonus applied"); 
             }
             else {
                 bonusDescription.setText("");

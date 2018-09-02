@@ -88,7 +88,7 @@ public class ScoreImpl implements Score{
                 return getWinner();
             }
         }
-        return -1;
+        return GameConstant.VALUE_NOT_SET;
     }
 
 

@@ -10,7 +10,6 @@ import java.awt.event.ItemEvent;
 import java.awt.event.KeyEvent;
 import java.util.Optional;
 import javax.swing.JButton;
-import javax.swing.JOptionPane;
 import model.Ball;
 import model.BallImpl;
 import model.Boundary;
@@ -87,13 +86,11 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
                 theModel.resetScore();
                 goToPanel(theView.getStartView().getName(),theView.getGameView().getName());
                 theView.getMatchZone().initializeMatchGraphics();
+                theView.getMatchZone().setScore(theModel.getScore1(),theModel.getScore2());
+                theModel.startMatch(); /*timer*/
                 ball.start();
                 this.move.start();
-                theModel.startMatch();
-                theView.getMatchZone().setScore(theModel.getScore1(),theModel.getScore2());
-                if(this.rAgent.isPresent()) {
-                    this.rAgent.get().start();
-                }
+                this.rAgent.ifPresent(x -> x.start());
             }
         });
         theView.getStartView().addStatisticsButtonListener(e ->{
@@ -213,19 +210,32 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
             });
         }
         private void quit() {
-            ball.stopAgent();
-            theModel.resetMatchTimer();
+           /* ball.stopAgent();
+            theModel.resetMatchTimer();*/
+            theModel.resetMatchTimer(); /*timer*/
+            ball.stopThread();
+            move.stopThread();
+            rAgent.ifPresent(x -> x.stopThread());
             goToPanel(theView.getStartView().getName());
         }
         private void pause() {
-            ball.pauseAgent();
-            theModel.pauseMatchTimer();
+           /* ball.pauseThread();
+            theModel.pauseMatchTimer();*/
+            theModel.pauseMatchTimer();; /*timer*/
+            ball.pauseThread();
+            move.pauseThread();
+            rAgent.ifPresent(x -> x.pauseThread());
             goToPanel(theView.getPauseView().getName());
         }
         private void resume() {
+           /* goToPanel(theView.getGameView().getName());
+            ball.resume();	
+            theModel.resumeMatchTimer();*/
+            theModel.resumeMatchTimer();; /*timer*/
+            ball.resumeThread();
+            move.resumeThread();
+            rAgent.ifPresent(x -> x.resumeThread());
             goToPanel(theView.getGameView().getName());
-            ball.resumeAgent();	
-            theModel.resumeMatchTimer();
         }
         public void invokePauseMenu() {
             if(!ball.hasStopped()) {
@@ -297,6 +307,7 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
     }
     @Override
     public void executeOnScoreUpdate(int playerNumber) {
+        int winner = GameConstant.VALUE_NOT_SET;
         if(playerNumber == 1) {
             theModel.addScorePlayer1();
         }
@@ -304,8 +315,8 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
             theModel.addScorePlayer2();
         }
         theView.getMatchZone().setScore(theModel.getScore1(),theModel.getScore2());
-        if(theModel.getWinnerScoreMode() >= 0) {
-            gameLoopEnd();
+        if((winner = theModel.getWinnerScoreMode()) >= 0) {
+            gameLoopEnd(winner);
         }
     }
     @Override
@@ -314,12 +325,11 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
     }
     @Override
     public void executeOnTimerExpiration() {
-        gameLoopEnd();
-        JOptionPane.showMessageDialog(null, theModel.getWinnerTimerMode());
+        gameLoopEnd(theModel.getWinnerTimerMode());
     }
-    private void gameLoopEnd() {
-        ball.stopAgent();
+    private void gameLoopEnd(int winner) {
+        pm.quit();
+        theView.getMatchZone().showWinner(winner);
         ResourcesManagement.saveScore(theModel.getScore());
-        goToPanel(theView.getStartView().getName());
     }
 }

@@ -9,12 +9,13 @@ import view.View;
 /**
  * 
  */
-public class RacketAgent extends Thread {
+public class RacketAgent extends Thread implements ThreadManagement{
     private Ball b;
     private Racket player2;
     private View theView;
     private Direction lastDirection;
     private int waitingTime;
+    private boolean stop;
     /**
      * 
      * @param ballModel 
@@ -27,11 +28,12 @@ public class RacketAgent extends Thread {
         this.theView = v;
         this.lastDirection = Direction.UP;
         this.waitingTime = waitingTime;
+        this.stop = false;
     }
     @Override
     public final void run() {
         Point p = null;
-        while (true) {
+        while (!stop) {
             try {
                 if (b.getYDirection() == Direction.DOWN && Direction.DOWN == this.lastDirection && b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {}
                 else if (b.getYDirection() == Direction.UP && Direction.UP == this.lastDirection && b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {}
@@ -51,5 +53,22 @@ public class RacketAgent extends Thread {
                 e.printStackTrace();
             }
         }
+    }
+    @SuppressWarnings("deprecation")
+    @Override
+    public void resumeThread() {
+        this.resume();
+    }
+    @SuppressWarnings("deprecation")
+    @Override
+    public void pauseThread() {
+        this.suspend();
+    }
+    @SuppressWarnings("deprecation")
+    @Override
+    public void stopThread() {
+        this.stop = true;
+        this.resume();
+        
     }
 }

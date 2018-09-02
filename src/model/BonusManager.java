@@ -26,7 +26,7 @@ public class BonusManager implements ExpiringBonusTimerObserver{
         bonusGenerationTimers = new ArrayList<>();
         this.setField(bound);
         this.numberOfBonus = numberOfBonus;
-        this.generateExpectedMaximumBonus();        
+        //this.generateExpectedMaximumBonus();        
         this.graphicObs = obs;
     }
 

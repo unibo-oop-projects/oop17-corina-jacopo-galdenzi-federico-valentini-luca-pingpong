@@ -17,7 +17,7 @@ import observerpattern.ScoreUpdateObserver;
 import model.Racket;
 import resources.ResourcesManagement;
 import view.BallView;
-public class BallAgent extends Thread implements ObservableScoreUpdate,ObservableGraphicBonusShow{
+public class BallAgent extends Thread implements ObservableScoreUpdate,ObservableGraphicBonusShow,ThreadManagement{
     private boolean stopped;
     private Ball ballModel;
     private BallView ballView;
@@ -47,21 +47,21 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
     }
 
     @SuppressWarnings("deprecation")
-    public final void pauseAgent() {
+    public final void pauseThread() {
         stopped = true;
         this.bm.pauseAppliedBonus();
         this.bm.pauseBonusGeneratorTimers();
         this.suspend();
     }
     @SuppressWarnings("deprecation")
-    public final void resumeAgent() {
+    public final void resumeThread() {
         stopped = false;
         this.bm.resumeAppliedBonus();
         this.bm.resumeBonusGeneratorTimers();
         this.resume();
     }
     @SuppressWarnings("deprecation")
-    public final void stopAgent() {
+    public final void stopThread() {
         stopped = true;
         this.bm.stopBonusGeneratorTimers();
         this.bm.deleteAllAppliedBonus();

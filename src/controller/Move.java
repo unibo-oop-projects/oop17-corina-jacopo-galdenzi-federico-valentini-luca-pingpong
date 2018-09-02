@@ -12,7 +12,7 @@ import view.View;
  * @author Luca Valentini
  *
  */
-public class Move extends Thread {
+public class Move extends Thread implements ThreadManagement {
     private Racket player1;
     private Optional<Racket> player2;
     private View theView;
@@ -20,6 +20,7 @@ public class Move extends Thread {
     private boolean downPlayer1;
     private boolean upPlayer2;
     private boolean downPlayer2;
+    private boolean stop;
     /**
      * 
      * @param player1
@@ -33,6 +34,7 @@ public class Move extends Thread {
         this.downPlayer2 = false;
         this.upPlayer2 = false;
         this.player2 = Optional.empty();
+        this.stop = false;
     }
     /**
      * 
@@ -48,6 +50,7 @@ public class Move extends Thread {
         this.downPlayer2 = false;
         this.upPlayer2 = false;
         this.player2 = Optional.of(player2);
+        this.stop = false;
     }
     /**
      * 
@@ -81,7 +84,7 @@ public class Move extends Thread {
      * 
      */
     public void run() {
-        while (true) {
+        while (!stop) {
             try {
                 if (this.downPlayer1) {
                     Point p;
@@ -108,5 +111,22 @@ public class Move extends Thread {
                 e.printStackTrace();
             }
         }
+    }
+    @SuppressWarnings("deprecation")
+    @Override
+    public void resumeThread() {
+        this.resume();
+    }
+    @SuppressWarnings("deprecation")
+    @Override
+    public void pauseThread() {
+        this.suspend();
+        
+    }
+    @SuppressWarnings("deprecation")
+    @Override
+    public void stopThread() {
+       this.stop = true;
+       this.resume();
     }
 }

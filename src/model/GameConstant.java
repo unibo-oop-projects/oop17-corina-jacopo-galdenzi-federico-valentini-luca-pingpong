@@ -11,10 +11,7 @@ import java.awt.Toolkit;
  * @author Luca Valentini
  *
  */
-/**
- * @author Luca Valentini
- *
- */
+
 public final class GameConstant {
     private GameConstant() { }
     private static final int WIDTH = 1366;
