@@ -22,17 +22,17 @@ public final class GameConstant {
     public static final double COSTANT_OF_PROPORTION_X = (Toolkit.getDefaultToolkit().getScreenSize().getWidth() / WIDTH);
 
     public static final double COSTANT_OF_PROPORTION_Y = (Toolkit.getDefaultToolkit().getScreenSize().getHeight() / HEIGHT);
-    
+
     public static final int RACKET_ONE_POSITION_X = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 2) / 100);
-    
+
     public static final int RACKET_TWO_POSITION_X = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 98) /100);
-    
+
     public static final int RACKET_POSITION_Y = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 30) /100);
-    
+
     public static final int RACKET_WIDTH = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 100));
-    
+
     public static final int RACKET_HEIGHT = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 10) /100);
-    
+
 
     /**
      * 
@@ -64,9 +64,9 @@ public final class GameConstant {
     public static final int BLINKING_BONUS_TIMER_DURATION = 2;
 
     public static final double SIZE_BONUS_TIMER_INTERVAL = 0.2; 
-    
-    public static final int SIZE_BONUS_TIMER_DURATION = 5; 
-            
+
+    public static final int SIZE_BONUS_TIMER_DURATION = 10; 
+
     public final static int MAX_TIME_BONUS_GENERATION = 15;
 
     public final static int DEFAULT_MATCH_TIMER_VALUE = 60;
@@ -111,11 +111,11 @@ public final class GameConstant {
      * 
      */
     public static final int WAITING_TIME_IA_NORMAL = GameConstant.WAITING_TIME_PLAYER - 15;
-    
+
     public static final int WAITING_TIME_IA_HARD = GameConstant.WAITING_TIME_PLAYER/2;
-    
-    public static final int JOPTIONPANE_WIDTH = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * COSTANT_OF_PROPORTION_X));
-    
+
+    public static final int JOPTIONPANE_WIDTH = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 20) / 100);
+
     public static final int JOPTIONPANE_HEIGHT = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 5) / 100);
 
 }

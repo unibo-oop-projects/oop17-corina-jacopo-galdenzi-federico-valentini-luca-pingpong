@@ -15,7 +15,8 @@ public class RacketAgent extends Thread implements ThreadManagement{
     private View theView;
     private Direction lastDirection;
     private int waitingTime;
-    private boolean stop;
+    private boolean stopped;
+    private boolean suspended;
     /**
      * 
      * @param ballModel 
@@ -28,12 +29,13 @@ public class RacketAgent extends Thread implements ThreadManagement{
         this.theView = v;
         this.lastDirection = Direction.UP;
         this.waitingTime = waitingTime;
-        this.stop = false;
+        this.stopped = false;
+        this.suspended = false;
     }
     @Override
     public final void run() {
         Point p = null;
-        while (!stop) {
+        while (!stopped) {
             try {
                 if (b.getYDirection() == Direction.DOWN && Direction.DOWN == this.lastDirection && b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {}
                 else if (b.getYDirection() == Direction.UP && Direction.UP == this.lastDirection && b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {}
@@ -48,26 +50,29 @@ public class RacketAgent extends Thread implements ThreadManagement{
                 }
                 p = null;
                 sleep(waitingTime);
+                synchronized(this) {
+                    if(suspended) {
+                       wait();
+                    }
+                 }
             } catch (java.lang.NullPointerException e) {
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
         }
     }
-    @SuppressWarnings("deprecation")
     @Override
-    public void resumeThread() {
-        this.resume();
+    public final synchronized void resumeThread() {
+        suspended = false;
+        notify();
     }
-    @SuppressWarnings("deprecation")
     @Override
-    public void pauseThread() {
-        this.suspend();
+    public final void pauseThread() {
+        suspended = true;
     }
-    @SuppressWarnings("deprecation")
     @Override
-    public void stopThread() {
-        this.stop = true;
-        this.resume();
+    public final synchronized void stopThread() {
+       this.stopped = true;
+       notify();
     }
 }

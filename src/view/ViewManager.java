@@ -65,7 +65,7 @@ public class ViewManager implements View {
     public static void main(final String[] args) {
         
         final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
-        final int sw = (int) screen.getWidth();
+       // final int sw = (int) screen.getWidth();
         final int sh = (int) screen.getHeight();
         int length = (int) (10 * GameConstant.COSTANT_OF_PROPORTION_X);
         UIManager.put("ColorChooser.swatchesRecentSwatchSize", new Dimension(length, length));
@@ -77,7 +77,6 @@ public class ViewManager implements View {
                 final float originalSize = origin.getSize();
                 final float newSize = originalSize * sh / 800;
                 final Font desired = origin.deriveFont(newSize);
-                System.out.println(desired);
                 UIManager.put(key, desired);
             }
             else if(value instanceof JTable) {
@@ -92,9 +91,7 @@ public class ViewManager implements View {
                 final JRadioButton element = (JRadioButton) value;
                 final int width = (int) (element.getSize().getWidth() * GameConstant.COSTANT_OF_PROPORTION_X);
                 final int height = (int) (element.getSize().getHeight() * GameConstant.COSTANT_OF_PROPORTION_Y);
-                element.setPreferredSize(new Dimension((int) element.getSize().getWidth(),height));
-            }
-            else if(value instanceof JColorChooser) {
+                element.setPreferredSize(new Dimension(width,height));
             }
         }
         new ViewManager();

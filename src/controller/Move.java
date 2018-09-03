@@ -20,7 +20,8 @@ public class Move extends Thread implements ThreadManagement {
     private boolean downPlayer1;
     private boolean upPlayer2;
     private boolean downPlayer2;
-    private boolean stop;
+    private boolean stopped;
+    private boolean suspended;
     /**
      * 
      * @param player1
@@ -34,7 +35,8 @@ public class Move extends Thread implements ThreadManagement {
         this.downPlayer2 = false;
         this.upPlayer2 = false;
         this.player2 = Optional.empty();
-        this.stop = false;
+        this.stopped = false;
+        this.suspended = false;
     }
     /**
      * 
@@ -50,7 +52,7 @@ public class Move extends Thread implements ThreadManagement {
         this.downPlayer2 = false;
         this.upPlayer2 = false;
         this.player2 = Optional.of(player2);
-        this.stop = false;
+        this.stopped = false;
     }
     /**
      * 
@@ -84,7 +86,7 @@ public class Move extends Thread implements ThreadManagement {
      * 
      */
     public void run() {
-        while (!stop) {
+        while (!stopped) {
             try {
                 if (this.downPlayer1) {
                     Point p;
@@ -107,26 +109,28 @@ public class Move extends Thread implements ThreadManagement {
                     theView.getMatchZone().movePlayer(p, 2);
                 }
                 sleep(GameConstant.WAITING_TIME_PLAYER);
+                synchronized(this) {
+                    if(suspended) {
+                       wait();
+                    }
+                 }
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
         }
     }
-    @SuppressWarnings("deprecation")
     @Override
-    public void resumeThread() {
-        this.resume();
+    public final synchronized void resumeThread() {
+        suspended = false;
+        notify();
     }
-    @SuppressWarnings("deprecation")
     @Override
-    public void pauseThread() {
-        this.suspend();
-        
+    public final void pauseThread() {
+        suspended = true;
     }
-    @SuppressWarnings("deprecation")
     @Override
-    public void stopThread() {
-       this.stop = true;
-       this.resume();
+    public final synchronized void stopThread() {
+       this.stopped = true;
+       notify();
     }
 }

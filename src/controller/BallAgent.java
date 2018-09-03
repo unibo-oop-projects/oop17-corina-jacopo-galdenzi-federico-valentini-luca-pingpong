@@ -26,12 +26,13 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
 
     private BonusManager bm;
     private GraphicBonusShowObserver graphicObs;
+    private boolean suspended;
 
     public BallAgent(final Ball ballModel, final BallView ballView,final Racket racketOne, final Racket racketTwo,final ScoreUpdateObserver obs,final GraphicBonusShowObserver obs2) {
-
+        this.suspended = false;
+        this.stopped = false;
         this.ballModel = ballModel;
         this.ballView = ballView;
-        this.stopped = false;
         this.obs = obs;
         this.graphicObs = obs2;
 
@@ -46,34 +47,29 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
 
     }
 
-    @SuppressWarnings("deprecation")
     public final void pauseThread() {
-        stopped = true;
+        suspended = true;
         this.bm.pauseAppliedBonus();
         this.bm.pauseBonusGeneratorTimers();
-        this.suspend();
     }
-    @SuppressWarnings("deprecation")
-    public final void resumeThread() {
-        stopped = false;
+    public final synchronized void resumeThread() {
+        suspended = false;
         this.bm.resumeAppliedBonus();
         this.bm.resumeBonusGeneratorTimers();
-        this.resume();
+        notify();
     }
-    @SuppressWarnings("deprecation")
-    public final void stopThread() {
+    public final synchronized void stopThread() {
         stopped = true;
         this.bm.stopBonusGeneratorTimers();
         this.bm.deleteAllAppliedBonus();
         this.graphicObs.clearBonus();
-        this.resume();
+        notify();
     }
     public final boolean hasStopped() {
         return stopped;
     }
     public final void run() {
-
-        stopped = false;
+  
         while(!hasStopped()) {
 
             if(!ballModel.hasScore()) {
@@ -116,7 +112,13 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
             }
             try {
                 Thread.sleep(20);
-            } catch(Exception ex) {}
+                synchronized(this) {
+                    if(suspended) {
+                       wait();
+                    }
+                 }
+            } catch(InterruptedException ex) {}
+            
 
         }
     }

@@ -58,7 +58,7 @@ public class BonusManager implements ExpiringBonusTimerObserver{
         x = rnd.nextInt((int) this.field.getMaxX() - (int) this.field.getMinX()) + (int) this.field.getMinX();
         y = rnd.nextInt((int)this.field.getMaxY());
 
-        if (generatedBonusList.stream().anyMatch(bonus -> comparePosition(bonus.getPosition(), new Point(x,y)))) {
+        if (this.generatedBonusList.size() == this.numberOfBonus || generatedBonusList.stream().anyMatch(bonus -> comparePosition(bonus.getPosition(), new Point(x,y)) == true)) {
             return false;
         }
         else {
