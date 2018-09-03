@@ -3,7 +3,10 @@ import java.awt.*;
 import java.util.Collections;
 
 import javax.swing.*;
+import javax.swing.table.TableColumn;
+
 import controller.GameController;
+import model.GameConstant;
 /**
  * 
  * @author Jacopo Corina
@@ -60,9 +63,13 @@ public class ViewManager implements View {
      * @param args
      */
     public static void main(final String[] args) {
+        
         final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
         final int sw = (int) screen.getWidth();
         final int sh = (int) screen.getHeight();
+        int length = (int) (10 * GameConstant.COSTANT_OF_PROPORTION_X);
+        UIManager.put("ColorChooser.swatchesRecentSwatchSize", new Dimension(length, length));
+        UIManager.put("ColorChooser.swatchesSwatchSize", new Dimension(length, length));
         for (final Object key: Collections.list(UIManager.getDefaults().keys())) {
             Object value = UIManager.get(key);
             if (value instanceof Font) {
@@ -72,6 +79,22 @@ public class ViewManager implements View {
                 final Font desired = origin.deriveFont(newSize);
                 System.out.println(desired);
                 UIManager.put(key, desired);
+            }
+            else if(value instanceof JTable) {
+                final int cantCols = ((JTable) value).getColumnCount();
+                TableColumn column;
+                for (int i = 0; i < cantCols; i++) {
+                    column = ((JTable) value).getColumn(i);
+                    column.setPreferredWidth((int) (column.getWidth() * GameConstant.COSTANT_OF_PROPORTION_X));
+                }
+            }
+            else if(value instanceof JRadioButton) {
+                final JRadioButton element = (JRadioButton) value;
+                final int width = (int) (element.getSize().getWidth() * GameConstant.COSTANT_OF_PROPORTION_X);
+                final int height = (int) (element.getSize().getHeight() * GameConstant.COSTANT_OF_PROPORTION_Y);
+                element.setPreferredSize(new Dimension((int) element.getSize().getWidth(),height));
+            }
+            else if(value instanceof JColorChooser) {
             }
         }
         new ViewManager();

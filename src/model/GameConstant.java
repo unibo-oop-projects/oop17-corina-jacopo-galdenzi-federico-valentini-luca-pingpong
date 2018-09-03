@@ -91,17 +91,17 @@ public final class GameConstant {
 
     public final static int MIN_ANGLE_BALL = (int) (8 * COSTANT_OF_PROPORTION_X);
 
-    public static final int BALL_RADIUS = (int) (20 * COSTANT_OF_PROPORTION_X);
+    public static final int BALL_RADIUS = (int) (28 * COSTANT_OF_PROPORTION_X);
     /**
      * 
      */
-    public static final int BONUS_RADIUS = (int) (30 * COSTANT_OF_PROPORTION_X);
+    public static final int BONUS_RADIUS = (int) (28 * COSTANT_OF_PROPORTION_X);
     /**
      * 
      */
     public static final int SLIDING_CONSTANT = 4;
 
-    public static final int MAX_BONUS = 3;
+    public static final int MAX_BONUS = 7;
 
     /**
      * 
@@ -114,8 +114,8 @@ public final class GameConstant {
     
     public static final int WAITING_TIME_IA_HARD = GameConstant.WAITING_TIME_PLAYER/2;
     
-    public static final int JOPTIONPANE_WIDTH = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 100)*20);
+    public static final int JOPTIONPANE_WIDTH = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * COSTANT_OF_PROPORTION_X));
     
-    public static final int JOPTIONPANE_HEIGHT = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 100)*5);
+    public static final int JOPTIONPANE_HEIGHT = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 5) / 100);
 
 }
