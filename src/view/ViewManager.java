@@ -1,5 +1,7 @@
 package view;
 import java.awt.*;
+import java.util.Collections;
+
 import javax.swing.*;
 import controller.GameController;
 /**
@@ -58,6 +60,20 @@ public class ViewManager implements View {
      * @param args
      */
     public static void main(final String[] args) {
+        final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+        final int sw = (int) screen.getWidth();
+        final int sh = (int) screen.getHeight();
+        for (final Object key: Collections.list(UIManager.getDefaults().keys())) {
+            Object value = UIManager.get(key);
+            if (value instanceof Font) {
+                final Font origin = (Font) value;
+                final float originalSize = origin.getSize();
+                final float newSize = originalSize * sh / 800;
+                final Font desired = origin.deriveFont(newSize);
+                System.out.println(desired);
+                UIManager.put(key, desired);
+            }
+        }
         new ViewManager();
 
     }
