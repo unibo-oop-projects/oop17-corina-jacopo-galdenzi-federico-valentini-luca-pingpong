@@ -13,7 +13,7 @@ public class BorderCollision implements Collision {
     }
 
     private boolean check() {
-        if(this.ball.getBoundBall().intersects(new Rectangle(0,this.ball.getBound().getYBoundLaneDown(), this.ball.getBound().getXBoundLaneRight(),1))) {
+        if(this.ball.getBoundBall().intersects(new Rectangle(0,this.ball.getBound().getYBoundLaneDown() - 1, this.ball.getBound().getXBoundLaneRight(),1))) {
             return true;
         }
         else if(this.ball.getBoundBall().intersects(new Rectangle(0,0,this.ball.getBound().getXBoundLaneRight(),1))) {

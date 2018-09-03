@@ -8,6 +8,7 @@ public abstract class BonusStrategy {
     protected int duration;
     protected int interval;
     protected ExpiringBonusTimerObserver observer;
+    
     protected void applyBonus(Ball ball, int interval, int duration,ExpiringBonusTimerObserver observer) {
         this.ball = ball;
         this.duration = duration;

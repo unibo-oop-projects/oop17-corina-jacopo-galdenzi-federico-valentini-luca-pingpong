@@ -13,11 +13,11 @@ public class BonusCollision implements Collision {
     private Ball ball;
     private BonusManager bonusManager;
     private Optional<Bonus> hitBonus;
+    
     public BonusCollision(Ball ball,BonusManager bm) {
         this.ball = ball;
         this.bonusManager = bm;
         this.hitBonus = Optional.empty();
-        Optional.empty();
     }
 
     public boolean hasCollision() {
@@ -32,9 +32,10 @@ public class BonusCollision implements Collision {
             Optional.of(hitBonus.get().getPosition());
             return true;
         }
-        Optional.empty();
+        this.hitBonus = Optional.empty();
         return false;
     }
+    
     private void applyBonusStrategy(BonusType bt) {
         boolean appliable = false;
         BonusStrategy bs = null;
@@ -61,8 +62,11 @@ public class BonusCollision implements Collision {
         if(bs != null) {
             
             if(bs.getClass().isAssignableFrom(SpeedBonus.class)) {
-                if (((SpeedBonus) bs).getCanApplyBonus()) {
+                if ((this.bonusManager.getAppliedBonus().stream().filter(x -> x.getClass().isAssignableFrom(SpeedBonus.class)).count() < 2)) {
                     appliable = true;
+                }
+                else {
+                    System.out.println("Speed bonus limit number reached");
                 }
             }
             else if(bs.getClass().isAssignableFrom(BlinkingBonus.class)){
@@ -88,11 +92,8 @@ public class BonusCollision implements Collision {
         }    
     }
 
-
-
     private Ellipse2D getBounds(Point p, int radius) {
         return new Ellipse2D.Double(p.x,p.y,radius,radius);
-
     }
 
     @Override
@@ -104,6 +105,7 @@ public class BonusCollision implements Collision {
     public boolean canMove() {
         return true;
     }
+    
     public Optional<BonusType> getHitBonusType() {
         if(this.hitBonus.isPresent())
             return Optional.of(hitBonus.get().getType());
