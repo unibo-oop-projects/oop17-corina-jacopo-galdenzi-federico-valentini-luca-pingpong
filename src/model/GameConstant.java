@@ -63,7 +63,7 @@ public final class GameConstant {
      */
     public static final int BLINKING_BONUS_TIMER_DURATION = 2;
 
-    public static final int SIZE_BONUS_TIMER_INTERVAL = 1; 
+    public static final double SIZE_BONUS_TIMER_INTERVAL = 0.2; 
     
     public static final int SIZE_BONUS_TIMER_DURATION = 5; 
             
@@ -111,5 +111,9 @@ public final class GameConstant {
     public static final int WAITING_TIME_IA_NORMAL = GameConstant.WAITING_TIME_PLAYER;
     
     public static final int WAITING_TIME_IA_HARD = GameConstant.WAITING_TIME_PLAYER/2;
+    
+    public static final int JOPTIONPANE_WIDTH = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 100)*20);
+    
+    public static final int JOPTIONPANE_HEIGHT = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 100)*5);
 
 }

@@ -55,11 +55,11 @@ public class BonusCollision implements Collision {
         }
         else if(bt == BonusType.SIZE) {
             bs = new SizeBonus();
-            interval = GameConstant.SIZE_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST;
+            interval = (int) Math.round(GameConstant.SIZE_BONUS_TIMER_INTERVAL*Utility.MSEC_CONST);
             bonusSeconds = GameConstant.SIZE_BONUS_TIMER_DURATION * Utility.MSEC_CONST;
         }
         if(bs != null) {
-            
+
             if(bs.getClass().isAssignableFrom(SpeedBonus.class)) {
                 if (((SpeedBonus) bs).getCanApplyBonus()) {
                     appliable = true;
