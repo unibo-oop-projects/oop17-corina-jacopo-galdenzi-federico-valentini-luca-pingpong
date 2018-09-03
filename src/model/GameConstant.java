@@ -106,9 +106,11 @@ public final class GameConstant {
     /**
      * 
      */
-    public static final int WAITING_TIME_PLAYER = 70;
-    
-    public static final int WAITING_TIME_IA_NORMAL = GameConstant.WAITING_TIME_PLAYER;
+    public static final int WAITING_TIME_PLAYER = 60;
+    /**
+     * 
+     */
+    public static final int WAITING_TIME_IA_NORMAL = GameConstant.WAITING_TIME_PLAYER - 15;
     
     public static final int WAITING_TIME_IA_HARD = GameConstant.WAITING_TIME_PLAYER/2;
     

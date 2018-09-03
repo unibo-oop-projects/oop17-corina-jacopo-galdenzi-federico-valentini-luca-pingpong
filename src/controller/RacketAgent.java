@@ -69,6 +69,5 @@ public class RacketAgent extends Thread implements ThreadManagement{
     public void stopThread() {
         this.stop = true;
         this.resume();
-        
     }
 }
