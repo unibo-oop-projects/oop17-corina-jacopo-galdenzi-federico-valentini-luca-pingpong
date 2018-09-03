@@ -1,8 +1,11 @@
 package view;
 
+import java.awt.Dimension;
 import javax.swing.ButtonGroup;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
+
+import model.GameConstant;
 
 public class MessageBoxAIDifficulty extends JPanel {
     /**
@@ -18,6 +21,7 @@ public class MessageBoxAIDifficulty extends JPanel {
     private ButtonGroup group;
 
     public MessageBoxAIDifficulty() {
+        this.setMinimumSize(new Dimension(10,10));
         radio1 = new JRadioButton("COM normal",true);
         radio2 = new JRadioButton("COM hard");
         group = new ButtonGroup();
@@ -25,6 +29,10 @@ public class MessageBoxAIDifficulty extends JPanel {
         group.add(radio2);
         this.add(radio1);
         this.add(radio2);
+    }
+    @Override
+    public Dimension getPreferredSize() {
+        return new Dimension(GameConstant.JOPTIONPANE_WIDTH, GameConstant.JOPTIONPANE_HEIGHT);
     }
     public int getSelected() {
         if(radio1.isSelected()) {

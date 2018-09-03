@@ -21,47 +21,13 @@ public class BorderCollision implements Collision {
         }
         return false;
     }
-    /*
-    public boolean check() {
-        collisionInDownLane = false;
->>>>>>> ffb3d38ea1332eb394b5a7640f66f84f1638dc05
-        collisionInUpLane = false;
-        
-       if(this.ball.getYDirection() == Direction.UP && this.ball.getY() - Math.abs(this.ball.getActualSpeed().get(1)) < this.ball.getBound().getYBoundLaneUp()) {
-
-            collisionInUpLane = true;
-        }
-       
-        return collisionInUpLane;
-    }
-    private boolean checkDownLane() {
-        collisionInDownLane = false;
-        
-        if(this.ball.getY() + this.ball.getActualSpeed().get(1) + this.ball.getRadius() > this.ball.getBound().getYBoundLaneDown()) {
-            collisionInDownLane = true;
-
-        }
-        
-        return collisionInDownLane;
-    }
-    */
+ 
     @Override
     public boolean hasCollision() {
         if (check()) {
             this.ball.changeYDirection();
-            /*
-            if(this.collisionInDownLane) {
-                this.ball.setY(this.ball.getBound().getYBoundLaneDown() - this.ball.getRadius());
-                this.ball.setX(this.ball.getX() + this.ball.getActualSpeed().get(0));
-            }
-            else if (this.collisionInUpLane) {
-                this.ball.setY(this.ball.getBound().getYBoundLaneUp() + this.ball.getRadius());
-                this.ball.setX(this.ball.getX() + this.ball.getActualSpeed().get(0));
-            }
-            */
             collisionPoint = Optional.of(new Point(this.ball.getX(), this.ball.getY()));
             this.canMove = true;
-            //this.ball.getState().setSpeed(this.ball.getState().getSpeed().get(0), this.ball.getState().getSpeed().get(1) * (-1));
             return true;
         }
         collisionPoint = Optional.empty();

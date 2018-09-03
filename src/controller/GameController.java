@@ -58,13 +58,12 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
         this.theView.getMatchZone().addMovePlayerListener(event);
         theView.getStartView().addPlayButtonListener(e ->{
             ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
-            this.boundary = new Boundary(new Dimension(theView.getMatchZone().getWidth(),theView.getMatchZone().getHeight()));
+            this.boundary = new Boundary(new Dimension(theView.getMatchZone().getWidth(), theView.getMatchZone().getHeight()));
             this.player1 = new RacketImpl(GameConstant.RACKET_ONE_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT,this.boundary);
             this.player2 = new RacketImpl(GameConstant.RACKET_TWO_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT,this.boundary);
-            
             this.ballModel = new BallImpl(new Dimension(this.theView.getMatchZone().getWidth(),this.theView.getMatchZone().getHeight()),GameConstant.BALL_RADIUS);
             ball = new BallAgent(ballModel,theView.getMatchZone().getBall(),player1,player2,this,theView.getMatchZone());
-            if((result=theView.getMatchZone().showGameModeBox()) != GameConstant.VALUE_NOT_SET) {
+            if ((result = theView.getMatchZone().showGameModeBox()) != GameConstant.VALUE_NOT_SET) {
                 theModel.setPlayer1Name(theView.getMatchZone().showPlayerNameBox(1));
                 if(result == 0) {
                     theModel.setPlayer2Name(theView.getMatchZone().showPlayerNameBox(2));
@@ -72,16 +71,16 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
                     this.move = new Move(player1, player2, theView);
                 }
                 else {
-                    if((result=theView.getMatchZone().showDifficultyBox()) != GameConstant.VALUE_NOT_SET) {
+                    if ((result=theView.getMatchZone().showDifficultyBox()) != GameConstant.VALUE_NOT_SET) {
                         theModel.setPlayer2Name(GameConstant.DEFAULT_P2_NAME);
                         this.move = new Move(player1,theView);
-                        if(result == 0) {
-                            this.rAgent=Optional.of(new RacketAgent(this.ballModel,this.player2,this.theView,GameConstant.WAITING_TIME_IA_NORMAL));
+                        if (result == 0) {
+                            this.rAgent = Optional.of(new RacketAgent(this.ballModel, this.player2, this.theView, GameConstant.WAITING_TIME_IA_NORMAL));
                         }
                         else {
-                            this.rAgent=Optional.of(new RacketAgent(this.ballModel,this.player2,this.theView,GameConstant.WAITING_TIME_IA_HARD));  
+                            this.rAgent = Optional.of(new RacketAgent(this.ballModel,this.player2,this.theView,GameConstant.WAITING_TIME_IA_HARD));  
                         }
-                    }   
+                    }
                 }
                 theModel.resetScore();
                 goToPanel(theView.getStartView().getName(),theView.getGameView().getName());

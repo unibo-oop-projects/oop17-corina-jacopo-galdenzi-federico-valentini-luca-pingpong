@@ -27,17 +27,11 @@ public class ShapeCollision implements Collision {
     private boolean check() {
         if(this.ball.getXDirection() == Direction.LEFT) {
             if(this.rackets.get(0).getBoundRacket().intersects(this.ball.getBoundBall())) {
-               /* if(this.ball.getX() <= (this.rackets.get(0).getXDown())) {
-                    return true;
-                }*/
                 return true;
             }
         }
         else {
             if(this.rackets.get(1).getBoundRacket().intersects(this.ball.getBoundBall())) {
-                /*if(this.ball.getX() <= (this.rackets.get(1).getXDown())) {
-                    return true;
-                }*/
                 return true;
             }
         }

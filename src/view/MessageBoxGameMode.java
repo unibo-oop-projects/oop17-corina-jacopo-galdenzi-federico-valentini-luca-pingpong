@@ -1,8 +1,12 @@
 package view;
 
+import java.awt.Dimension;
+
 import javax.swing.ButtonGroup;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
+
+import model.GameConstant;
 
 public class MessageBoxGameMode extends JPanel {
     /**
@@ -21,6 +25,10 @@ public class MessageBoxGameMode extends JPanel {
         group.add(radio2);
         this.add(radio1);
         this.add(radio2);
+    }
+    @Override
+    public Dimension getPreferredSize() {
+        return new Dimension(GameConstant.JOPTIONPANE_WIDTH, GameConstant.JOPTIONPANE_HEIGHT);
     }
     public int getSelected() {
         if(radio1.isSelected()) {

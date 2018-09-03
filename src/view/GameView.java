@@ -15,7 +15,7 @@ public class GameView extends JPanel  {
      */
     private static final long serialVersionUID = 808562911658421239L;
     private ScoreZone scoreZone;
-    private JPanel matchZone;
+    private MatchZone matchZone;
 
     public GameView() {
         scoreZone = new ScoreZone();
@@ -27,7 +27,7 @@ public class GameView extends JPanel  {
 
     }
     public MatchZone getMatchZone() {
-        return (MatchZone)matchZone;
+        return matchZone;
     }
 }
 
