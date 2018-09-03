@@ -148,6 +148,5 @@ public class TestJUnit {
         assertTrue(collision.hasCollision());
         assertFalse(ball.getYDirection() == Direction.DOWN);
     }
-    
 }
 

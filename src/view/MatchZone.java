@@ -53,9 +53,9 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
         Graphics2D g2 = (Graphics2D) g;
         super.paintComponent(g2);
 
-        if(start) {
-            this.racket1= new Rectangle(GameConstant.RACKET_ONE_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT);
-            start=false;
+        if (start) {
+            this.racket1 = new Rectangle(GameConstant.RACKET_ONE_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT);
+            start = false;
             this.racket2 = new Rectangle(GameConstant.RACKET_TWO_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT);
         }
         bonusList.forEach(e -> {
