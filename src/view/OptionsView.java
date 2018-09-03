@@ -30,12 +30,8 @@ public class OptionsView extends JPanel{
     public enum COLORSTRINGS{
         Player1Color,Player2Color,BallColor,BackgroundColor;
     }
-    public enum IMAGESSTRINGS{
-        NONE,BeachBall,TennisBall,PoolBall;
-    }
     private myJColorChooser chooser;
     private JComboBox<String> cboxColor;
-    private JComboBox<String> cBoxImages;
     private JCheckBox soundSwitch;
     private JRadioButton timerSwitch;
     private JSpinner timerValue;
@@ -46,12 +42,10 @@ public class OptionsView extends JPanel{
         JPanel secondGroup = new JPanel(new GridLayout(1, 2));
         JPanel colorGroup = new JPanel();
         JPanel soundGroup = new JPanel();
-        JPanel imageGroup = new JPanel();
         JPanel matchGroup = new JPanel();
         ButtonGroup radioButtonGroup = new ButtonGroup();
         colorGroup.setBorder(BorderFactory.createTitledBorder("Color Options"));
         soundGroup.setBorder(BorderFactory.createTitledBorder("Sound Options"));
-        imageGroup.setBorder(BorderFactory.createTitledBorder("Image Options"));
         matchGroup.setBorder(BorderFactory.createTitledBorder("Match Options"));
         this.setLayout(new GridLayout(2, 2));
         List<String> list = new LinkedList<>();
@@ -65,15 +59,6 @@ public class OptionsView extends JPanel{
         cboxColor = new JComboBox<String>();
         list.forEach(e -> cboxColor.addItem(e));
         list.clear();
-        list.add(IMAGESSTRINGS.NONE.toString());
-        list.add(IMAGESSTRINGS.BeachBall.toString());
-        list.add(IMAGESSTRINGS.TennisBall.toString());
-        list.add(IMAGESSTRINGS.PoolBall.toString());
-        cboxColor.setEditable(false);
-
-        cBoxImages = new JComboBox<String>();
-        list.forEach(e -> cBoxImages.addItem(e));
-        cBoxImages.setEditable(false);
 
         soundSwitch = new JCheckBox("Enable sound effects", false);
 
@@ -87,10 +72,7 @@ public class OptionsView extends JPanel{
 
         colorGroup.add(cboxColor);
         colorGroup.add(chooser);
-        imageGroup.add(cBoxImages);
         graphicsGroup.add(colorGroup);
-        graphicsGroup.add(imageGroup);
-
         soundGroup.add(soundSwitch);
         radioButtonGroup.add(timerSwitch);
         radioButtonGroup.add(maxScoreSwitch);
@@ -113,17 +95,11 @@ public class OptionsView extends JPanel{
     public COLORSTRINGS changingColor() {
         return COLORSTRINGS.valueOf((String)cboxColor.getSelectedItem());
     }
-    public IMAGESSTRINGS changingImage() {
-        return IMAGESSTRINGS.valueOf((String)cBoxImages.getSelectedItem());
-    }
     public void addColorChangeListener(ChangeListener l) {
         chooser.getSelectionModel().addChangeListener(l);
     }
     public void addSoundStateChangeListener(ItemListener l) {
         soundSwitch.addItemListener(l);
-    }
-    public void addImageChangeListener(ItemListener l) {
-        cBoxImages.addItemListener(l);
     }
     public boolean isSoundEnabled() {
         return soundSwitch.isSelected();

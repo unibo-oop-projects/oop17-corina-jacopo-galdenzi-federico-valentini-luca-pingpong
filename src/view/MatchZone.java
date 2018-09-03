@@ -7,11 +7,8 @@ import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
 import java.awt.event.KeyListener;
-import java.awt.geom.AffineTransform;
 import java.util.ArrayList;
 import java.util.List;
-
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -21,7 +18,6 @@ import model.BonusType;
 import model.GameConstant;
 import model.OptionsValues;
 import observerpattern.GraphicBonusShowObserver;
-import utilities.ImageTool;
 public class MatchZone extends JPanel implements GraphicBonusShowObserver{
 
     /**
@@ -36,7 +32,6 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
     private boolean start = true;
     private Rectangle racket2;
     private OptionsValues opt;
-    private double angle = 0.0;
     private List<BonusView> bonusList;
     private boolean isBallVisible = true;
 
@@ -81,20 +76,12 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
         g2.fill(racket1);
         g2.setColor(opt.getRacket2Color());
         g2.fill(racket2);
-        if(opt.getBallImage() == null) {
-            g2.setColor(opt.getBallColor());
-            if(isBallVisible)
-                g2.fill(this.ball.getInstance());
-        }
-        else {
-            angle = ((angle+30.0)%360);
-            java.awt.Image m = ImageTool.rotate(opt.getBallImage(),angle);
-            AffineTransform t = new AffineTransform();
-            t.translate(this.ball.getInstance().getX(), this.ball.getInstance().getY());
-            t.scale(1, 1);
-            if(isBallVisible)
-                g2.drawImage(m, t, null);
-        }   
+
+        g2.setColor(opt.getBallColor());
+        if(isBallVisible)
+            g2.fill(this.ball.getInstance());
+
+
         if(opt.getMaxScore() == GameConstant.VALUE_NOT_SET) {
             time.setVisible(true);
         }
@@ -189,17 +176,17 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
             return GameConstant.VALUE_NOT_SET;
         }
     }
-    
-   public void showWinner(int winner) {
-       String s;
-       if(winner == 0) {
-           s = "Parity";
-       }
-       else {
-           s = "Player "+winner+" wins";
-       }
-       JOptionPane.showMessageDialog(null, s);
-   }
+
+    public void showWinner(int winner) {
+        String s;
+        if(winner == 0) {
+            s = "Parity";
+        }
+        else {
+            s = "Player "+winner+" wins";
+        }
+        JOptionPane.showMessageDialog(null, s);
+    }
     @Override
     public void removeBonus(Point bonusPosition) {
         SwingUtilities.invokeLater(() -> {

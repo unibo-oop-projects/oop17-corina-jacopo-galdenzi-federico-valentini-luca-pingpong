@@ -21,7 +21,6 @@ public class OptionsValues {
         backgroundColor = Color.WHITE;
         racket1Color = Color.BLACK;
         racket2Color = Color.BLACK;
-        ballImage = null;
         ballColor = Color.RED;
         soundEnabled = false;
         maxScore = GameConstant.VALUE_NOT_SET;
@@ -62,12 +61,6 @@ public class OptionsValues {
     }
     public void setRacket2Color(Color racket2Color) {
         this.racket2Color = racket2Color;
-    }
-    public Image getBallImage() {
-        return ballImage;
-    }
-    public void setBallImage(Image m) {
-        this.ballImage = m;
     }
     public Color getBallColor() {
         return ballColor;

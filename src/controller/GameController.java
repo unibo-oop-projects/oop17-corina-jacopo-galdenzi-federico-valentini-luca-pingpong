@@ -3,8 +3,6 @@ package controller;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Image;
-import java.awt.Toolkit;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.KeyEvent;
@@ -24,7 +22,6 @@ import observerpattern.ScoreUpdateObserver;
 import observerpattern.TimerObserver;
 import utilities.Utility;
 import view.OptionsView.COLORSTRINGS;
-import view.OptionsView.IMAGESSTRINGS;
 import view.View;
 import resources.ResourcesManagement;
 /**
@@ -108,9 +105,6 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
         });
         theView.getOptionsView().addSoundStateChangeListener(e ->{
             optManager.applySoundOptions();
-        });
-        theView.getOptionsView().addImageChangeListener(e ->{
-            optManager.applyImagesOptions();
         });
         theView.getOptionsView().addMaxScoreSwitchChangeListener(e ->{
             if(e.getStateChange() == ItemEvent.SELECTED) {
@@ -234,6 +228,7 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
             ball.resumeThread();
             move.resumeThread();
             rAgent.ifPresent(x -> x.resumeThread());
+            System.out.println("ripreso");
             goToPanel(theView.getGameView().getName());
         }
         public void invokePauseMenu() {
@@ -261,23 +256,6 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
             }
             theView.getMatchZone().setOptionsValues(options);
         }
-        public void applyImagesOptions() {
-            IMAGESSTRINGS s = theView.getOptionsView().changingImage();
-            Image m = null;
-            if(IMAGESSTRINGS.BeachBall.equals(s)) {
-                m = getImage(ResourcesManagement.getBeachBallImagePath());
-            }else if(IMAGESSTRINGS.PoolBall.equals(s)){
-                m = getImage(ResourcesManagement.getPoolBallImagePath());
-            }
-            else if(IMAGESSTRINGS.TennisBall.equals(s)) {
-                m = getImage(ResourcesManagement.getTennisBallImagePath());
-            }
-            else {
-                m = null;
-            }
-            options.setBallImage(m);
-            theView.getMatchZone().setOptionsValues(options);
-        }
         public void applySoundOptions() {
             options.setSoundEnabled(theView.getOptionsView().isSoundEnabled());
             ResourcesManagement.switchSound();
@@ -299,9 +277,6 @@ public class GameController implements TimerObserver,ExpiringMatchTimerObserver,
 
 
 
-        }
-        private Image getImage(String path) {
-            return Toolkit.getDefaultToolkit().getImage(path);
         }
     }
     @Override
