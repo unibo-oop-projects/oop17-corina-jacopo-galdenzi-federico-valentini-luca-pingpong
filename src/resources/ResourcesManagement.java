@@ -4,7 +4,7 @@ import model.Score;
 /**
  * 
  * @author Jacopo Corina
- * This class allows to manage resources(audio files,images,ecc...).
+ * This class allows to manage resources(audio files,ecc...).
  *
  */
 public class ResourcesManagement {
@@ -23,9 +23,6 @@ public class ResourcesManagement {
     private final static String MAIN_DIRECTORY = System.getProperty("user.dir");
     private final static String FILE_SEPARATOR = System.getProperty("file.separator");
     private final static String MATCH_SCORES = "matchScores.obj";
-    private final static String POOL_BALL = "pool-ball.png";
-    private final static String TENNIS_BALL = "tennis-ball.png";		
-    private final static String BEACH_BALL = "beach-ball.png";
     /**
      * 
      * @return The path of the resource directory
@@ -51,30 +48,6 @@ public class ResourcesManagement {
     public static String getCustomFontPath() {
         return getResourceDirectoryPath()+
                 CUSTOM_FONT;
-    }
-    /**
-     * 
-     * @return The path of the pool ball image
-     */
-    public static String getPoolBallImagePath() {
-        return getResourceDirectoryPath() + 
-                POOL_BALL;
-    }
-    /**
-     * 
-     * @return The path of the tennis ball image
-     */
-    public static String getTennisBallImagePath() {
-        return getResourceDirectoryPath() + 
-                TENNIS_BALL;
-    }
-    /**
-     * 
-     * @return The path of the beach ball image
-     */
-    public static String getBeachBallImagePath() {
-        return getResourceDirectoryPath() + 
-                BEACH_BALL;
     }
     /**
      * 
