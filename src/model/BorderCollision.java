@@ -10,7 +10,7 @@ public class BorderCollision implements Collision {
     private Ball ball;
     private Optional<Point> collisionPoint;
     private boolean canMove;
-    private final static int CONSTANT_RESET_POSITION = (int) GameConstant.CONSTANT_OF_PROPORTION_X * 17;
+    private final static int CONSTANT_RESET_POSITION = (int) GameConstant.CONSTANT_OF_PROPORTION_Y * 17;
     public BorderCollision(Ball ballModel) {
         this.ball = ballModel;
     }
