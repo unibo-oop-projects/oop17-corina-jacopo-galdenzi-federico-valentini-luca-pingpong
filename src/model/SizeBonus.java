@@ -30,11 +30,11 @@ public class SizeBonus extends BonusStrategy {
     }
 
     public void setGiantBall() {
-        this.ball.setRadius((int) (80 * GameConstant.COSTANT_OF_PROPORTION_X));
+        this.ball.setRadius((int) (80 * GameConstant.CONSTANT_OF_PROPORTION_X));
     }
 
     public void setDwarfBall() {
-        this.ball.setRadius((int) (15 * GameConstant.COSTANT_OF_PROPORTION_X));
+        this.ball.setRadius((int) (15 * GameConstant.CONSTANT_OF_PROPORTION_X));
     }
 
 

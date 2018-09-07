@@ -62,41 +62,53 @@ public class ViewManager implements View {
      * 
      * @param args
      */
+    
     public static void main(final String[] args) {
         
         final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
        // final int sw = (int) screen.getWidth();
         final int sh = (int) screen.getHeight();
-        int length = (int) (10 * GameConstant.COSTANT_OF_PROPORTION_X);
+        int length = (int) (10 * GameConstant.CONSTANT_OF_PROPORTION_X);
         UIManager.put("ColorChooser.swatchesRecentSwatchSize", new Dimension(length, length));
         UIManager.put("ColorChooser.swatchesSwatchSize", new Dimension(length, length));
         for (final Object key: Collections.list(UIManager.getDefaults().keys())) {
             Object value = UIManager.get(key);
             if (value instanceof Font) {
-                final Font origin = (Font) value;
-                final float originalSize = origin.getSize();
-                final float newSize = originalSize * sh / 800;
-                final Font desired = origin.deriveFont(newSize);
+                final Font desired = changeFontSize((Font) value);
                 UIManager.put(key, desired);
             }
             else if(value instanceof JTable) {
                 final int cantCols = ((JTable) value).getColumnCount();
+                final JTable table = ((JTable) value);
+                final Font desired = changeFontSize(table.getFont());
                 TableColumn column;
+                
+                table.setFont(desired);
                 for (int i = 0; i < cantCols; i++) {
                     column = ((JTable) value).getColumn(i);
-                    column.setPreferredWidth((int) (column.getWidth() * GameConstant.COSTANT_OF_PROPORTION_X));
+                    column.setPreferredWidth((int) (column.getWidth() * GameConstant.CONSTANT_OF_PROPORTION_X));
                 }
             }
             else if(value instanceof JRadioButton) {
                 final JRadioButton element = (JRadioButton) value;
-                final int width = (int) (element.getSize().getWidth() * GameConstant.COSTANT_OF_PROPORTION_X);
-                final int height = (int) (element.getSize().getHeight() * GameConstant.COSTANT_OF_PROPORTION_Y);
+                final int width = (int) (element.getSize().getWidth() * GameConstant.CONSTANT_OF_PROPORTION_X);
+                final int height = (int) (element.getSize().getHeight() * GameConstant.CONSTANT_OF_PROPORTION_Y);
                 element.setPreferredSize(new Dimension(width,height));
             }
         }
         new ViewManager();
 
     }
+    
+    private static Font changeFontSize(Font origin) {
+        final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+        final int sh = (int) screen.getHeight();
+        final float originalSize = origin.getSize();
+        final float newSize = originalSize * sh / 800;
+        final Font desired = origin.deriveFont(newSize);
+        return desired;
+    }
+    
     @Override
     public final JPanel getMainPane() {
         return (JPanel) mainFrame.getContentPane();

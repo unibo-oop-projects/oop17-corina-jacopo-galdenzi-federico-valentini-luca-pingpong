@@ -32,4 +32,12 @@ public class Boundary {
     public int getYBoundLaneUp() {
         return this.yBoundLaneUp;
     }
+    
+    public int getHeight() {
+        return (int) this.sizeWindow.getSize().getHeight();
+    }
+    
+    public int getWidth() {
+        return (int) this.sizeWindow.getSize().getWidth();
+    }
 }
