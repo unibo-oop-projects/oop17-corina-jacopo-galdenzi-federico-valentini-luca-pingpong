@@ -1,6 +1,9 @@
 
 package view;
+import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.swing.*;
@@ -53,6 +56,9 @@ public class StatisticsView extends JPanel {
      */
     public void applyFilling() {
         table = new JTable(model);
+        final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+        final int sh = (int) screen.getHeight();
+        table.setRowHeight(table.getRowHeight()*sh/800);
         scrollPane = new JScrollPane(table);
         scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
         //table.setFillsViewportHeight(true);

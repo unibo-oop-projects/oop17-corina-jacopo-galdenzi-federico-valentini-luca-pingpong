@@ -63,6 +63,8 @@ public class ViewManager implements View {
      * @param args
      */
     
+    
+    
     public static void main(final String[] args) {
         
         final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
@@ -82,7 +84,6 @@ public class ViewManager implements View {
                 final JTable table = ((JTable) value);
                 final Font desired = changeFontSize(table.getFont());
                 TableColumn column;
-                
                 table.setFont(desired);
                 for (int i = 0; i < cantCols; i++) {
                     column = ((JTable) value).getColumn(i);
@@ -95,7 +96,7 @@ public class ViewManager implements View {
                 final int height = (int) (element.getSize().getHeight() * GameConstant.CONSTANT_OF_PROPORTION_Y);
                 element.setPreferredSize(new Dimension(width,height));
             }
-        }
+        }        
         new ViewManager();
 
     }
