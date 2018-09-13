@@ -23,11 +23,11 @@ public class Move extends Thread implements ThreadManagement {
     private boolean stopped;
     private boolean suspended;
     /**
-     * 
-     * @param player1
-     * @param theView
+     * it is the contructor method used when playing 1 vs cpu.
+     * @param player1 is the left racket controlled by human player
+     * @param theView represents the view of the game
      */
-    public Move(final Racket player1, View theView) {
+    public Move(final Racket player1, final View theView) {
         this.player1 = player1;
         this.theView = theView;
         this.upPlayer1 = false;
@@ -39,10 +39,10 @@ public class Move extends Thread implements ThreadManagement {
         this.suspended = false;
     }
     /**
-     * 
-     * @param player1
-     * @param player2
-     * @param theView
+     * it is the contructor method used when playing 1 vs 1.
+     * @param player1 is the left racket controlled by human player
+     * @param player2 is the right racket controlled by human player
+     * @param theView represents the view of the game
      */
     public Move(final Racket player1, final Racket player2, final View theView) {
         this.player1 = player1;
@@ -55,31 +55,31 @@ public class Move extends Thread implements ThreadManagement {
         this.stopped = false;
     }
     /**
-     * 
-     * @param upPlayer1
+     * this is a set method to upPlayer1.
+     * @param upPlayer1 the upPlayer1 to set
      */
-    public void setUpPlayer1(boolean upPlayer1) {
+    public void setUpPlayer1(final boolean upPlayer1) {
         this.upPlayer1 = upPlayer1;
     }
     /**
-     * 
-     * @param downPlayer1
+     * this is a set method to downPlayer1.
+     * @param downPlayer1 the downPlayer1 to set
      */
-    public void setDownPlayer1(boolean downPlayer1) {
+    public void setDownPlayer1(final boolean downPlayer1) {
         this.downPlayer1 = downPlayer1;
     }
     /**
-     * 
-     * @param downPlayer2
+     * this is a set method to downPlayer2.
+     * @param downPlayer2 the downPlayer2 to set
      */
-    public void setDownPlayer2(boolean downPlayer2) {
+    public void setDownPlayer2(final boolean downPlayer2) {
         this.downPlayer2 = downPlayer2;
     }
     /**
-     * 
-     * @param upPlayer2
+     * this is a set method to upPlayer2.
+     * @param upPlayer2 the upPlayer2 to set
      */
-    public void setUpPlayer2(boolean upPlayer2) {
+    public void setUpPlayer2(final boolean upPlayer2) {
         this.upPlayer2 = upPlayer2;
     }
     /**
@@ -109,8 +109,8 @@ public class Move extends Thread implements ThreadManagement {
                     theView.getMatchZone().movePlayer(p, 2);
                 }
                 sleep(GameConstant.WAITING_TIME_PLAYER);
-                synchronized(this) {
-                    if(suspended) {
+                synchronized (this) {
+                    if (suspended) {
                        wait();
                     }
                  }

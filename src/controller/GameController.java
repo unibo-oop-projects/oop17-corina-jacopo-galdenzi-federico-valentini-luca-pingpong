@@ -25,11 +25,11 @@ import view.OptionsView.COLORSTRINGS;
 import view.View;
 import resources.ResourcesManagement;
 /**
- * This class represents the game controller
+ * This class represents the game controller.
  * @author Jacopo Corina
  * 
  */
-public class GameController implements TimerObserver,ExpiringMatchTimerObserver,ScoreUpdateObserver{
+public class GameController implements TimerObserver, ExpiringMatchTimerObserver, ScoreUpdateObserver {
     private View theView;
     private GameModel theModel;
     private Ball ballModel;

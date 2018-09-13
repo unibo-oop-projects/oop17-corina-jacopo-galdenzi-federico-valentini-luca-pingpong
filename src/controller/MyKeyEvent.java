@@ -8,10 +8,10 @@ import java.awt.event.KeyEvent;
  *
  */
 public class MyKeyEvent extends KeyAdapter {
-    private GameController ctrl;        // sistemare questa cosa perche' non dovrebbe avere il controller
+    private GameController ctrl;
     /**
      * 
-     * @param ctrl
+     * @param ctrl is the game controller
      */
     public MyKeyEvent(final GameController ctrl) {
         this.ctrl = ctrl;
@@ -57,5 +57,5 @@ public class MyKeyEvent extends KeyAdapter {
     }
 
     @Override
-    public void keyTyped(final KeyEvent e) {}
+    public void keyTyped(final KeyEvent e) { }
 }
