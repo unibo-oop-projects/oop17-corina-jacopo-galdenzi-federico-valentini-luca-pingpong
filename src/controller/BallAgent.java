@@ -36,7 +36,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
         this.obs = obs;
         this.graphicObs = obs2;
 
-        bm = new BonusManager(GameConstant.MAX_BONUS,this.ballModel.getBound(),graphicObs);
+        bm = new BonusManager(GameConstant.MAX_BONUS,this.ballModel.getProprierties().getBoundaryWindow(),graphicObs);
         this.bm.generateExpectedMaximumBonus();
         this.bm.getGeneratedBonusList().forEach(x -> this.graphicObs.addBonus(x));
 
@@ -96,8 +96,8 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                     this.bm.deleteGeneratedBonus(collisionList.get(2).getCollisionPoint().get());
                     this.bm.startNewBonusGeneration();
                 }
-                graphicObs.applyBallVisibility(this.ballModel.getBallVisibility());
-                this.ballView.drawBall(ballModel.getX(), ballModel.getY(), ballModel.getRadius());
+                graphicObs.applyBallVisibility(this.ballModel.getProprierties().getVisibility());
+                this.ballView.drawBall(ballModel.getProprierties().getX(), ballModel.getProprierties().getY(), ballModel.getProprierties().getDiameter());
 
             }
             else {
@@ -106,9 +106,9 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                 this.graphicObs.showHitBonusDescription(BonusType.NONE);
                 notifyScoreUpdate(ballModel.getNewPointTo());
                 ballModel.resetHasScore();
-                ballModel.changeXDirection();
-                ballModel.restoreOriginalPosition();
-                ballModel.randomizeSpeed();
+                ballModel.getProprierties().changeXDirection();
+                ballModel.getProprierties().restoreOriginalPosition();
+                ballModel.getProprierties().randomizeSpeed();
             }
             try {
                 Thread.sleep(20);

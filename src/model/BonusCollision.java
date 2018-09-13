@@ -21,7 +21,7 @@ public class BonusCollision implements Collision {
     }
 
     public boolean hasCollision() {
-        Rectangle ballBound = new Rectangle(this.ball.getX(), this.ball.getY(), this.ball.getRadius(), this.ball.getRadius());
+        Rectangle ballBound = new Rectangle(this.ball.getProprierties().getX(), this.ball.getProprierties().getY(), this.ball.getProprierties().getDiameter(), this.ball.getProprierties().getDiameter());
         List<Bonus> copyList = new ArrayList<>(this.bonusManager.getGeneratedBonusList());
         this.hitBonus = copyList.stream()
                 .filter(bonus -> getBounds(bonus.getPosition(), bonus.getRadius()).intersects(ballBound))

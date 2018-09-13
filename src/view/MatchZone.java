@@ -78,9 +78,9 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
         g2.fill(racket2);
 
         g2.setColor(opt.getBallColor());
-        if(isBallVisible)
+        if(isBallVisible) {
             g2.fill(this.ball.getInstance());
-
+        }
 
         if(opt.getMaxScore() == GameConstant.VALUE_NOT_SET) {
             time.setVisible(true);

@@ -42,7 +42,7 @@ public class BonusManager implements ExpiringBonusTimerObserver{
         this.field = new Rectangle(start, 
                 bound.getYBoundLaneUp(),
                 end - start,
-                bound.getYBoundLaneDown() - 2*GameConstant.BALL_RADIUS);
+                bound.getYBoundLaneDown() - 2*GameConstant.BALL_DIAMETER);
     }
 
     public void generateExpectedMaximumBonus() { 
@@ -65,13 +65,13 @@ public class BonusManager implements ExpiringBonusTimerObserver{
             Bonus b;
             int random = Utility.getRandomNumberInRange(1, 10);
             if(random >= 1 && random <= 3) {
-                b = new BonusImpl(new Point(x,y),BonusType.SPEED,GameConstant.BONUS_RADIUS);
+                b = new BonusImpl(new Point(x,y),BonusType.SPEED,GameConstant.BONUS_DIAMETER);
             }
             else if(random >= 4 && random <= 7)  {
-                b = new BonusImpl(new Point(x,y),BonusType.BLINK,GameConstant.BONUS_RADIUS); 
+                b = new BonusImpl(new Point(x,y),BonusType.BLINK,GameConstant.BONUS_DIAMETER); 
             }
             else { //if(random >= 8 && random <= 10) {
-                b = new BonusImpl(new Point(x,y),BonusType.SIZE,GameConstant.BONUS_RADIUS); 
+                b = new BonusImpl(new Point(x,y),BonusType.SIZE,GameConstant.BONUS_DIAMETER); 
             }
             generatedBonusList.add(b);
             return true;
@@ -88,8 +88,8 @@ public class BonusManager implements ExpiringBonusTimerObserver{
 
     private boolean comparePosition(Point a, Point b) {
         Rectangle e1, e2;
-        e1 = new Rectangle(a.x, a.y, GameConstant.BONUS_RADIUS, GameConstant.BONUS_RADIUS);
-        e2 = new Rectangle(b.x, b.y, GameConstant.BONUS_RADIUS, GameConstant.BONUS_RADIUS);
+        e1 = new Rectangle(a.x, a.y, GameConstant.BONUS_DIAMETER, GameConstant.BONUS_DIAMETER);
+        e2 = new Rectangle(b.x, b.y, GameConstant.BONUS_DIAMETER, GameConstant.BONUS_DIAMETER);
         return e1.intersects(e2);
         //  return ((int) Math.abs(a.distance(b)) >= 0 && (int) Math.abs(a.distance(b)) <= 6);
     }

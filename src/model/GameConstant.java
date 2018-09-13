@@ -91,11 +91,11 @@ public final class GameConstant {
 
     public final static int MIN_ANGLE_BALL = (int) (8 * CONSTANT_OF_PROPORTION_X);
 
-    public static final int BALL_RADIUS = (int) (28 * CONSTANT_OF_PROPORTION_X);
+    public static final int BALL_DIAMETER = (int) (28 * CONSTANT_OF_PROPORTION_X);
     /**
      * 
      */
-    public static final int BONUS_RADIUS = (int) (28 * CONSTANT_OF_PROPORTION_X);
+    public static final int BONUS_DIAMETER = (int) (28 * CONSTANT_OF_PROPORTION_X);
     /**
      * 
      */

@@ -39,13 +39,13 @@ public class RacketAgent extends Thread implements ThreadManagement {
         Point p = null;
         while (!stopped) {
             try {
-                if (b.getYDirection() == Direction.DOWN && Direction.DOWN == this.lastDirection && b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {}
-                else if (b.getYDirection() == Direction.UP && Direction.UP == this.lastDirection && b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {}
-                else if (b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {
+                if (b.getProprierties().getYDirection() == Direction.DOWN && Direction.DOWN == this.lastDirection && b.getProprierties().getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {}
+                else if (b.getProprierties().getYDirection() == Direction.UP && Direction.UP == this.lastDirection && b.getProprierties().getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {}
+                else if (b.getProprierties().getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {
                     p = player2.move(Direction.DOWN);
                     this.lastDirection = Direction.DOWN;
                     theView.getMatchZone().movePlayer(p, 2);
-                } else if (b.getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {
+                } else if (b.getProprierties().getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {
                     p = player2.move(Direction.UP);
                     this.lastDirection = Direction.UP;
                     theView.getMatchZone().movePlayer(p, 2);

@@ -17,29 +17,29 @@ public class BorderCollision implements Collision {
 
     private boolean check() {
         this.canMove = true;
-        Rectangle ballBound = this.ball.getBoundBall();
+        Rectangle ballBound = this.ball.getShape();
         //I will check if the next move of the ball goes to collision with the border.
         //If there is a collision and the ball is over the border then I set the correctly Y.
-        ballBound.setLocation(new Point(this.ball.getX() + this.ball.getActualSpeed().get(0),this.ball.getY() + this.ball.getActualSpeed().get(1)));
-        if(this.ball.getYDirection() == Direction.DOWN) {
-            if(ballBound.intersects(new Rectangle(0,this.ball.getBound().getHeight() - 1, this.ball.getBound().getWidth(),1 + this.ball.getRadius()))) {
-                if(ballBound.getMaxY() > this.ball.getBound().getYBoundLaneDown()) {
+        ballBound.setLocation(new Point(this.ball.getProprierties().getX() + this.ball.getProprierties().getSpeedWithSignX(), this.ball.getProprierties().getY() + this.ball.getProprierties().getSpeedWithSignY()));
+        if(this.ball.getProprierties().getYDirection() == Direction.DOWN) {
+            if(ballBound.intersects(new Rectangle(0,this.ball.getProprierties().getBoundaryWindow().getHeight() - 1, this.ball.getProprierties().getBoundaryWindow().getWidth(), 1 + this.ball.getProprierties().getDiameter()))) {
+                if(ballBound.getMaxY() > this.ball.getProprierties().getBoundaryWindow().getYBoundLaneDown()) {
                     /*
                     System.out.println("BallY: " + this.ball.getY());
                     System.out.println("Ball Height: "+ ballBound.getSize().getHeight());
                     System.out.println("MINY ball: "+ ballBound.getMinY());
                     System.out.println("MAXY ball: "+ballBound.getMaxY() + "Height Panel: "+this.ball.getBound().getHeight());
                     */
-                    this.ball.setY(this.ball.getBound().getYBoundLaneDown() - (this.ball.getRadius() + CONSTANT_RESET_POSITION));
+                    this.ball.getProprierties().setY(this.ball.getProprierties().getBoundaryWindow().getYBoundLaneDown() - (this.ball.getProprierties().getDiameter() + CONSTANT_RESET_POSITION));
                     this.canMove = false;
                 }
                 return true;
             }
         }
-        else if(this.ball.getYDirection() == Direction.UP) {
-            if(this.ball.getBoundBall().intersects(new Rectangle(0, -this.ball.getRadius() + 1,this.ball.getBound().getWidth(),this.ball.getRadius()))) {
-                if(ballBound.getMinY() < this.ball.getBound().getYBoundLaneUp()) {
-                   this.ball.setY(this.ball.getBound().getYBoundLaneUp());
+        else if(this.ball.getProprierties().getYDirection() == Direction.UP) {
+            if(this.ball.getShape().intersects(new Rectangle(0, -this.ball.getProprierties().getDiameter() + 1,this.ball.getProprierties().getBoundaryWindow().getWidth(),this.ball.getProprierties().getDiameter()))) {
+                if(ballBound.getMinY() < this.ball.getProprierties().getBoundaryWindow().getYBoundLaneUp()) {
+                   this.ball.getProprierties().setY(this.ball.getProprierties().getBoundaryWindow().getYBoundLaneUp());
                    this.canMove = false;
                 }
                 return true;
@@ -52,8 +52,8 @@ public class BorderCollision implements Collision {
     @Override
     public boolean hasCollision() {
         if (check()) {
-            this.ball.changeYDirection();
-            collisionPoint = Optional.of(new Point(this.ball.getX(), this.ball.getY()));
+            this.ball.getProprierties().changeYDirection();
+            collisionPoint = Optional.of(new Point(this.ball.getProprierties().getX(), this.ball.getProprierties().getY()));
             return true;
         }
         collisionPoint = Optional.empty();

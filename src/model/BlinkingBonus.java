@@ -6,7 +6,7 @@ public class BlinkingBonus extends BonusStrategy {
 
     @Override
     protected void resetBonus() {
-        this.ball.getBallProprierty().makeBallVisible();
+        this.ball.getProprierties().makeBallVisible();
     }
 
     @Override
@@ -18,12 +18,12 @@ public class BlinkingBonus extends BonusStrategy {
 
     @Override
     protected void handleBehaviour() {
-        if(this.ball.getBallProprierty().getVisibility()) {
-            this.ball.getBallProprierty().makeBallInvisible();
+        if(this.ball.getProprierties().getVisibility()) {
+            this.ball.getProprierties().makeBallInvisible();
         }
         else
         {
-            this.ball.getBallProprierty().makeBallVisible();
+            this.ball.getProprierties().makeBallVisible();
         }
     }
 

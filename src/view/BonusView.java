@@ -11,13 +11,13 @@ public class BonusView {
     
     public BonusView(Point p) {
         this.bonus = new Ellipse2D.Double();
-        this.drawBonus(p.x, p.y, GameConstant.BONUS_RADIUS);
+        this.drawBonus(p.x, p.y, GameConstant.BONUS_DIAMETER);
     }
     
     public BonusView(Point p, BonusType bt) {
         this.bonus = new Ellipse2D.Double();
         this.type = bt;
-        this.drawBonus(p.x, p.y, GameConstant.BONUS_RADIUS);
+        this.drawBonus(p.x, p.y, GameConstant.BONUS_DIAMETER);
     }
 
     private void drawBonus(int bonusX, int bonusY, int radius) {

@@ -11,8 +11,8 @@ public class BallView {
         this.game = matchZone;
     }
 
-    public void drawBall(int ballX,int ballY, int radius) {
-        this.ball.setFrame(ballX, ballY, radius, radius);
+    public void drawBall(int ballX,int ballY, int diameter) {
+        this.ball.setFrame(ballX, ballY, diameter, diameter);
         game.moveBall();
 
 
