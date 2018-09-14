@@ -2,16 +2,81 @@ package src.model;
 
 import java.io.Serializable;
 
-public interface Score extends Serializable{
-    public void addScorePlayer1();
-    public void addScorePlayer2();
-    public void reset();
-    public int getWinner();
-    public int getWinnerWithMaximum();
-    public int getScore1();
-    public int getScore2();
-    public void setPlayer1Name(String s);
-    public void setPlayer2Name(String s);
-    public String getPlayer1Name();
-    public String getPlayer2Name();
+/**
+ * The Interface Score, manage the Player's score.
+ *
+ * @author Jacopo Corina
+ */
+public interface Score extends Serializable {
+
+    /**
+     * Increments the player1's score.
+     */
+    void addScorePlayer1();
+
+    /**
+     * Increments the player2's score.
+     */
+    void addScorePlayer2();
+
+    /**
+     * Reset the score.
+     */
+    void reset();
+
+    /**
+     * Gets the winner.
+     *
+     * @return the winner
+     */
+    int getWinner();
+
+    /**
+     * Gets the winner which has reached the setting maximum score.
+     *
+     * @return the winner with maximum
+     */
+    int getWinnerWithMaximum();
+
+    /**
+     * Gets the player1's score.
+     *
+     * @return the player1's score.
+     */
+    int getScore1();
+
+     /**
+     * Gets the player2's score.
+     *
+     * @return the player2's score
+     */
+    int getScore2();
+
+    /**
+     * Sets the player1 name.
+     *
+     * @param s the new player1 name
+     */
+    void setPlayer1Name(String s);
+
+    /**
+     * Sets the player2 name.
+     *
+     * @param s the new player2 name
+     */
+    void setPlayer2Name(String s);
+
+    /**
+     * Gets the player1 name.
+     *
+     * @return the player1 name
+     */
+    String getPlayer1Name();
+
+    /**
+     * Gets the player2 name.
+     *
+     * @return the player2 name
+     */
+    String getPlayer2Name();
 }
