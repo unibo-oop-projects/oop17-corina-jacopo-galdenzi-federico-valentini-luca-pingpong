@@ -1,6 +1,5 @@
 package src.resources;
 
-
 import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
@@ -14,7 +13,6 @@ import javax.sound.sampled.SourceDataLine;
 import src.utilities.SoundState;
 import src.utilities.WavSound;
 
-
 /**
  * Loads and plays wav files. To decrease the delay on loading of the files, you
  * are recommended to load them using the static loadSound() method. You can
@@ -26,28 +24,28 @@ import src.utilities.WavSound;
  * @author Sri Harsha Chilakapati
  */
 public class SoundPlayer extends Thread {
-
-    /**
-     * Loads a sound from a file in the jar file to play them at any time.
-     * Supports loading of .wav, .au, .aiff files. Also converts MIDI files on
-     * the fly
-     * 
-     * @param s The path of the wav file.
-     * @return The sound data loaded into the WavSound object
-     */
     // Private variables
     private WavSound sound = null;
 
-    public static WavSound loadSound(InputStream soundFile){
+    /**
+     * Loads a sound from a file in the jar file to play them at any time. Supports
+     * loading of .wav, .au, .aiff files. Also converts MIDI files on the fly
+     * 
+     * @param soundFile
+     *            The inputstream of the wav file.
+     * @return The sound data loaded into the WavSound object
+     */
+
+    public static WavSound loadSound(final InputStream soundFile) {
         // Get an input stream
-        //System.out.println(s);
-        //      InputStream is = SoundPlayer.class.getClassLoader().getResourceAsStream(s);
+        // System.out.println(s);
+        // InputStream is = SoundPlayer.class.getClassLoader().getResourceAsStream(s);
         AudioInputStream audioStream;
         try {
             // Buffer the input stream
-            //       BufferedInputStream bis = new BufferedInputStream(is);
+            // BufferedInputStream bis = new BufferedInputStream(is);
             // Create the audio input stream and audio format
-           // File soundFile = new File(s);
+            // File soundFile = new File(s);
             audioStream = AudioSystem.getAudioInputStream(new BufferedInputStream(soundFile));
             AudioFormat format = audioStream.getFormat();
             // The length of the audio file
@@ -58,6 +56,7 @@ public class SoundPlayer extends Thread {
             // (fast-execution)
             DataInputStream dis = new DataInputStream(audioStream);
             dis.readFully(samples);
+            dis.close();
             // Create a sound container
             WavSound sound = new WavSound(samples, format, (int) audioStream.getFrameLength());
             // Don't start the sound on load
@@ -71,26 +70,31 @@ public class SoundPlayer extends Thread {
         }
         return null;
     }
-
-    public void setWavSound(WavSound s) {
+    /**
+     * 
+     * @param s the WavSound instance to be setted
+     */
+    public final void setWavSound(final WavSound s) {
         this.sound = s;
     }
+
     /**
-     * Constructs a new player with a sound and with an optional looping
+     * Constructs a new player with a sound and with an optional looping.
      * 
      * @param s The WavSound object
+     * 
      */
-    public SoundPlayer(WavSound s) {
+    public SoundPlayer(final WavSound s) {
         sound = s;
         sound.play();
         start();
     }
 
     /**
-     * Runs the player in a separate thread
+     * Runs the player in a separate thread.
      */
 
-    public void run(){
+    public void run() {
         // Get the byte samples from the container
         byte[] data = sound.getData();
         InputStream is = new ByteArrayInputStream(data);
@@ -111,7 +115,8 @@ public class SoundPlayer extends Thread {
                     line.open();
                 }
                 line.start();
-            } catch (Exception e){}
+            } catch (Exception e) {
+            }
             // The total bytes read
             int numBytesRead = 0;
             boolean running = true;
@@ -124,9 +129,8 @@ public class SoundPlayer extends Thread {
                     line.close();
                 }
                 // Write the data only if the sound is playing or looping
-                if ((sound.getState() == SoundState.STATE_PLAYING)
-                        || (sound.getState() == SoundState.STATE_LOOPING)) {
-                    numBytesRead = is.read(buffer, 0, buffer.length-(buffer.length%4));
+                if ((sound.getState() == SoundState.STATE_PLAYING) || (sound.getState() == SoundState.STATE_LOOPING)) {
+                    numBytesRead = is.read(buffer, 0, buffer.length - (buffer.length % 4));
                     if (numBytesRead != -1) {
                         line.write(buffer, 0, numBytesRead);
                     } else {
@@ -135,7 +139,7 @@ public class SoundPlayer extends Thread {
                         is.reset();
                         // If the sound is not looping, stop it
                         if (sound.getState() == SoundState.STATE_PLAYING) {
-                            //sound.setState(SoundState.STATE_STOPPED);
+                            // sound.setState(SoundState.STATE_STOPPED);
                             sound.setState(SoundState.STATE_DESTROYED);
                         }
                     }
@@ -148,7 +152,7 @@ public class SoundPlayer extends Thread {
             // Do nothing
             e.printStackTrace();
         }
-        //System.out.println("suono terminato");
+        // System.out.println("suono terminato");
     }
 
 }

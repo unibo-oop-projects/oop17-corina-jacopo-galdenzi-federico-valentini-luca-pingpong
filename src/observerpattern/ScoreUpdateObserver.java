@@ -5,5 +5,9 @@ package src.observerpattern;
  *
  */
 public interface ScoreUpdateObserver {
-    public void executeOnScoreUpdate(int playerNumber);
+    /**
+     * 
+     * @param playerNumber the number of the player which makes goal.
+     */
+    void executeOnScoreUpdate(int playerNumber);
 }

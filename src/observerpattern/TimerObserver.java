@@ -5,5 +5,9 @@ package src.observerpattern;
  *
  */
 public interface TimerObserver {
-    public void executeOnTimerUpdate(long remainingTime);
+    /**
+     * 
+     * @param remainingTime the remaining match timer
+     */
+    void executeOnTimerUpdate(long remainingTime);
 }

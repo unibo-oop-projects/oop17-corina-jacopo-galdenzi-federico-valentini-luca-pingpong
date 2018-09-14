@@ -7,8 +7,12 @@ package src.observerpattern;
 public interface ObservableScoreUpdate {
     /**
      * 
-     * @param s the observer
+     * @param s the observer which receives match score updates
      */
-    public void addObserver(ScoreUpdateObserver s);
-    public void notifyScoreUpdate(int playerNumber);
+    void addObserver(ScoreUpdateObserver s);
+    /**
+     * 
+     * @param playerNumber the number of the player which makes goal
+     */
+    void notifyScoreUpdate(int playerNumber);
 }
