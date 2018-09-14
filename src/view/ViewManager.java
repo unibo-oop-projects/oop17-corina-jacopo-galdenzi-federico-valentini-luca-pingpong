@@ -1,4 +1,5 @@
 package src.view;
+
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -16,6 +17,7 @@ import javax.swing.table.TableColumn;
 
 import src.controller.GameController;
 import src.model.GameConstant;
+
 /**
  * 
  * @author Jacopo Corina
@@ -33,8 +35,9 @@ public class ViewManager implements View {
     private StatisticsView statisticsView;
     private OptionsView optionsView;
     private PauseView pauseView;
+
     /**
-     * 
+     * this is the constructor method of ViewManager class.
      */
     public ViewManager() {
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -67,22 +70,17 @@ public class ViewManager implements View {
         new GameController(this);
         mainFrame.setVisible(true);
     }
+
     /**
      * 
-     * @param args
+     * @param args .
      */
 
-
-
     public static void main(final String[] args) {
-
-        //final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
-        // final int sw = (int) screen.getWidth();
-       // final int sh = (int) screen.getHeight();
         int length = (int) (10 * GameConstant.CONSTANT_OF_PROPORTION_X);
         UIManager.put("ColorChooser.swatchesRecentSwatchSize", new Dimension(length, length));
         UIManager.put("ColorChooser.swatchesSwatchSize", new Dimension(length, length));
-        for (final Object key: Collections.list(UIManager.getDefaults().keys())) {
+        for (final Object key : Collections.list(UIManager.getDefaults().keys())) {
             Object value = UIManager.get(key);
             if (value instanceof Font) {
                 final Font desired = changeFontSize((Font) value);
@@ -121,34 +119,40 @@ public class ViewManager implements View {
     public final JPanel getMainPane() {
         return (JPanel) mainFrame.getContentPane();
     }
+
     @Override
     public final JMenuBar getMenuBar() {
         return this.mainFrame.getJMenuBar();
     }
+
     @Override
     public final StartView getStartView() {
         return startView;
     }
+
     @Override
     public final GameView getGameView() {
         return gameView;
     }
+
     @Override
     public final MatchZone getMatchZone() {
         return gameView.getMatchZone();
     }
+
     @Override
     public final StatisticsView getStatisticsView() {
         return statisticsView;
     }
+
     @Override
     public final PauseView getPauseView() {
         return pauseView;
     }
+
     @Override
     public final OptionsView getOptionsView() {
         return optionsView;
     }
-
 
 }

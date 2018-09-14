@@ -41,9 +41,13 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
 
     /**
      * 
-     * @param score the label indicating the actual match score
-     * @param time  the label indicating the remaining match time
-     * @param bonusDescription the label indicating a bonus description (when happens a collision with a bonus)
+     * @param score
+     *            the label indicating the actual match score
+     * @param time
+     *            the label indicating the remaining match time
+     * @param bonusDescription
+     *            the label indicating a bonus description (when happens a collision
+     *            with a bonus)
      */
     public MatchZone(final JLabel score, final JLabel time, final JLabel bonusDescription) {
         this.score = score;
@@ -54,7 +58,7 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
     }
 
     @Override
-    public void paintComponent(Graphics g) {        
+    public final void paintComponent(final Graphics g) {
         this.setFocusable(true);
         this.requestFocus();
 
@@ -62,9 +66,11 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
         super.paintComponent(g2);
 
         if (start) {
-            this.racket1 = new Rectangle(GameConstant.RACKET_ONE_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT);
+            this.racket1 = new Rectangle(GameConstant.RACKET_ONE_POSITION_X, GameConstant.RACKET_POSITION_Y,
+                    GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT);
             start = false;
-            this.racket2 = new Rectangle(GameConstant.RACKET_TWO_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT);
+            this.racket2 = new Rectangle(GameConstant.RACKET_TWO_POSITION_X, GameConstant.RACKET_POSITION_Y,
+                    GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT);
         }
         bonusList.forEach(e -> {
             switch (e.getType()) {
@@ -89,86 +95,116 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
         g2.fill(racket2);
 
         g2.setColor(opt.getBallColor());
-        if(isBallVisible) {
+        if (isBallVisible) {
             g2.fill(this.ball.getInstance());
         }
 
-        if(opt.getMaxScore() == GameConstant.VALUE_NOT_SET) {
+        if (opt.getMaxScore() == GameConstant.VALUE_NOT_SET) {
             time.setVisible(true);
-        }
-        else {
+        } else {
             time.setVisible(false);
         }
     }
-    public Rectangle getRacket2() {
+
+    /**
+     * get the second racket.
+     * 
+     * @return the second racket
+     */
+    public final Rectangle getRacket2() {
         return racket2;
     }
 
-    public void addMovePlayerListener(final KeyListener l) {
+    /**
+     * add a player listener that allows to move the player.
+     * 
+     * @param l
+     *            is a keyListener
+     */
+    public final void addMovePlayerListener(final KeyListener l) {
         this.addKeyListener(l);
     }
-    public void movePlayer(Point p,int pl) {
+
+    /**
+     * set location of the rectangle around the screen.
+     * 
+     * @param p
+     *            is a point where the racket will be
+     * @param pl
+     *            indicates which racket will move
+     */
+    public final void movePlayer(final Point p, final int pl) {
         if (pl == 1) {
-            this.racket1.setLocation(p);   
+            this.racket1.setLocation(p);
         } else if (pl == 2) {
             this.racket2.setLocation(p);
         }
         refresh();
         Toolkit.getDefaultToolkit().sync();
     }
-    public Rectangle getRacket1() {
+
+    /**
+     * get the first racket.
+     * 
+     * @return the first racket
+     */
+    public final Rectangle getRacket1() {
         return racket1;
     }
-    public void showRemainingTime(int n) {
+
+    public final void showRemainingTime(final int n) {
         SwingUtilities.invokeLater(() -> {
             time.setText(String.valueOf(n));
         });
     }
-    public void setScore(int p1, int p2) {
-        score.setText(String.valueOf(p1)+" - "+String.valueOf(p2)); 
+
+    public final void setScore(final int p1, final int p2) {
+        score.setText(String.valueOf(p1) + " - " + String.valueOf(p2));
     }
-    public void moveBall() {
+
+    public final void moveBall() {
         refresh();
         Toolkit.getDefaultToolkit().sync();
 
     }
-    public void refresh() {
+
+    public final void refresh() {
         repaint();
         Toolkit.getDefaultToolkit().sync();
 
     }
-    public void initializeMatchGraphics() {
+
+    public final void initializeMatchGraphics() {
         start = true;
         refresh();
     }
-    public BallView getBall() {
+
+    public final BallView getBall() {
         return this.ball;
     }
 
-    public void setOptionsValues(OptionsValues opt) {
+    public final void setOptionsValues(final OptionsValues opt) {
         this.opt = opt;
     }
-    public int showGameModeBox() {
+
+    public final int showGameModeBox() {
         MessageBoxGameMode myPanel = new MessageBoxGameMode();
-        int result = JOptionPane.showConfirmDialog(null, myPanel, 
-                "Choose game mode", JOptionPane.OK_CANCEL_OPTION);
-        if(result == JOptionPane.OK_OPTION) {
+        int result = JOptionPane.showConfirmDialog(null, myPanel, "Choose game mode", JOptionPane.OK_CANCEL_OPTION);
+        if (result == JOptionPane.OK_OPTION) {
             return myPanel.getSelected();
-        }
-        else {
+        } else {
             return GameConstant.VALUE_NOT_SET;
         }
     }
-    public String showPlayerNameBox(int playerNumber) {
-        String name = JOptionPane.showInputDialog("Choose Player "+playerNumber+" name:");
-        if(name == null || name.equals("")) {
-            if(playerNumber == 1) {
+
+    public final String showPlayerNameBox(final int playerNumber) {
+        String name = JOptionPane.showInputDialog("Choose Player " + playerNumber + " name:");
+        if (name == null || name.equals("")) {
+            if (playerNumber == 1) {
                 name = GameConstant.DEFAULT_P1_NAME;
-            }
-            else if(playerNumber == 2) {
+            } else if (playerNumber == 2) {
                 name = GameConstant.DEFAULT_P2_NAME;
-            }
-            else {
+            } else {
                 name = "";
             }
 
@@ -176,30 +212,29 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
         return name;
 
     }
-    public int showDifficultyBox() {
+
+    public final int showDifficultyBox() {
         MessageBoxAIDifficulty myPanel = new MessageBoxAIDifficulty();
-        int result = JOptionPane.showConfirmDialog(null, myPanel, 
-                "Choose COM skills", JOptionPane.DEFAULT_OPTION);
-        if(result == JOptionPane.OK_OPTION) {
+        int result = JOptionPane.showConfirmDialog(null, myPanel, "Choose COM skills", JOptionPane.DEFAULT_OPTION);
+        if (result == JOptionPane.OK_OPTION) {
             return myPanel.getSelected();
-        }
-        else {
+        } else {
             return GameConstant.VALUE_NOT_SET;
         }
     }
 
-    public void showWinner(int winner) {
+    public final void showWinner(final int winner) {
         String s;
-        if(winner == 0) {
+        if (winner == 0) {
             s = "Parity";
-        }
-        else {
-            s = "Player "+winner+" wins";
+        } else {
+            s = "Player " + winner + " wins";
         }
         JOptionPane.showMessageDialog(null, s);
     }
+
     @Override
-    public void removeBonus(Point bonusPosition) {
+    public final void removeBonus(final Point bonusPosition) {
         SwingUtilities.invokeLater(() -> {
             bonusList.remove(new BonusView(bonusPosition));
             refresh();
@@ -208,39 +243,40 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
     }
 
     @Override
-    public void addBonus(Bonus bonus) {
+    public final void addBonus(final Bonus bonus) {
         SwingUtilities.invokeLater(() -> {
             bonusList.add(new BonusView(bonus.getPosition(), bonus.getType()));
         });
     }
 
     @Override
-    public void clearBonus() {
+    public final void clearBonus() {
         SwingUtilities.invokeLater(() -> {
             bonusList.clear();
         });
     }
 
     @Override
-    public void applyBallVisibility(boolean state) {
+    public final void applyBallVisibility(final boolean state) {
         SwingUtilities.invokeLater(() -> {
             this.isBallVisible = state;
-        });  
+        });
     }
+
     @Override
-    public void showHitBonusDescription(BonusType bt) {
+    public final void showHitBonusDescription(final BonusType bt) {
         SwingUtilities.invokeLater(() -> {
             if (bt == BonusType.BLINK) {
-                bonusDescription.setText(GameConstant.BLINKING_BONUS_TIMER_DURATION+" seconds blinking bonus applied");
-            } else if (bt == BonusType.SPEED){
-                bonusDescription.setText(GameConstant.SPEED_BONUS_TIMER_DURATION+" seconds speed bonus applied");
+                bonusDescription
+                        .setText(GameConstant.BLINKING_BONUS_TIMER_DURATION + " seconds blinking bonus applied");
+            } else if (bt == BonusType.SPEED) {
+                bonusDescription.setText(GameConstant.SPEED_BONUS_TIMER_DURATION + " seconds speed bonus applied");
             } else if (bt == BonusType.SIZE) {
-                bonusDescription.setText(GameConstant.SIZE_BONUS_TIMER_DURATION+" seconds size bonus applied"); 
-            }
-            else {
+                bonusDescription.setText(GameConstant.SIZE_BONUS_TIMER_DURATION + " seconds size bonus applied");
+            } else {
                 bonusDescription.setText("");
             }
-        }); 
+        });
     }
 
 }
