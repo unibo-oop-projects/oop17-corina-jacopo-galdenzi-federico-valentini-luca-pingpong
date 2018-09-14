@@ -1,4 +1,9 @@
 package src.controller;
+/**
+ * 
+ * this class allow to stop, pause and resume a thread.
+ *
+ */
 public interface ThreadManagement {
     /**
      * the execution of the thread is resumed.
