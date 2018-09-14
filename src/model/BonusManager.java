@@ -1,4 +1,4 @@
-package model;
+package src.model;
 
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -6,9 +6,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-import observerpattern.ExpiringBonusTimerObserver;
-import observerpattern.GraphicBonusShowObserver;
-import utilities.Utility;
+
+import src.observerpattern.ExpiringBonusTimerObserver;
+import src.observerpattern.GraphicBonusShowObserver;
+import src.utilities.Utility;
 /**
  * 
  * @author Federico Galdenzi

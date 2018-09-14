@@ -1,4 +1,4 @@
-package testjunit;
+package src.testjunit;
 
 import static org.junit.Assert.*;
 
@@ -8,17 +8,18 @@ import java.awt.Toolkit;
 
 import org.junit.Before;
 import org.junit.Test;
-import model.Ball;
-import model.BallImpl;
-import model.BonusManager;
-import model.BorderCollision;
-import model.Boundary;
-import model.Collision;
-import model.GameConstant;
-import model.Racket;
-import model.RacketImpl;
-import model.ShapeCollision;
-import utilities.Direction;
+
+import src.model.Ball;
+import src.model.BallImpl;
+import src.model.BonusManager;
+import src.model.BorderCollision;
+import src.model.Boundary;
+import src.model.Collision;
+import src.model.GameConstant;
+import src.model.Racket;
+import src.model.RacketImpl;
+import src.model.ShapeCollision;
+import src.utilities.Direction;
 
 /**
  * @author Jacopo Corina

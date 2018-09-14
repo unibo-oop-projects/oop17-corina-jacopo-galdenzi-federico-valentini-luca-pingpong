@@ -1,11 +1,11 @@
-package model;
+package src.model;
 
 import java.util.Optional;
 
-import observerpattern.ExpiringMatchTimerObserver;
-import observerpattern.ObservableExpiringMatchTimer;
-import observerpattern.ObservableTimer;
-import observerpattern.TimerObserver;
+import src.observerpattern.ExpiringMatchTimerObserver;
+import src.observerpattern.ObservableExpiringMatchTimer;
+import src.observerpattern.ObservableTimer;
+import src.observerpattern.TimerObserver;
 
 public class MatchTimer extends Timer implements ObservableTimer,ObservableExpiringMatchTimer{
     private Optional<TimerObserver> observer = Optional.empty();

@@ -1,4 +1,4 @@
-package model;
+package src.model;
 
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import utilities.Utility;
+import src.utilities.Utility;
 /**
  * 
  * @author Federico Galdenzi

@@ -1,4 +1,4 @@
-package view.template;
+package src.view.template;
 import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 import java.util.*;

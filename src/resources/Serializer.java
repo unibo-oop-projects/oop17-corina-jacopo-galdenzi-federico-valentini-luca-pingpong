@@ -1,8 +1,9 @@
-package resources;
+package src.resources;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
-import model.Score;
+
+import src.model.Score;
 /**
  * This class contains functions useful to save match scores
  * @author Jacopo Corina
@@ -13,30 +14,40 @@ public class Serializer {
      * Saves the score in the specified file.If already exists, the content is loaded,new score
      * is added an then saved.Otherwise,a new file is created with the score argument.
      * @param object The score to be saved
-     * @param filename the path of the file
+     * @param inputStream the path of the file
+     * @param outputStream2 
      */
-    public void saveScore(Score object,String filename) {
+    public void saveScore(Score object,InputStream inputStream) {
         List<Score> list = null;
-        try
-        {   
-            list = getScoreHistory(filename);
-            if(list == null) {
-                list = new ArrayList<>();
-            }
-
-            list.add(object);
-            FileOutputStream file = new FileOutputStream(filename);
-            ObjectOutputStream out = new ObjectOutputStream(file);
-            out.writeObject(list);          
-            out.close();
-            file.close();    
-            //    System.out.println("Object has been serialized");
-
-        }    
-        catch(IOException ex)
-        {
-            ex.printStackTrace();
+        ObjectOutputStream mainOutputStream = null;
+        if(inputStream == null) {
+            list = new ArrayList<>();
         }
+        else {
+            list = getScoreHistory(inputStream); 
+            try {
+                inputStream.close();
+            } catch (IOException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+         }
+        list.add(object);
+
+        
+      
+        
+        try {
+            
+            mainOutputStream = new ObjectOutputStream(ResourcesManagement.getScoreHistoryOutputStream());
+            mainOutputStream.writeObject(list);          
+            mainOutputStream.close();
+            System.out.println("Object has been serialized");
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+       
     }
 
     @SuppressWarnings("unchecked")
@@ -45,28 +56,26 @@ public class Serializer {
      * @param filename Path of the file
      * @return List of scores saved
      */
-    public List<Score> getScoreHistory(String filename) {
+    public List<Score> getScoreHistory(InputStream inputStream) {
         List<Score>list = null;
-        try
-        {   
-
-            FileInputStream file = new FileInputStream(filename);
-            ObjectInputStream in = new ObjectInputStream(file);	             
-            list = (List<Score>)in.readObject();	             
-            in.close();
-            file.close();
-
-        }
-
-        catch(IOException ex)
-        {
-            System.out.println(ex.getMessage());
-            return null;
-        }
-
-        catch(ClassNotFoundException ex)
-        {
-            System.out.println(ex.getMessage());
+        if(inputStream != null) {
+            try
+            {  
+                ObjectInputStream in = new ObjectInputStream(inputStream);          
+                list = (List<Score>)in.readObject();	             
+            }
+    
+            catch(IOException ex)
+            {
+                System.out.println(ex.getMessage());
+                return null;
+            }
+    
+            catch(ClassNotFoundException ex)
+            {
+                System.out.println(ex.getMessage());
+            }
+        
         }
         return list;
     }

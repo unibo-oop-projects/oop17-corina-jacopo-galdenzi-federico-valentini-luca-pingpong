@@ -1,4 +1,4 @@
-package controller;
+package src.controller;
 public interface ThreadManagement {
     /**
      * the execution of the thread is resumed.

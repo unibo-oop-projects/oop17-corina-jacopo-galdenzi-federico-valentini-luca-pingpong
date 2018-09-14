@@ -1,8 +1,9 @@
-package model;
+package src.model;
 
 import java.awt.Rectangle;
-import observerpattern.ExpiringBonusTimerObserver;
-import utilities.Direction;
+
+import src.observerpattern.ExpiringBonusTimerObserver;
+import src.utilities.Direction;
 /**
  * 
  * @author Federico Galdenzi

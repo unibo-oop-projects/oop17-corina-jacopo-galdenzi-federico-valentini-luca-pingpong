@@ -1,4 +1,4 @@
-package view;
+package src.view;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -9,9 +9,9 @@ import java.util.Optional;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import resources.ResourcesManagement;
-import utilities.Utility;
-import view.template.RoundedCornerButton;
+import src.resources.ResourcesManagement;
+import src.utilities.Utility;
+import src.view.template.RoundedCornerButton;
 /**
  * 
  * @author Jacopo Corina
@@ -25,7 +25,7 @@ public class PauseView extends JPanel {
     private JButton resumeButton = new RoundedCornerButton("RESUME");
     private JButton quitButton = new RoundedCornerButton("QUIT");
     public PauseView() {
-        Optional<Font> appFont = Optional.ofNullable(Utility.fontLoader(ResourcesManagement.getCustomFontPath()));
+        Optional<Font> appFont = Optional.ofNullable(Utility.fontLoader(ResourcesManagement.getCustomFontStream()));
         this.setBackground(Color.WHITE);
         this.setLayout(new GridLayout(2, 1, 0, 100));
         this.add(resumeButton);

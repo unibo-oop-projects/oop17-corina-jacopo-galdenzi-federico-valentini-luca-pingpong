@@ -1,9 +1,9 @@
-package resources;
+package src.resources;
 
 
+import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
-import java.io.File;
 import java.io.InputStream;
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
@@ -11,8 +11,8 @@ import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.DataLine;
 import javax.sound.sampled.SourceDataLine;
 
-import utilities.SoundState;
-import utilities.WavSound;
+import src.utilities.SoundState;
+import src.utilities.WavSound;
 
 
 /**
@@ -38,7 +38,7 @@ public class SoundPlayer extends Thread {
     // Private variables
     private WavSound sound = null;
 
-    public static WavSound loadSound(String s){
+    public static WavSound loadSound(InputStream soundFile){
         // Get an input stream
         //System.out.println(s);
         //      InputStream is = SoundPlayer.class.getClassLoader().getResourceAsStream(s);
@@ -47,8 +47,8 @@ public class SoundPlayer extends Thread {
             // Buffer the input stream
             //       BufferedInputStream bis = new BufferedInputStream(is);
             // Create the audio input stream and audio format
-            File soundFile = new File(s);
-            audioStream = AudioSystem.getAudioInputStream(soundFile);
+           // File soundFile = new File(s);
+            audioStream = AudioSystem.getAudioInputStream(new BufferedInputStream(soundFile));
             AudioFormat format = audioStream.getFormat();
             // The length of the audio file
             int length = (int) (audioStream.getFrameLength() * format.getFrameSize());

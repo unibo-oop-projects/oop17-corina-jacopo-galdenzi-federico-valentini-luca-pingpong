@@ -1,8 +1,9 @@
-package model;
+package src.model;
 
 import java.awt.Dimension;
 import java.awt.Rectangle;
-import utilities.Direction;
+
+import src.utilities.Direction;
 
 /**
  * 

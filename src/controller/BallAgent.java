@@ -1,22 +1,23 @@
-package controller;
+package src.controller;
 
 import java.util.ArrayList;
 import java.util.List;
-import model.Ball;
-import model.BonusCollision;
-import model.BonusManager;
-import model.BonusType;
-import model.BorderCollision;
-import model.Collision;
-import model.GameConstant;
-import model.ShapeCollision;
-import observerpattern.GraphicBonusShowObserver;
-import observerpattern.ObservableGraphicBonusShow;
-import observerpattern.ObservableScoreUpdate;
-import observerpattern.ScoreUpdateObserver;
-import model.Racket;
-import resources.ResourcesManagement;
-import view.BallView;
+
+import src.model.Ball;
+import src.model.BonusCollision;
+import src.model.BonusManager;
+import src.model.BonusType;
+import src.model.BorderCollision;
+import src.model.Collision;
+import src.model.GameConstant;
+import src.model.Racket;
+import src.model.ShapeCollision;
+import src.observerpattern.GraphicBonusShowObserver;
+import src.observerpattern.ObservableGraphicBonusShow;
+import src.observerpattern.ObservableScoreUpdate;
+import src.observerpattern.ScoreUpdateObserver;
+import src.resources.ResourcesManagement;
+import src.view.BallView;
 public class BallAgent extends Thread implements ObservableScoreUpdate,ObservableGraphicBonusShow,ThreadManagement{
     private boolean stopped;
     private Ball ballModel;
@@ -84,13 +85,13 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                 } 
 
                 if(collisionList.get(0).getCollisionPoint().isPresent()) {
-                    ResourcesManagement.playSound(ResourcesManagement.getBorderHitSoundPath());
+                    ResourcesManagement.playSound(ResourcesManagement.getBorderHitSoundStream());
                 }
                 if(collisionList.get(1).getCollisionPoint().isPresent()) {
-                    ResourcesManagement.playSound(ResourcesManagement.getRacketHitSoundPath());
+                    ResourcesManagement.playSound(ResourcesManagement.getRacketHitSoundStream());
                 }
                 if(collisionList.get(2).getCollisionPoint().isPresent()) {
-                    ResourcesManagement.playSound(ResourcesManagement.getBonusHitSoundPath());
+                    ResourcesManagement.playSound(ResourcesManagement.getBonusHitSoundStream());
                     graphicObs.showHitBonusDescription(((BonusCollision) collisionList.get(2)).getHitBonusType().get());
                     graphicObs.removeBonus(collisionList.get(2).getCollisionPoint().get());
                     this.bm.deleteGeneratedBonus(collisionList.get(2).getCollisionPoint().get());
@@ -101,7 +102,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
 
             }
             else {
-                ResourcesManagement.playSound(ResourcesManagement.getPlayerGoalSoundPath());
+                ResourcesManagement.playSound(ResourcesManagement.getPlayerGoalSoundStream());
                 this.bm.deleteAllAppliedBonus();
                 this.graphicObs.showHitBonusDescription(BonusType.NONE);
                 notifyScoreUpdate(ballModel.getNewPointTo());

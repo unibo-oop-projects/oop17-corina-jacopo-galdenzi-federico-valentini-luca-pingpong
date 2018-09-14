@@ -1,7 +1,7 @@
-package model;
+package src.model;
 
-import observerpattern.ExpiringBonusTimerObserver;
-import observerpattern.ObservableExpiringBonusTimer;
+import src.observerpattern.ExpiringBonusTimerObserver;
+import src.observerpattern.ObservableExpiringBonusTimer;
 
 public class BonusTimer extends Timer implements ObservableExpiringBonusTimer{
     private BonusStrategy bonusStrategy;

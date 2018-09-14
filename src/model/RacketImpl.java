@@ -1,9 +1,9 @@
-package model;
+package src.model;
 
 import java.awt.Point;
 import java.awt.Rectangle;
 
-import utilities.Direction;
+import src.utilities.Direction;
 /**
  * this is the racket class.
  * @author Luca Valentini

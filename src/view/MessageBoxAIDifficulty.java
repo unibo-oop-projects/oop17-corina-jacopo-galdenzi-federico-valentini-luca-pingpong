@@ -1,11 +1,11 @@
-package view;
+package src.view;
 
 import java.awt.Dimension;
 import javax.swing.ButtonGroup;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 
-import model.GameConstant;
+import src.model.GameConstant;
 
 public class MessageBoxAIDifficulty extends JPanel {
     /**

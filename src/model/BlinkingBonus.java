@@ -1,6 +1,6 @@
-package model;
+package src.model;
 
-import observerpattern.ExpiringBonusTimerObserver;
+import src.observerpattern.ExpiringBonusTimerObserver;
 /**
  * 
  * @author Federico Galdenzi

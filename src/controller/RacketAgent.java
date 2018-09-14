@@ -1,11 +1,11 @@
-package controller;
+package src.controller;
 
 import java.awt.Point;
 
-import model.Ball;
-import model.Racket;
-import utilities.Direction;
-import view.View;
+import src.model.Ball;
+import src.model.Racket;
+import src.utilities.Direction;
+import src.view.View;
 /**
  * this class represents the racket agent.
  * @author Luca Valentini

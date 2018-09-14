@@ -1,4 +1,4 @@
-package view;
+package src.view;
 
 import javax.swing.JMenuBar;
 import javax.swing.JPanel;

@@ -1,15 +1,14 @@
-package model;
+package src.model;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 
+import src.utilities.Direction;
 
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.util.ArrayList;
-
-import utilities.Direction;
 public class ShapeCollision implements Collision {
     private List<Racket> rackets;
     private Ball ball;
