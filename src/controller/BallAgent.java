@@ -79,7 +79,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                     ex.printStackTrace();
                 }
 
-                if (collisionList.stream().allMatch(c -> c.canMove())) {
+                if (collisionList.stream().allMatch(c -> c.canBallMove())) {
                     this.ballModel.move();
                 } 
 

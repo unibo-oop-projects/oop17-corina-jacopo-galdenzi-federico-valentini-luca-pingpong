@@ -6,6 +6,7 @@ import observerpattern.ObservableExpiringBonusTimer;
 public class BonusTimer extends Timer implements ObservableExpiringBonusTimer{
     private BonusStrategy bonusStrategy;
     private ExpiringBonusTimerObserver obs;
+    
     public BonusTimer (BonusStrategy bs,int interval,int seconds,ExpiringBonusTimerObserver obs)
     {
         super(interval, seconds);

@@ -2,35 +2,47 @@ package model;
 
 import java.awt.Point;
 
-
+/**
+ * 
+ * @author Federico Galdenzi
+ * This class represents the characteristics of the Bonus such as position, type and diameter.
+ */
 public class BonusImpl implements Bonus {
     private Point position;
     private BonusType type;
-    private int radius;
-
-    public BonusImpl(Point p, BonusType t, int r) {
+    private int diameter;
+    /**
+     * Instantiates the BonusImpl class with the position, type and diameter.
+     * @param p is the position of the bonus
+     * @param t is the type of the bonus
+     * @param d is the diameter of the bonus
+     */
+    public BonusImpl(final Point p, final BonusType t, final int d) {
         this.position = p;
         this.type = t;
-        this.radius = r;
+        this.diameter = d;
     }
-
-    public BonusImpl(Point p) {
+    /**
+     * Instantiates the BonusImpl class with only the position.
+     * @param p the position
+     */
+    public BonusImpl(final Point p) {
         this.position = p;
     }
-
-    public Point getPosition() {
+    @Override
+    public final Point getPosition() {
         return this.position;
     }
-
-    public BonusType getType() {
+    @Override
+    public final BonusType getType() {
         return this.type;
     }
-    public int getRadius() {
-        return this.radius;
-    }
-
     @Override
-    public int hashCode() {
+    public final int getDiameter() {
+        return this.diameter;
+    }
+    @Override
+    public final int hashCode() {
         final int prime = 31;
         int result = 1;
         result = prime * result + ((position == null) ? 0 : position.hashCode());
@@ -38,7 +50,7 @@ public class BonusImpl implements Bonus {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public final boolean equals(final Object obj) {
         if (this == obj) {
             return true;
         }
@@ -58,10 +70,4 @@ public class BonusImpl implements Bonus {
         }
         return true;
     }
-
-    /*@Override
-    public boolean equals(Object obj) {
-        return (((int)this.position.getX() == (int)((BonusImpl)obj).position.getX())
-                && ((int)this.position.getY() == (int)((BonusImpl)obj).position.getY()));
-    }*/
 }

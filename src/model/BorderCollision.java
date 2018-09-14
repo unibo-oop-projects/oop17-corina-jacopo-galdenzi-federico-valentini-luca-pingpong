@@ -68,7 +68,7 @@ public class BorderCollision implements Collision {
     }
 
     @Override
-    public boolean canMove() {
+    public boolean canBallMove() {
         return this.canMove;
     }
 

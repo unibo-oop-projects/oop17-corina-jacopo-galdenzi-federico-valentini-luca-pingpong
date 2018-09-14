@@ -9,7 +9,11 @@ import java.util.Random;
 import observerpattern.ExpiringBonusTimerObserver;
 import observerpattern.GraphicBonusShowObserver;
 import utilities.Utility;
-
+/**
+ * 
+ * @author Federico Galdenzi
+ *
+ */
 public class BonusManager implements ExpiringBonusTimerObserver{
     private final List<Bonus> generatedBonusList;
     private final List<BonusStrategy> appliedBonusList;
@@ -19,7 +23,12 @@ public class BonusManager implements ExpiringBonusTimerObserver{
     private Rectangle field;
     private int x;
     private int y;
-
+    /**
+     * 
+     * @param numberOfBonus
+     * @param bound
+     * @param obs
+     */
     public BonusManager(int numberOfBonus, Boundary bound, GraphicBonusShowObserver obs) {
         generatedBonusList = new ArrayList<>();
         appliedBonusList = new ArrayList<>();

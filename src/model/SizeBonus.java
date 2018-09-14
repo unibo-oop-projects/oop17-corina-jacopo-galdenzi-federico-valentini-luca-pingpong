@@ -1,9 +1,6 @@
 package model;
 
 import java.awt.Rectangle;
-import model.Ball;
-import model.BonusStrategy;
-import model.GameConstant;
 import observerpattern.ExpiringBonusTimerObserver;
 import utilities.Direction;
 /**
