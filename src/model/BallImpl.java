@@ -8,9 +8,7 @@ import src.utilities.Direction;
 /**
  * 
  * @author Federico Galdenzi
- * This class rappresents the ball model.
- * It allows you to move the ball and update the X and Y coordinates in according to the ball's speed.
- * Also you can get the Rectangle object from position and size of the ball, get proprierty of the ball and who has score.
+ * This class rappresents the Ball interface.
  */
 public class BallImpl implements Ball {
     private final BallProprierty state;
@@ -38,11 +36,8 @@ public class BallImpl implements Ball {
         this.state.setSpeedX(xSpeed);
         this.state.setSpeedY(ySpeed);
     }
-    /**
-     * this method update the X,Y coordinates in according to the speed of the ball
-     * also check if ball go over the field's bound and set who has scored.
-     */
-    public void move() {
+    @Override
+    public final void move() {
         if (this.state.getYDirection() == Direction.UP) {
             if (this.state.getY() >= this.state.getBoundaryWindow().getYBoundLaneUp()) {
                 this.state.addToPosition(0, this.state.getSpeedWithSignY());
@@ -76,37 +71,26 @@ public class BallImpl implements Ball {
         }
 
     }
-    /**
-     * @return if someone of the player has score.
-     */
-    public boolean hasScore() {
+    @Override
+    public final boolean hasScore() {
         return this.hasScore;
     }
-    /**
-     * reset who has score and if someone has score.
-     */
-    public void resetHasScore() {
-        //  randomizeDirection();
+    @Override
+    public final void resetHasScore() {
+        this.state.randomizeDirection();
         this.hasScore = false;
         this.newPointTo = -1;
     }
-    /**
-     * 
-     * @return the Rectangle class in according to the X,Y position and size of the ball.
-     */
-    public Rectangle getShape() {
+    @Override
+    public final Rectangle getShape() {
         return new Rectangle(this.state.getX(), this.state.getY(), this.state.getDiameter(), this.state.getDiameter());
     }
-    /**
-     * @return the BallProprierty class of the ball.
-     */
-    public BallProprierty getProprierty() {
+    @Override
+    public final BallProprierty getProprierty() {
         return this.state;
     }
-    /**
-     * @return who has scored.
-     */
-    public int getNewPointTo() {
+    @Override
+    public final int getNewPointTo() {
         // TODO Auto-generated method stub
         return this.newPointTo;
     }
