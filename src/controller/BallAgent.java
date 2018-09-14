@@ -1,6 +1,7 @@
 package src.controller;
 
 import java.util.ArrayList;
+
 import java.util.List;
 
 import src.model.Ball;
@@ -18,7 +19,12 @@ import src.observerpattern.ObservableScoreUpdate;
 import src.observerpattern.ScoreUpdateObserver;
 import src.resources.ResourcesManagement;
 import src.view.BallView;
-public class BallAgent extends Thread implements ObservableScoreUpdate,ObservableGraphicBonusShow,ThreadManagement{
+/**
+ * 
+ * @author Federico Galdenzi
+ *
+ */
+public class BallAgent extends Thread implements ObservableScoreUpdate, ObservableGraphicBonusShow, ThreadManagement {
     private boolean stopped;
     private Ball ballModel;
     private BallView ballView;
@@ -28,8 +34,16 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
     private BonusManager bm;
     private GraphicBonusShowObserver graphicObs;
     private boolean suspended;
-
-    public BallAgent(final Ball ballModel, final BallView ballView,final Racket racketOne, final Racket racketTwo,final ScoreUpdateObserver obs,final GraphicBonusShowObserver obs2) {
+    /**
+     * 
+     * @param ballModel the ball model
+     * @param ballView  the ball graphics
+     * @param racketOne the player 1 racket model
+     * @param racketTwo the player 2 racket model
+     * @param obs the score update observer
+     * @param obs2 the graphics bonus observer
+     */
+    public BallAgent(final Ball ballModel, final BallView ballView, final Racket racketOne, final Racket racketTwo, final ScoreUpdateObserver obs, final GraphicBonusShowObserver obs2) {
         this.suspended = false;
         this.stopped = false;
         this.ballModel = ballModel;
@@ -37,28 +51,30 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
         this.obs = obs;
         this.graphicObs = obs2;
 
-        bm = new BonusManager(GameConstant.MAX_BONUS,this.ballModel.getProprierty().getBoundaryWindow(),graphicObs);
+        bm = new BonusManager(GameConstant.MAX_BONUS, this.ballModel.getProprierty().getBoundaryWindow(), graphicObs);
         this.bm.generateExpectedMaximumBonus();
         this.bm.getGeneratedBonusList().forEach(x -> this.graphicObs.addBonus(x));
 
         collisionList = new ArrayList<>();
         collisionList.add(new BorderCollision(ballModel));
-        collisionList.add(new ShapeCollision(ballModel,bm,racketOne,racketTwo));
-        collisionList.add(new BonusCollision(ballModel,bm));
+        collisionList.add(new ShapeCollision(ballModel, bm, racketOne, racketTwo));
+        collisionList.add(new BonusCollision(ballModel, bm));
 
     }
-
+   @Override
     public final void pauseThread() {
         suspended = true;
         this.bm.pauseAppliedBonus();
         this.bm.pauseBonusGeneratorTimers();
     }
+   @Override
     public final synchronized void resumeThread() {
         suspended = false;
         this.bm.resumeAppliedBonus();
         this.bm.resumeBonusGeneratorTimers();
         notify();
     }
+   @Override
     public final synchronized void stopThread() {
         stopped = true;
         this.bm.stopBonusGeneratorTimers();
@@ -66,17 +82,21 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
         this.graphicObs.clearBonus();
         notify();
     }
+   /**
+    * 
+    * @return a boolean value indicating if the ball has stopped to move
+    */
     public final boolean hasStopped() {
         return stopped;
     }
+    @Override
     public final void run() {
-  
-        while(!hasStopped()) {
+        while (!hasStopped()) {
 
-            if(!ballModel.hasScore()) {
+            if (!ballModel.hasScore()) {
                 try {
                     collisionList.forEach(c -> c.hasCollision());
-                }catch (Exception ex ) {
+                } catch (Exception ex) {
                     ex.printStackTrace();
                 }
 
@@ -84,13 +104,13 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                     this.ballModel.move();
                 } 
 
-                if(collisionList.get(0).getCollisionPoint().isPresent()) {
+                if (collisionList.get(0).getCollisionPoint().isPresent()) {
                     ResourcesManagement.playSound(ResourcesManagement.getBorderHitSoundStream());
                 }
-                if(collisionList.get(1).getCollisionPoint().isPresent()) {
+                if (collisionList.get(1).getCollisionPoint().isPresent()) {
                     ResourcesManagement.playSound(ResourcesManagement.getRacketHitSoundStream());
                 }
-                if(collisionList.get(2).getCollisionPoint().isPresent()) {
+                if (collisionList.get(2).getCollisionPoint().isPresent()) {
                     ResourcesManagement.playSound(ResourcesManagement.getBonusHitSoundStream());
                     graphicObs.showHitBonusDescription(((BonusCollision) collisionList.get(2)).getHitBonusType().get());
                     graphicObs.removeBonus(collisionList.get(2).getCollisionPoint().get());
@@ -100,8 +120,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                 graphicObs.applyBallVisibility(this.ballModel.getProprierty().getVisibility());
                 this.ballView.drawBall(ballModel.getProprierty().getX(), ballModel.getProprierty().getY(), ballModel.getProprierty().getDiameter());
 
-            }
-            else {
+            } else {
                 ResourcesManagement.playSound(ResourcesManagement.getPlayerGoalSoundStream());
                 this.bm.deleteAllAppliedBonus();
                 this.graphicObs.showHitBonusDescription(BonusType.NONE);
@@ -112,15 +131,14 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                 ballModel.getProprierty().randomizeSpeed();
             }
             try {
-                Thread.sleep(20);
-                synchronized(this) {
-                    if(suspended) {
+                Thread.sleep(GameConstant.GAME_LOOP_SLEEP_TIME);
+                synchronized (this) {
+                    if (suspended) {
                        wait();
                     }
                  }
-            } catch(InterruptedException ex) {}
-            
-
+            } catch (InterruptedException ex) {
+            }
         }
     }
 

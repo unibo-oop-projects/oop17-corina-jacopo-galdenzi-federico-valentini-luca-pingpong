@@ -19,11 +19,14 @@ import src.model.BonusType;
 import src.model.GameConstant;
 import src.model.OptionsValues;
 import src.observerpattern.GraphicBonusShowObserver;
-public class MatchZone extends JPanel implements GraphicBonusShowObserver{
 
-    /**
-     * 
-     */
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
+public class MatchZone extends JPanel implements GraphicBonusShowObserver {
+
     private static final long serialVersionUID = 5264834999364124998L;
     private JLabel time;
     private JLabel score;
@@ -36,13 +39,20 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
     private List<BonusView> bonusList;
     private boolean isBallVisible = true;
 
-    public MatchZone(final JLabel score,JLabel time,JLabel bonusDescription) {
+    /**
+     * 
+     * @param score the label indicating the actual match score
+     * @param time  the label indicating the remaining match time
+     * @param bonusDescription the label indicating a bonus description (when happens a collision with a bonus)
+     */
+    public MatchZone(final JLabel score, final JLabel time, final JLabel bonusDescription) {
         this.score = score;
         this.time = time;
         this.bonusDescription = bonusDescription;
         this.ball = new BallView(this);
         this.bonusList = new ArrayList<>();
     }
+
     @Override
     public void paintComponent(Graphics g) {        
         this.setFocusable(true);
@@ -213,20 +223,18 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver{
 
     @Override
     public void applyBallVisibility(boolean state) {
-        SwingUtilities.invokeLater(()->{
+        SwingUtilities.invokeLater(() -> {
             this.isBallVisible = state;
         });  
     }
     @Override
     public void showHitBonusDescription(BonusType bt) {
-        SwingUtilities.invokeLater(()->{
-            if(bt == BonusType.BLINK) {
+        SwingUtilities.invokeLater(() -> {
+            if (bt == BonusType.BLINK) {
                 bonusDescription.setText(GameConstant.BLINKING_BONUS_TIMER_DURATION+" seconds blinking bonus applied");
-            }
-            else if(bt == BonusType.SPEED){
+            } else if (bt == BonusType.SPEED){
                 bonusDescription.setText(GameConstant.SPEED_BONUS_TIMER_DURATION+" seconds speed bonus applied");
-            }
-            else if(bt == BonusType.SIZE) {
+            } else if (bt == BonusType.SIZE) {
                 bonusDescription.setText(GameConstant.SIZE_BONUS_TIMER_DURATION+" seconds size bonus applied"); 
             }
             else {

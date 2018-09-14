@@ -1,8 +1,6 @@
 package src.model;
 
 import java.awt.Color;
-
-import java.awt.*;
 /**
  * This class contains informations about the game personalization
  * @author Jacopo Corina
@@ -12,7 +10,6 @@ public class OptionsValues {
     private Color backgroundColor;
     private Color racket1Color;
     private Color racket2Color;
-    private Image ballImage;
     private Color ballColor;
     private boolean soundEnabled;
     private int maxScore;

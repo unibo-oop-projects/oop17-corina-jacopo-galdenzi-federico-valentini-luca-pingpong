@@ -1,5 +1,12 @@
 package src.observerpattern;
-
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
 public interface ExpiringMatchTimerObserver {
-    public void executeOnTimerExpiration();
+    /**
+     * executes actions when a match timer expires.
+     */
+    void executeOnTimerExpiration();
 }

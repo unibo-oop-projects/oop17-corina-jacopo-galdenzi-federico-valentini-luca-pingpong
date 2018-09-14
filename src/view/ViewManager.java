@@ -76,9 +76,9 @@ public class ViewManager implements View {
 
     public static void main(final String[] args) {
 
-        final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+        //final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
         // final int sw = (int) screen.getWidth();
-        final int sh = (int) screen.getHeight();
+       // final int sh = (int) screen.getHeight();
         int length = (int) (10 * GameConstant.CONSTANT_OF_PROPORTION_X);
         UIManager.put("ColorChooser.swatchesRecentSwatchSize", new Dimension(length, length));
         UIManager.put("ColorChooser.swatchesSwatchSize", new Dimension(length, length));

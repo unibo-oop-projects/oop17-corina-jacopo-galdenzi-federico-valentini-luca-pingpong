@@ -19,6 +19,8 @@ public final class GameConstant {
     /**
      * 
      */
+    public static final int GAME_LOOP_SLEEP_TIME = 20;
+
     public static final double CONSTANT_OF_PROPORTION_X = (Toolkit.getDefaultToolkit().getScreenSize().getWidth() / WIDTH);
 
     public static final double CONSTANT_OF_PROPORTION_Y = (Toolkit.getDefaultToolkit().getScreenSize().getHeight() / HEIGHT);
@@ -67,29 +69,29 @@ public final class GameConstant {
 
     public static final int SIZE_BONUS_TIMER_DURATION = 10; 
 
-    public final static int MAX_TIME_BONUS_GENERATION = 15;
+    public static final int MAX_TIME_BONUS_GENERATION = 15;
 
-    public final static int DEFAULT_MATCH_TIMER_VALUE = 60;
+    public static final int DEFAULT_MATCH_TIMER_VALUE = 60;
 
-    public final static int BALL_MAX_SPEED_X = (int) (10 * CONSTANT_OF_PROPORTION_X);
+    public static final int BALL_MAX_SPEED_X = (int) (10 * CONSTANT_OF_PROPORTION_X);
 
-    public final static int BALL_MEDIUM_SPEED_X = (int) (7 * CONSTANT_OF_PROPORTION_X);
+    public static final int BALL_MEDIUM_SPEED_X = (int) (7 * CONSTANT_OF_PROPORTION_X);
 
-    public final static int BALL_MIN_SPEED_X = (int) (5 * CONSTANT_OF_PROPORTION_X);
+    public static final int BALL_MIN_SPEED_X = (int) (5 * CONSTANT_OF_PROPORTION_X);
 
-    public final static int BALL_MIN_SPEED_Y = 0;
+    public static final int BALL_MIN_SPEED_Y = 0;
 
-    public final static int BALL_MAX_SPEED_Y = (int) (15 * CONSTANT_OF_PROPORTION_Y);
+    public static final int BALL_MAX_SPEED_Y = (int) (15 * CONSTANT_OF_PROPORTION_Y);
 
-    public final static int BONUS_SPEED_X = (int) (10 * CONSTANT_OF_PROPORTION_X);
+    public static final int BONUS_SPEED_X = (int) (10 * CONSTANT_OF_PROPORTION_X);
 
-    public final static int NUMBER_OF_SECTION_BAR = 3;
+    public static final int NUMBER_OF_SECTION_BAR = 3;
 
-    public final static int MAX_ANGLE_BALL = (int) (17 * CONSTANT_OF_PROPORTION_X);
+    public static final int MAX_ANGLE_BALL = (int) (17 * CONSTANT_OF_PROPORTION_X);
 
-    public final static int MEDIUM_ANGLE_BALL = (int) (12 * CONSTANT_OF_PROPORTION_X);
+    public static final int MEDIUM_ANGLE_BALL = (int) (12 * CONSTANT_OF_PROPORTION_X);
 
-    public final static int MIN_ANGLE_BALL = (int) (8 * CONSTANT_OF_PROPORTION_X);
+    public static final int MIN_ANGLE_BALL = (int) (8 * CONSTANT_OF_PROPORTION_X);
 
     public static final int BALL_DIAMETER = (int) (28 * CONSTANT_OF_PROPORTION_X);
     /**
