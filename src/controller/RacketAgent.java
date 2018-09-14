@@ -39,9 +39,9 @@ public class RacketAgent extends Thread implements ThreadManagement {
         Point p = null;
         while (!stopped) {
             try {
-                if (b.getProprierty().getYDirection() == Direction.DOWN && Direction.DOWN == this.lastDirection && b.getProprierty().getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {}
-                else if (b.getProprierty().getYDirection() == Direction.UP && Direction.UP == this.lastDirection && b.getProprierty().getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {}
-                else if (b.getProprierty().getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {
+                if (b.getProprierty().getYDirection() == Direction.DOWN && Direction.DOWN == this.lastDirection && b.getProprierty().getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {
+                } else if (b.getProprierty().getYDirection() == Direction.UP && Direction.UP == this.lastDirection && b.getProprierty().getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {
+                } else if (b.getProprierty().getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {
                     p = player2.move(Direction.DOWN);
                     this.lastDirection = Direction.DOWN;
                     theView.getMatchZone().movePlayer(p, 2);

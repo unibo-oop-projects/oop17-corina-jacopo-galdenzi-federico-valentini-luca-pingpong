@@ -38,16 +38,14 @@ public class RacketImpl implements Racket {
             } else {
                 this.yUp = this.yUp + this.height / GameConstant.SLIDING_CONSTANT;
             }
-            return new Point(this.xUp, this.yUp);
         } else if (dir == Direction.UP) {
             if (this.yUp - this.height / GameConstant.SLIDING_CONSTANT <= 0) {
                 this.yUp = 0;
             } else {
                 this.yUp = this.yUp - this.height / GameConstant.SLIDING_CONSTANT;
             }
-            return new Point(this.xUp, this.yUp);
         }
-        return new Point(-1, -1);
+        return new Point(this.xUp, this.yUp);
     }
     @Override
     public final int getXUp() {
