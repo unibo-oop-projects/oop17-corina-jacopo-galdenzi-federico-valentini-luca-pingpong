@@ -67,13 +67,13 @@ public class TestJUnit {
     @Test
     public void testGoalRacket1() {
         BallImpl ball = new BallImpl(new Dimension(screenX,screenY), GameConstant.BALL_DIAMETER,20,20);
-        if(ball.getProprierties().getXDirection() == Direction.RIGHT) {
-            ball.getProprierties().changeXDirection();
+        if(ball.getProprierty().getXDirection() == Direction.RIGHT) {
+            ball.getProprierty().changeXDirection();
         }
         while(!ball.hasScore()) {
             ball.move();
         }
-        assertTrue(ball.getProprierties().getX() <= 0);
+        assertTrue(ball.getProprierty().getX() <= 0);
         
     }
     
@@ -81,72 +81,72 @@ public class TestJUnit {
     public void testGoalRacket2() {
         BallImpl ball = new BallImpl(new Dimension(screenX,screenY), GameConstant.BALL_DIAMETER,GameConstant.BALL_MEDIUM_SPEED_X,GameConstant.BALL_MAX_SPEED_Y);
        
-        if(ball.getProprierties().getXDirection() == Direction.LEFT) {
-            ball.getProprierties().changeXDirection();
+        if(ball.getProprierty().getXDirection() == Direction.LEFT) {
+            ball.getProprierty().changeXDirection();
         }
         while(!ball.hasScore()) {
             ball.move();
         }
-        assertTrue(ball.getProprierties().getX() >= screenX);
+        assertTrue(ball.getProprierty().getX() >= screenX);
     }
    
     @Test
     public void testRacket1Collision(){
      
        Ball ball = new BallImpl(new Dimension(screenX,screenY), GameConstant.BALL_DIAMETER,GameConstant.BALL_MAX_SPEED_X,GameConstant.BALL_MIN_SPEED_Y);
-       if(ball.getProprierties().getXDirection() == Direction.RIGHT) {
-           ball.getProprierties().changeXDirection();
+       if(ball.getProprierty().getXDirection() == Direction.RIGHT) {
+           ball.getProprierty().changeXDirection();
        }
-       Racket racket = new RacketImpl(ball.getProprierties().getX() - 100, screenY/2, racketWidth, racketHeight, boundary);
+       Racket racket = new RacketImpl(ball.getProprierty().getX() - 100, screenY/2, racketWidth, racketHeight, boundary);
        Collision collision = new ShapeCollision(ball,new BonusManager(0, boundary, null), racket, null);
        while(!racket.getBoundRacket().intersects(ball.getShape())) {
            assertFalse(collision.hasCollision());
            ball.move();
        }
        assertTrue(collision.hasCollision());
-       assertTrue(ball.getProprierties().getXDirection() == Direction.RIGHT);
+       assertTrue(ball.getProprierty().getXDirection() == Direction.RIGHT);
       
     }
     @Test
     public void testRacket2Collision(){
         Ball ball = new BallImpl(new Dimension(screenX,screenY), GameConstant.BALL_DIAMETER,GameConstant.BALL_MAX_SPEED_X,GameConstant.BALL_MIN_SPEED_Y);
-        if(ball.getProprierties().getXDirection() == Direction.LEFT) {
-            ball.getProprierties().changeXDirection();
+        if(ball.getProprierty().getXDirection() == Direction.LEFT) {
+            ball.getProprierty().changeXDirection();
         }
-        Racket racket = new RacketImpl(ball.getProprierties().getX() + 100, screenY/2, racketWidth, racketHeight, boundary);
+        Racket racket = new RacketImpl(ball.getProprierty().getX() + 100, screenY/2, racketWidth, racketHeight, boundary);
         Collision collision = new ShapeCollision(ball,new BonusManager(0, boundary, null), null, racket);
         while(!racket.getBoundRacket().intersects(ball.getShape())) {
             assertFalse(collision.hasCollision());
             ball.move();
         }
         assertTrue(collision.hasCollision());        
-        assertTrue(ball.getProprierties().getXDirection() == Direction.LEFT);
+        assertTrue(ball.getProprierty().getXDirection() == Direction.LEFT);
     }
     @Test
     public void testUpperBorderCollision(){
         Ball ball = new BallImpl(new Dimension(screenX,screenY), GameConstant.BALL_DIAMETER,0,GameConstant.BALL_MAX_SPEED_Y);
-        if(ball.getProprierties().getYDirection() == Direction.DOWN) {
-            ball.getProprierties().changeYDirection();
+        if(ball.getProprierty().getYDirection() == Direction.DOWN) {
+            ball.getProprierty().changeYDirection();
         }
         Collision collision = new BorderCollision(ball);
-        while(!ball.getShape().intersects(new Rectangle(0,0,ball.getProprierties().getBoundaryWindow().getXBoundLaneRight(),1))) {
+        while(!ball.getShape().intersects(new Rectangle(0,0,ball.getProprierty().getBoundaryWindow().getXBoundLaneRight(),1))) {
             ball.move();
         }
         assertTrue(collision.hasCollision());
-        assertFalse(ball.getProprierties().getYDirection() == Direction.UP);
+        assertFalse(ball.getProprierty().getYDirection() == Direction.UP);
     }
     @Test
     public void testLowerBorderCollision(){
         Ball ball = new BallImpl(new Dimension(screenX,screenY), GameConstant.BALL_DIAMETER,0,GameConstant.BALL_MAX_SPEED_Y);
-        if(ball.getProprierties().getYDirection() == Direction.UP) {
-            ball.getProprierties().changeYDirection();
+        if(ball.getProprierty().getYDirection() == Direction.UP) {
+            ball.getProprierty().changeYDirection();
         }
         Collision collision = new BorderCollision(ball);
-        while(!ball.getShape().intersects(new Rectangle(0,ball.getProprierties().getBoundaryWindow().getYBoundLaneDown(), ball.getProprierties().getBoundaryWindow().getXBoundLaneRight(),1))) {
+        while(!ball.getShape().intersects(new Rectangle(0,ball.getProprierty().getBoundaryWindow().getYBoundLaneDown(), ball.getProprierty().getBoundaryWindow().getXBoundLaneRight(),1))) {
             ball.move();
         }
         assertTrue(collision.hasCollision());
-        assertFalse(ball.getProprierties().getYDirection() == Direction.DOWN);
+        assertFalse(ball.getProprierty().getYDirection() == Direction.DOWN);
     }
 }
 

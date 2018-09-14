@@ -9,18 +9,18 @@ import java.util.List;
 
 
 public class BallImpl implements Ball{
-    private final BallProprierties state;
+    private final BallProprierty state;
     private boolean hasScore;
     private int newPointTo;
 
     public BallImpl (Dimension sizeWindow, int diameter) {
-        this.state = new BallProprierties(sizeWindow, diameter);
+        this.state = new BallProprierty(sizeWindow, diameter);
         this.hasScore = false;
         newPointTo = -1;
     }
     
     public BallImpl (Dimension sizeWindow, int diameter,int xSpeed, int ySpeed) {
-        this.state = new BallProprierties(sizeWindow,diameter);
+        this.state = new BallProprierty(sizeWindow,diameter);
         this.state.setSpeedX(xSpeed);
         this.state.setSpeedY(ySpeed);
     }
@@ -99,7 +99,7 @@ public class BallImpl implements Ball{
         return new Rectangle(this.state.getX(), this.state.getY(), this.state.getDiameter(), this.state.getDiameter());
     }
     
-    public BallProprierties getProprierties() {
+    public BallProprierty getProprierty() {
         return this.state;
     }
     

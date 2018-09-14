@@ -6,23 +6,30 @@ import model.BonusStrategy;
 import model.GameConstant;
 import observerpattern.ExpiringBonusTimerObserver;
 import utilities.Direction;
-
+/**
+ * 
+ * @author Federico Galdenzi
+ * This class rappresents the Size bonus.
+ * The player who take the bonus has the right to have the Giant ball when the ball pass into his lane
+ * when the ball pass into the enemy's lane then it becomes a dwarf ball.
+ */
 public class SizeBonus extends BonusStrategy {
     private Rectangle leftLane;
     private int bonusTo;
+    private static final int DWARF_DIAMETER = 15;
+    private static final int GIANT_DIAMETER = 80;
     @Override
-    protected void resetBonus() {
-        this.ball.getProprierties().setDiameter(GameConstant.BALL_DIAMETER);
+    protected final void resetBonus() {
+        this.getBall().getProprierty().setDiameter(GameConstant.BALL_DIAMETER);
     }
 
     @Override
-    protected void applyBonus(Ball ball, int interval, int duration,ExpiringBonusTimerObserver observer) {
-        super.applyBonus(ball,interval,duration,observer);
-        leftLane = new Rectangle(0,0,this.ball.getProprierties().getBoundaryWindow().getXBoundLaneRight() / 2, this.ball.getProprierties().getBoundaryWindow().getYBoundLaneDown());
-        if(this.ball.getProprierties().getXDirection() == Direction.RIGHT) {
+    protected final void applyBonus(final Ball ball, final int interval, final int duration, final ExpiringBonusTimerObserver observer) {
+        super.applyBonus(ball, interval, duration, observer);
+        leftLane = new Rectangle(0, 0, this.getBall().getProprierty().getBoundaryWindow().getXBoundLaneRight() / 2, this.getBall().getProprierty().getBoundaryWindow().getYBoundLaneDown());
+        if (this.getBall().getProprierty().getXDirection() == Direction.RIGHT) {
             bonusTo = 1;
-        }
-        else {
+        } else {
             bonusTo = 2;
         }
         this.startTimer();
@@ -30,30 +37,27 @@ public class SizeBonus extends BonusStrategy {
     }
 
     private void setGiantBall() {
-        this.ball.getProprierties().setDiameter((int) (80 * GameConstant.CONSTANT_OF_PROPORTION_X));
+        this.getBall().getProprierty().setDiameter((int) (DWARF_DIAMETER * GameConstant.CONSTANT_OF_PROPORTION_X));
     }
 
     private void setDwarfBall() {
-        this.ball.getProprierties().setDiameter((int) (15 * GameConstant.CONSTANT_OF_PROPORTION_X));
+        this.getBall().getProprierty().setDiameter((int) (GIANT_DIAMETER * GameConstant.CONSTANT_OF_PROPORTION_X));
     }
 
 
     @Override
-    protected void handleBehaviour() {
-        if(this.bonusTo == 1) {
-            if(leftLane.contains(this.ball.getShape())) {
+    protected final void handleBehaviour() {
+        if (this.bonusTo == 1) {
+            if (leftLane.contains(this.getBall().getShape())) {
                 this.setGiantBall();
 
-            }
-            else {
+            } else {
                 this.setDwarfBall();
             }
-        }
-        else {
-            if(leftLane.contains(this.ball.getShape())) {
+        } else {
+            if (leftLane.contains(this.getBall().getShape())) {
                 this.setDwarfBall();
-            }
-            else {
+            } else {
                 this.setGiantBall();
             }
         }

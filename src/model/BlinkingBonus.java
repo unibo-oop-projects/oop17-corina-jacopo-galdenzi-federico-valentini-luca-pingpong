@@ -1,29 +1,30 @@
 package model;
 
 import observerpattern.ExpiringBonusTimerObserver;
-
+/**
+ * 
+ * @author Federico Galdenzi
+ * This class rappresent the Blinking bonus, it has a behaviour that reverse the visibility of the ball
+ * at every interval.
+ */
 public class BlinkingBonus extends BonusStrategy {
-
     @Override
-    protected void resetBonus() {
-        this.ball.getProprierties().makeBallVisible();
+    protected final void resetBonus() {
+        this.getBall().getProprierty().makeBallVisible();
     }
 
     @Override
-    protected void applyBonus(Ball ball, int interval, int duration,ExpiringBonusTimerObserver observer) {
-        super.applyBonus(ball,interval,duration,observer);
+    protected final void applyBonus(final Ball ball, final int interval, final int duration, final ExpiringBonusTimerObserver observer) {
+        super.applyBonus(ball, interval, duration, observer);
         this.startTimer();
-        //this.ball.makeBallInvisible();
     }
 
     @Override
-    protected void handleBehaviour() {
-        if(this.ball.getProprierties().getVisibility()) {
-            this.ball.getProprierties().makeBallInvisible();
-        }
-        else
-        {
-            this.ball.getProprierties().makeBallVisible();
+    protected final void handleBehaviour() {
+        if (this.getBall().getProprierty().getVisibility()) {
+            this.getBall().getProprierty().makeBallInvisible();
+        } else {
+            this.getBall().getProprierty().makeBallVisible();
         }
     }
 

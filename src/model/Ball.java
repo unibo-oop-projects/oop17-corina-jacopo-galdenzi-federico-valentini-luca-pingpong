@@ -5,10 +5,11 @@ import java.util.List;
 import utilities.Direction;
 
 public interface Ball {
+    
     void move();
     boolean hasScore();
     int getNewPointTo();
     void resetHasScore();
     Rectangle getShape();
-    BallProprierties getProprierties();
+    BallProprierty getProprierty();
 }

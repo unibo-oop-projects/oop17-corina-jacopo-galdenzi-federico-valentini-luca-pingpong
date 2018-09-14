@@ -20,26 +20,26 @@ public class BorderCollision implements Collision {
         Rectangle ballBound = this.ball.getShape();
         //I will check if the next move of the ball goes to collision with the border.
         //If there is a collision and the ball is over the border then I set the correctly Y.
-        ballBound.setLocation(new Point(this.ball.getProprierties().getX() + this.ball.getProprierties().getSpeedWithSignX(), this.ball.getProprierties().getY() + this.ball.getProprierties().getSpeedWithSignY()));
-        if(this.ball.getProprierties().getYDirection() == Direction.DOWN) {
-            if(ballBound.intersects(new Rectangle(0,this.ball.getProprierties().getBoundaryWindow().getHeight() - 1, this.ball.getProprierties().getBoundaryWindow().getWidth(), 1 + this.ball.getProprierties().getDiameter()))) {
-                if(ballBound.getMaxY() > this.ball.getProprierties().getBoundaryWindow().getYBoundLaneDown()) {
+        ballBound.setLocation(new Point(this.ball.getProprierty().getX() + this.ball.getProprierty().getSpeedWithSignX(), this.ball.getProprierty().getY() + this.ball.getProprierty().getSpeedWithSignY()));
+        if(this.ball.getProprierty().getYDirection() == Direction.DOWN) {
+            if(ballBound.intersects(new Rectangle(0,this.ball.getProprierty().getBoundaryWindow().getHeight() - 1, this.ball.getProprierty().getBoundaryWindow().getWidth(), 1 + this.ball.getProprierty().getDiameter()))) {
+                if(ballBound.getMaxY() > this.ball.getProprierty().getBoundaryWindow().getYBoundLaneDown()) {
                     /*
                     System.out.println("BallY: " + this.ball.getY());
                     System.out.println("Ball Height: "+ ballBound.getSize().getHeight());
                     System.out.println("MINY ball: "+ ballBound.getMinY());
                     System.out.println("MAXY ball: "+ballBound.getMaxY() + "Height Panel: "+this.ball.getBound().getHeight());
                     */
-                    this.ball.getProprierties().setY(this.ball.getProprierties().getBoundaryWindow().getYBoundLaneDown() - (this.ball.getProprierties().getDiameter() + CONSTANT_RESET_POSITION));
+                    this.ball.getProprierty().setY(this.ball.getProprierty().getBoundaryWindow().getYBoundLaneDown() - (this.ball.getProprierty().getDiameter() + CONSTANT_RESET_POSITION));
                     this.canMove = false;
                 }
                 return true;
             }
         }
-        else if(this.ball.getProprierties().getYDirection() == Direction.UP) {
-            if(this.ball.getShape().intersects(new Rectangle(0, -this.ball.getProprierties().getDiameter() + 1,this.ball.getProprierties().getBoundaryWindow().getWidth(),this.ball.getProprierties().getDiameter()))) {
-                if(ballBound.getMinY() < this.ball.getProprierties().getBoundaryWindow().getYBoundLaneUp()) {
-                   this.ball.getProprierties().setY(this.ball.getProprierties().getBoundaryWindow().getYBoundLaneUp());
+        else if(this.ball.getProprierty().getYDirection() == Direction.UP) {
+            if(this.ball.getShape().intersects(new Rectangle(0, -this.ball.getProprierty().getDiameter() + 1,this.ball.getProprierty().getBoundaryWindow().getWidth(),this.ball.getProprierty().getDiameter()))) {
+                if(ballBound.getMinY() < this.ball.getProprierty().getBoundaryWindow().getYBoundLaneUp()) {
+                   this.ball.getProprierty().setY(this.ball.getProprierty().getBoundaryWindow().getYBoundLaneUp());
                    this.canMove = false;
                 }
                 return true;
@@ -52,8 +52,8 @@ public class BorderCollision implements Collision {
     @Override
     public boolean hasCollision() {
         if (check()) {
-            this.ball.getProprierties().changeYDirection();
-            collisionPoint = Optional.of(new Point(this.ball.getProprierties().getX(), this.ball.getProprierties().getY()));
+            this.ball.getProprierty().changeYDirection();
+            collisionPoint = Optional.of(new Point(this.ball.getProprierty().getX(), this.ball.getProprierty().getY()));
             return true;
         }
         collisionPoint = Optional.empty();

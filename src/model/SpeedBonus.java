@@ -1,23 +1,29 @@
 package model;
 
 import observerpattern.ExpiringBonusTimerObserver;
-
+/**
+ * 
+ * @author Federico Galdenzi
+ * This class rappresents the speed bonus.
+ * when the bonus is applied to the ball it will increment of a constant the X speed.
+ * it has no behaviour to handle.
+ */
 public class SpeedBonus extends BonusStrategy {
 
     @Override
-    protected void applyBonus(Ball ball, int interval, int duration,ExpiringBonusTimerObserver observer) {
-        super.applyBonus(ball,interval,duration,observer);
+    protected final void applyBonus(final Ball ball, final int interval, final int duration, final ExpiringBonusTimerObserver observer) {
+        super.applyBonus(ball, interval, duration, observer);
         this.startTimer();
-        this.ball.getProprierties().addToSpeed(GameConstant.BONUS_SPEED_X, 0);
+        this.getBall().getProprierty().addToSpeed(GameConstant.BONUS_SPEED_X, 0);
     }
 
     @Override
-    protected void resetBonus() {
-        this.ball.getProprierties().addToSpeed(- GameConstant.BONUS_SPEED_X, 0);
+    protected final void resetBonus() {
+        this.getBall().getProprierty().addToSpeed(-GameConstant.BONUS_SPEED_X, 0);
     }
 
     @Override
-    protected void handleBehaviour() {
+    protected final void handleBehaviour() {
         return;
     }
 

@@ -36,7 +36,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
         this.obs = obs;
         this.graphicObs = obs2;
 
-        bm = new BonusManager(GameConstant.MAX_BONUS,this.ballModel.getProprierties().getBoundaryWindow(),graphicObs);
+        bm = new BonusManager(GameConstant.MAX_BONUS,this.ballModel.getProprierty().getBoundaryWindow(),graphicObs);
         this.bm.generateExpectedMaximumBonus();
         this.bm.getGeneratedBonusList().forEach(x -> this.graphicObs.addBonus(x));
 
@@ -96,8 +96,8 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                     this.bm.deleteGeneratedBonus(collisionList.get(2).getCollisionPoint().get());
                     this.bm.startNewBonusGeneration();
                 }
-                graphicObs.applyBallVisibility(this.ballModel.getProprierties().getVisibility());
-                this.ballView.drawBall(ballModel.getProprierties().getX(), ballModel.getProprierties().getY(), ballModel.getProprierties().getDiameter());
+                graphicObs.applyBallVisibility(this.ballModel.getProprierty().getVisibility());
+                this.ballView.drawBall(ballModel.getProprierty().getX(), ballModel.getProprierty().getY(), ballModel.getProprierty().getDiameter());
 
             }
             else {
@@ -106,9 +106,9 @@ public class BallAgent extends Thread implements ObservableScoreUpdate,Observabl
                 this.graphicObs.showHitBonusDescription(BonusType.NONE);
                 notifyScoreUpdate(ballModel.getNewPointTo());
                 ballModel.resetHasScore();
-                ballModel.getProprierties().changeXDirection();
-                ballModel.getProprierties().restoreOriginalPosition();
-                ballModel.getProprierties().randomizeSpeed();
+                ballModel.getProprierty().changeXDirection();
+                ballModel.getProprierty().restoreOriginalPosition();
+                ballModel.getProprierty().randomizeSpeed();
             }
             try {
                 Thread.sleep(20);
