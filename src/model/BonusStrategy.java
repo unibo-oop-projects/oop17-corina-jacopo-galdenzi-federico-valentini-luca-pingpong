@@ -4,7 +4,7 @@ import observerpattern.ExpiringBonusTimerObserver;
 /**
  * 
  * @author Federico Galdenzi
- *
+ * This class represent the.
  */
 public abstract class BonusStrategy {
     private BonusTimer timerBonus;
@@ -48,9 +48,7 @@ public abstract class BonusStrategy {
      * This method allow you to expire the timer of the bonus.
      */
     protected void cancelTimerBonus() {
-        try {
-            this.timerBonus.cancel(); 
-        } catch (Exception ex) { }
+        this.timerBonus.cancel();
     }
     /**
      * Gets the ball.
