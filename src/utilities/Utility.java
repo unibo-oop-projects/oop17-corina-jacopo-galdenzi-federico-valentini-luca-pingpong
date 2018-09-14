@@ -1,9 +1,10 @@
-package utilities;
+package src.utilities;
 
 import java.awt.Font;
 import java.awt.FontFormatException;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Random;
 
 /**
@@ -18,13 +19,14 @@ public class Utility {
     public static final int MSEC_CONST = 1000;
     /**
      * Allows to load a font from file
-     * @param fontPath The path of the font to load
+     * @param inputStream The path of the font to load
      * @return The font object
      */
-    public static Font fontLoader(String fontPath) {
+    public static Font fontLoader(InputStream inputStream) {
         Font font = null;
         try {
-            font = Font.createFont(Font.TRUETYPE_FONT, new File(fontPath));
+        
+            font = Font.createFont(Font.TRUETYPE_FONT,inputStream);
             font = font.deriveFont(Font.PLAIN,50);
 
         } catch (IOException|FontFormatException e) {

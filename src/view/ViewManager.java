@@ -1,4 +1,4 @@
-package view;
+package src.view;
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -14,8 +14,8 @@ import javax.swing.JTable;
 import javax.swing.UIManager;
 import javax.swing.table.TableColumn;
 
-import controller.GameController;
-import model.GameConstant;
+import src.controller.GameController;
+import src.model.GameConstant;
 /**
  * 
  * @author Jacopo Corina

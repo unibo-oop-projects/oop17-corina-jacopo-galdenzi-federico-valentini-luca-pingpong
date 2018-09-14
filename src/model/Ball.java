@@ -1,8 +1,9 @@
-package model;
+package src.model;
 
 import java.awt.Rectangle;
 import java.util.List;
-import utilities.Direction;
+
+import src.utilities.Direction;
 
 public interface Ball {
     

@@ -1,4 +1,4 @@
-package utilities;
+package src.utilities;
 
 /**
  * Represents the state of the sound.

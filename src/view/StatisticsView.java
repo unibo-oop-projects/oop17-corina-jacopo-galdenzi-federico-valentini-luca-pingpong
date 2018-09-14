@@ -1,5 +1,5 @@
 
-package view;
+package src.view;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -8,8 +8,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import model.Score;
-import resources.ResourcesManagement;
+
+import src.model.Score;
+import src.resources.ResourcesManagement;
 /**
  * 
  * @author Jacopo Corina

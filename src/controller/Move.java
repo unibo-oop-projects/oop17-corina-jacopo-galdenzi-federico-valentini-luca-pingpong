@@ -1,12 +1,12 @@
-package controller;
+package src.controller;
 
 import java.awt.Point;
 import java.util.Optional;
 
-import model.GameConstant;
-import model.Racket;
-import utilities.Direction;
-import view.View;
+import src.model.GameConstant;
+import src.model.Racket;
+import src.utilities.Direction;
+import src.view.View;
 /**
  * 
  * @author Luca Valentini

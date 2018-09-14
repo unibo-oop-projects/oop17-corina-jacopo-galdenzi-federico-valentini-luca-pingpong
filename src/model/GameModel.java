@@ -1,16 +1,16 @@
-package model;
+package src.model;
 
 import java.util.Optional;
 
-import memento.MementoPanelChange;
-import observerpattern.ExpiringMatchTimerObserver;
-import observerpattern.TimerObserver;
-import utilities.Utility;
+import src.memento.MementoPanelChange;
+import src.observerpattern.ExpiringMatchTimerObserver;
+import src.observerpattern.TimerObserver;
+import src.utilities.Utility;
 
 
 public class GameModel {
     private MementoPanelChange memento;
-    private model.Timer timer;
+    private src.model.Timer timer;
     private int timerValue;
     private Score score;
     private Optional<TimerObserver> obs;

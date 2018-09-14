@@ -1,4 +1,4 @@
-package model;
+package src.model;
 
 import java.awt.Point;
 import java.util.Optional;

@@ -1,6 +1,14 @@
-package resources;
+package src.resources;
+import java.io.BufferedInputStream;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.List;
-import model.Score;
+
+import src.model.Score;
 /**
  * 
  * @author Jacopo Corina
@@ -19,14 +27,10 @@ public class ResourcesManagement {
     private final static String RACKET_HIT_SOUND = "racketHit.wav";
     private final static String BORDER_HIT_SOUND = "borderHit.wav";
     private final static String BONUS_HIT_SOUND = "bonusHit.wav";
-    private final static String RESOURCES_DIRECTORY = "resources";
-    private final static String MAIN_DIRECTORY = System.getProperty("user.dir");
-    private final static String FILE_SEPARATOR = System.getProperty("file.separator");
+    private final static String FILE_SEPARATOR = "/";
+    private final static String HOME_DIRECTORY = System.getProperty("user.home");
     private final static String MATCH_SCORES = "matchScores.obj";
-    /**
-     * 
-     * @return The path of the resource directory
-     */
+   
     public static void switchSound() {
         if(soundOn == false) {
             soundOn = true;
@@ -35,90 +39,108 @@ public class ResourcesManagement {
             soundOn = false; 
         }
     }
-    private static String getResourceDirectoryPath() {
-        return MAIN_DIRECTORY+
-                FILE_SEPARATOR+
-                RESOURCES_DIRECTORY+
-                FILE_SEPARATOR;
+    private static InputStream buildResourceStream(String str) {
+      
+        InputStream s = ResourcesManagement.class.getClassLoader().getResourceAsStream("resources"+FILE_SEPARATOR+str);
+      //  System.out.println(ResourcesManagement.class.getResource(FILE_SEPARATOR+"resources"+FILE_SEPARATOR+str).getPath());
+        return s;
     }
     /**
      * 
      * @return The path of the choosen font
      */
-    public static String getCustomFontPath() {
-        return getResourceDirectoryPath()+
-                CUSTOM_FONT;
+    public static InputStream getCustomFontStream() {
+        return buildResourceStream(CUSTOM_FONT);
+                
     }
     /**
      * 
      * @return The path of the button click sound
      */
-    public static String getMenuButtonSoundPath() {
-        return getResourceDirectoryPath()+
-                MENU_BUTTONS_SOUND;
+    public static InputStream getMenuButtonSoundStream() {
+        return buildResourceStream(MENU_BUTTONS_SOUND);
+                
     }
     /**
      * 
      * @return The path of the racket hit sound
      */
-    public static String getRacketHitSoundPath() {
-        return getResourceDirectoryPath()+
-                RACKET_HIT_SOUND;
+    public static InputStream getRacketHitSoundStream() {
+        return buildResourceStream(RACKET_HIT_SOUND);
+                
     }
     /**
      * 
      * @return The path of the border hit sound
      */
-    public static String getBorderHitSoundPath() {
-        return getResourceDirectoryPath()+
-                BORDER_HIT_SOUND;
+    public static InputStream getBorderHitSoundStream() {
+        return buildResourceStream(BORDER_HIT_SOUND);
+               
     }
     /**
      * 
      * @return The path of the border hit sound
      */
-    public static String getBonusHitSoundPath() {
-        return getResourceDirectoryPath()+
-                BONUS_HIT_SOUND;
+    public static InputStream getBonusHitSoundStream() {
+        return buildResourceStream(BONUS_HIT_SOUND);
+             
     }
     /**
      * 
      * @return The path of the player gol sound
      */
-    public static String getPlayerGoalSoundPath() {
-        return getResourceDirectoryPath()+
-                PLAYER_GOAL_SOUND;
+    public static InputStream getPlayerGoalSoundStream() {
+        return buildResourceStream(PLAYER_GOAL_SOUND);
+               
     }
     /**
      * 
      * @return The path of the score history file
      */
-    public static String getScoreHistoryPath() {
-        return getResourceDirectoryPath()+
-                MATCH_SCORES;
+    public static InputStream getScoreHistoryInputStream() { 
+        try {
+            return new FileInputStream(HOME_DIRECTORY+FILE_SEPARATOR+MATCH_SCORES);
+        } catch (FileNotFoundException e) {
+            return null;
+        }
+        
+     //   return buildResourceStream(MATCH_SCORES);
+               
+    }
+    public static OutputStream getScoreHistoryOutputStream() { 
+        try {
+            return new FileOutputStream(HOME_DIRECTORY+FILE_SEPARATOR+MATCH_SCORES);
+        } catch (FileNotFoundException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+            return null;
+        }
+        
+     //   return buildResourceStream(MATCH_SCORES);
+               
     }
     /**
      * 
      * @param obj The object which has to be saved
      */
     public static void saveScore(Score obj) {
-        new Serializer().saveScore(obj, getScoreHistoryPath());
+        new Serializer().saveScore(obj, getScoreHistoryInputStream());
     }
     /**
      * 
      * @return The scores saved previously
      */
     public static List<Score> getScoreHistory(){
-        return new Serializer().getScoreHistory(getScoreHistoryPath());
+        return new Serializer().getScoreHistory(getScoreHistoryInputStream());
     }
 
     /**
      * 				
      * @param path The path of the file to be played
      */
-    public static void playSound(String path){
+    public static void playSound(InputStream stream){
         if(soundOn) {
-            new SoundPlayer(SoundPlayer.loadSound(path));
+            new SoundPlayer(SoundPlayer.loadSound(stream));
         }
     }
 }

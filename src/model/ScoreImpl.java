@@ -1,4 +1,4 @@
-package model;
+package src.model;
 /**
  * This class allows to manage a match status
  * @author Jacopo Corina

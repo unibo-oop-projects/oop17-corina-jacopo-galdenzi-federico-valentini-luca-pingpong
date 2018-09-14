@@ -1,4 +1,4 @@
-package observerpattern;
+package src.observerpattern;
 /**
  * 
  * @author Jacopo Corina

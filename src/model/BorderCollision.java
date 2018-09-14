@@ -1,10 +1,10 @@
-package model;
+package src.model;
 
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.util.Optional;
 
-import utilities.Direction;
+import src.utilities.Direction;
 
 public class BorderCollision implements Collision {
     private Ball ball;

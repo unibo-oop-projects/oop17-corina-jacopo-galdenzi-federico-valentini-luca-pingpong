@@ -1,10 +1,10 @@
-package view;
+package src.view;
 
 import java.awt.Point;
 import java.awt.geom.Ellipse2D;
 
-import model.BonusType;
-import model.GameConstant;
+import src.model.BonusType;
+import src.model.GameConstant;
 public class BonusView {
     private Ellipse2D bonus;
     private BonusType type;

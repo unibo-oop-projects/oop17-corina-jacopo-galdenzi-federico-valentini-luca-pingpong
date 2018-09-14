@@ -1,4 +1,4 @@
-package controller;
+package src.controller;
 
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -8,22 +8,23 @@ import java.awt.event.ItemEvent;
 import java.awt.event.KeyEvent;
 import java.util.Optional;
 import javax.swing.JButton;
-import model.Ball;
-import model.BallImpl;
-import model.Boundary;
-import model.GameConstant;
-import model.GameModel;
-import model.MatchTimer;
-import model.OptionsValues;
-import model.Racket;
-import model.RacketImpl;
-import observerpattern.ExpiringMatchTimerObserver;
-import observerpattern.ScoreUpdateObserver;
-import observerpattern.TimerObserver;
-import utilities.Utility;
-import view.OptionsView.COLORSTRINGS;
-import view.View;
-import resources.ResourcesManagement;
+
+import src.model.Ball;
+import src.model.BallImpl;
+import src.model.Boundary;
+import src.model.GameConstant;
+import src.model.GameModel;
+import src.model.MatchTimer;
+import src.model.OptionsValues;
+import src.model.Racket;
+import src.model.RacketImpl;
+import src.observerpattern.ExpiringMatchTimerObserver;
+import src.observerpattern.ScoreUpdateObserver;
+import src.observerpattern.TimerObserver;
+import src.resources.ResourcesManagement;
+import src.utilities.Utility;
+import src.view.View;
+import src.view.OptionsView.COLORSTRINGS;
 /**
  * This class represents the game controller.
  * @author Jacopo Corina
@@ -58,7 +59,7 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
         this.event = new MyKeyEvent(this);
         this.theView.getMatchZone().addMovePlayerListener(event);
         theView.getStartView().addPlayButtonListener(e -> {
-            ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+            ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundStream());
             this.boundary = new Boundary(new Dimension(theView.getMatchZone().getWidth(), theView.getMatchZone().getHeight()));
             this.player1 = new RacketImpl(GameConstant.RACKET_ONE_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT, this.boundary);
             this.player2 = new RacketImpl(GameConstant.RACKET_TWO_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT, this.boundary);
@@ -94,14 +95,14 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
             }
         });
         theView.getStartView().addStatisticsButtonListener(e -> {
-            ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+            ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundStream());
             theView.getStatisticsView().setColumnsName();
             theView.getStatisticsView().fillTableModel();
             theView.getStatisticsView().applyFilling();
             goToPanel(theView.getStartView().getName(), theView.getStatisticsView().getName());
         });
         theView.getStartView().addOptionsButtonListener(e -> {
-            ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+            ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundStream());
             goToPanel(theView.getStartView().getName(), theView.getOptionsView().getName());
         });
         theView.getOptionsView().addColorChangeListener(e -> {
@@ -163,7 +164,7 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
                     theView.getStatisticsView().removeTable();
                 }
                 //System.out.println("il precedente e' :"+s);
-                ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+                ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundStream());
                 this.goToPanel(s);
             });
             theView.getMenuBar().setVisible(true);
@@ -215,11 +216,11 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
     private final class PauseManager {
         private PauseManager() {
             theView.getPauseView().addQuitButtonListener(e -> {
-                ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+                ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundStream());
                 quit();
             });
             theView.getPauseView().addResumeButtonListener(e -> {
-                ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundPath());
+                ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundStream());
                 resume();
             });
         }

@@ -1,12 +1,14 @@
-package model;
+package src.model;
 
 import java.awt.Dimension;
 import java.awt.Point;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+
+import src.utilities.Direction;
+import src.utilities.Utility;
+
 import java.util.List;
-import utilities.Direction;
-import utilities.Utility;
 /**
  * The Class BallProprierties.
  * This class rappresents the ball's proprierties such as:

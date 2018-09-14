@@ -1,4 +1,4 @@
-package view;
+package src.view;
 
 import java.awt.Color;
 import java.awt.Graphics;
@@ -13,11 +13,12 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-import model.Bonus;
-import model.BonusType;
-import model.GameConstant;
-import model.OptionsValues;
-import observerpattern.GraphicBonusShowObserver;
+
+import src.model.Bonus;
+import src.model.BonusType;
+import src.model.GameConstant;
+import src.model.OptionsValues;
+import src.observerpattern.GraphicBonusShowObserver;
 public class MatchZone extends JPanel implements GraphicBonusShowObserver{
 
     /**

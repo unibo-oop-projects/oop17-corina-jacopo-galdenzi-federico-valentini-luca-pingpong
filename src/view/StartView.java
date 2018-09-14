@@ -1,13 +1,14 @@
-package view;
+package src.view;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionListener;
 import java.util.Optional;
 import javax.swing.JButton;
 import javax.swing.JPanel;
-import resources.ResourcesManagement;
-import utilities.Utility;
-import view.template.RoundedCornerButton;
+
+import src.resources.ResourcesManagement;
+import src.utilities.Utility;
+import src.view.template.RoundedCornerButton;
 /**
  * 
  * @author Jacopo Corina
@@ -26,7 +27,7 @@ public class StartView extends JPanel{
     private JButton creditsButton;
     private JButton optionsButton;
     public  StartView() {
-        Optional<Font> appFont = Optional.ofNullable(Utility.fontLoader(ResourcesManagement.getCustomFontPath()));
+        Optional<Font> appFont = Optional.ofNullable(Utility.fontLoader(ResourcesManagement.getCustomFontStream()));
         this.setLayout(new GridLayout(4,1,0,50));
         playButton =  new RoundedCornerButton("Start the match");
         statisticsButton = new RoundedCornerButton("Scores");
