@@ -108,7 +108,10 @@ public class BallProprierty {
     public Boundary getBoundaryWindow() {
         return this.boundaries;
     }
-    private void randomizeDirection() {
+    /**
+     * This method randomize the direction of the ball when someone has score or at game's start.
+     */
+    public void randomizeDirection() {
         if (Utility.getRandomNumberInRange(1, 10) % 2 == 0) {
             this.directionXBall = Direction.LEFT;
         } else {

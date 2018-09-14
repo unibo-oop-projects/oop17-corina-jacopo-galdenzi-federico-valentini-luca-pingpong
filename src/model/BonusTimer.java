@@ -2,33 +2,45 @@ package src.model;
 
 import src.observerpattern.ExpiringBonusTimerObserver;
 import src.observerpattern.ObservableExpiringBonusTimer;
-
-public class BonusTimer extends Timer implements ObservableExpiringBonusTimer{
+/**
+ * 
+ * @author Federico Galdenzi
+ * This class represent the timer of the bonus.
+ * This class encapsulates the BonusStrategy and ExpiringBonusTimerObserver.
+ * every interval the timer execute the bonusStrategy handleBehaviour method.
+ * when the timer will finish, it will call the resetBonus method. 
+ */
+public class BonusTimer extends Timer implements ObservableExpiringBonusTimer {
     private BonusStrategy bonusStrategy;
     private ExpiringBonusTimerObserver obs;
-    
-    public BonusTimer (BonusStrategy bs,int interval,int seconds,ExpiringBonusTimerObserver obs)
-    {
+    /**
+     * This is the Constructor of BonusTimer.
+     * @param bs the bonus strategy,
+     * @param interval the interval of timer.
+     * @param seconds the duration of timer.
+     * @param obs the observer.
+     */
+    public BonusTimer(final BonusStrategy bs, final int interval, final int seconds, final ExpiringBonusTimerObserver obs) {
         super(interval, seconds);
         this.bonusStrategy = bs;
         this.setExpiringBonusObserver(obs);
     }
     @Override
-    protected void onTick() {
+    protected final void onTick() {
         this.bonusStrategy.handleBehaviour();
     }
 
     @Override
-    protected void onFinish() {
+    protected final void onFinish() {
         this.bonusStrategy.resetBonus();
         notifyExpiringBonusObserver();
     }
     @Override
-    public void setExpiringBonusObserver(ExpiringBonusTimerObserver obs) {
+    public final void setExpiringBonusObserver(final ExpiringBonusTimerObserver obs) {
         this.obs = obs;
     }
     @Override
-    public void notifyExpiringBonusObserver() {
+    public final void notifyExpiringBonusObserver() {
         obs.executeOnBonusExpiration(this.bonusStrategy);
     }
 
