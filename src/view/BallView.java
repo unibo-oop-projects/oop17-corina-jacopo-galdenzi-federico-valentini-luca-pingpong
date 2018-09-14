@@ -13,24 +13,29 @@ public class BallView {
 
     /**
      * 
-     * @param matchZone the match zone graphics.
+     * @param matchZone
+     *            the match zone graphics.
      */
     public BallView(final MatchZone matchZone) {
         this.ball = new Ellipse2D.Double();
         this.game = matchZone;
     }
+
     /**
      * 
-     * @param ballX ball x position
-     * @param ballY ball y position
-     * @param diameter the ball diameter
+     * @param ballX
+     *            ball x position
+     * @param ballY
+     *            ball y position
+     * @param diameter
+     *            the ball diameter
      */
     public final void drawBall(final int ballX, final int ballY, final int diameter) {
         this.ball.setFrame(ballX, ballY, diameter, diameter);
         game.moveBall();
 
-
     }
+
     /**
      * 
      * @return the graphics instance of the ball
@@ -39,4 +44,3 @@ public class BallView {
         return this.ball;
     }
 }
-

@@ -16,20 +16,31 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.colorchooser.AbstractColorChooserPanel;
 import javax.swing.event.ChangeListener;
+
 /**
  * 
  * @author Jacopo Corina
  *
  */
 
-public class OptionsView extends JPanel{
+public class OptionsView extends JPanel {
     /**
      * 
      */
     private static final long serialVersionUID = -851835198039769913L;
-    public enum COLORSTRINGS{
-        Player1Color,Player2Color,BallColor,BackgroundColor;
+
+    /**
+     * 
+     * @author Jacopo Corina
+     *
+     */
+    public enum COLORSTRINGS {
+        /**
+         * .
+         */
+        Player1Color, Player2Color, BallColor, BackgroundColor;
     }
+
     private myJColorChooser chooser;
     private JComboBox<String> cboxColor;
     private JCheckBox soundSwitch;
@@ -37,6 +48,10 @@ public class OptionsView extends JPanel{
     private JSpinner timerValue;
     private JRadioButton maxScoreSwitch;
     private JSpinner maxScoreValue;
+
+    /**
+     * this is the constructor method of OptionsView class.
+     */
     public OptionsView() {
         JPanel graphicsGroup = new JPanel(new GridLayout(1, 2));
         JPanel secondGroup = new JPanel(new GridLayout(1, 2));
@@ -65,7 +80,7 @@ public class OptionsView extends JPanel{
         timerSwitch = new JRadioButton("Timer", true);
         timerValue = new JSpinner(new SpinnerNumberModel(60, 30, 300, 10));
         timerValue.setEditor(new JSpinner.DefaultEditor(timerValue));
-        maxScoreSwitch = new JRadioButton("Maximum score",false);
+        maxScoreSwitch = new JRadioButton("Maximum score", false);
         maxScoreValue = new JSpinner(new SpinnerNumberModel(1, 1, 10, 1));
         maxScoreValue.setEditor(new JSpinner.DefaultEditor(maxScoreValue));
         maxScoreValue.setEnabled(false);
@@ -86,61 +101,87 @@ public class OptionsView extends JPanel{
         this.add(graphicsGroup);
         this.add(secondGroup);
     }
+
+    /**
+     * 
+     * @return timerValue
+     */
     public int getTimerValue() {
-        return (int)timerValue.getValue();
+        return (int) timerValue.getValue();
     }
+
+    /**
+     * 
+     * @return max score value
+     */
     public int getMaxScoreValue() {
-        return (int)maxScoreValue.getValue();
+        return (int) maxScoreValue.getValue();
     }
-    public COLORSTRINGS changingColor() {
-        return COLORSTRINGS.valueOf((String)cboxColor.getSelectedItem());
+
+    public final COLORSTRINGS changingColor() {
+        return COLORSTRINGS.valueOf((String) cboxColor.getSelectedItem());
     }
-    public void addColorChangeListener(ChangeListener l) {
+
+    public final void addColorChangeListener(final ChangeListener l) {
         chooser.getSelectionModel().addChangeListener(l);
     }
-    public void addSoundStateChangeListener(ItemListener l) {
+
+    public final void addSoundStateChangeListener(final ItemListener l) {
         soundSwitch.addItemListener(l);
     }
-    public boolean isSoundEnabled() {
+
+    public final boolean isSoundEnabled() {
         return soundSwitch.isSelected();
     }
-    public void addMaxScoreSwitchChangeListener(ItemListener l) {
+
+    public final void addMaxScoreSwitchChangeListener(final ItemListener l) {
         maxScoreSwitch.addItemListener(l);
     }
-    public void addTimerSwitchChangeListener(ItemListener l) {
+
+    public final void addTimerSwitchChangeListener(final ItemListener l) {
         timerSwitch.addItemListener(l);
     }
-    public void addTimerValueChangeListener(ChangeListener l) {
+
+    public final void addTimerValueChangeListener(final ChangeListener l) {
         timerValue.addChangeListener(l);
     }
-    public void addMaxScoreValueChangeListener(ChangeListener l) {
+
+    public final void addMaxScoreValueChangeListener(final ChangeListener l) {
         maxScoreValue.addChangeListener(l);
     }
-    public void disableTimeSpinner() {
+
+    public final void disableTimeSpinner() {
         this.timerValue.setEnabled(false);
     }
-    public void enableTimeSpinner() {
+
+    public final void enableTimeSpinner() {
         this.timerValue.setEnabled(true);
     }
-    public void disableScoreSpinner() {
+
+    public final void disableScoreSpinner() {
         this.maxScoreValue.setEnabled(false);
     }
-    public void enableScoreSpinner() {
+
+    public final void enableScoreSpinner() {
         this.maxScoreValue.setEnabled(true);
     }
-    public Color getChoosenColor() {
+
+    public final Color getChoosenColor() {
         return chooser.getColor();
     }
-    private class myJColorChooser extends JColorChooser{
+
+    private class myJColorChooser extends JColorChooser {
         /**
          * 
          */
         private static final long serialVersionUID = 4190212162650139908L;
-        public myJColorChooser() {
+
+        myJColorChooser() {
             super();
             this.setPreviewPanel(new JPanel());
 
         }
+
         public void hideOtherTabs() {
             AbstractColorChooserPanel[] oldPanels = this.getChooserPanels();
             for (int i = 0; i < oldPanels.length; i++) {

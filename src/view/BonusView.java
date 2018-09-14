@@ -5,6 +5,7 @@ import java.awt.geom.Ellipse2D;
 
 import src.model.BonusType;
 import src.model.GameConstant;
+
 /**
  * 
  * @author Federico Galdenzi
@@ -13,18 +14,23 @@ import src.model.GameConstant;
 public class BonusView {
     private Ellipse2D bonus;
     private BonusType type;
+
     /**
      * 
-     * @param p the position of the graphic bonus
+     * @param p
+     *            the position of the graphic bonus
      */
     public BonusView(final Point p) {
         this.bonus = new Ellipse2D.Double();
         this.drawBonus(p.x, p.y, GameConstant.BONUS_DIAMETER);
     }
+
     /**
      * 
-     * @param p the position of the graphic bonus
-     * @param bt the type of the bonus
+     * @param p
+     *            the position of the graphic bonus
+     * @param bt
+     *            the type of the bonus
      */
     public BonusView(final Point p, final BonusType bt) {
         this.bonus = new Ellipse2D.Double();
@@ -35,6 +41,7 @@ public class BonusView {
     private void drawBonus(final int bonusX, final int bonusY, final int radius) {
         this.bonus.setFrame(bonusX, bonusY, radius, radius);
     }
+
     /**
      * 
      * @return the bonus graphic instance
@@ -42,6 +49,7 @@ public class BonusView {
     public final Ellipse2D getInstance() {
         return this.bonus;
     }
+
     @Override
     public final int hashCode() {
         final int prime = 31;
@@ -49,6 +57,7 @@ public class BonusView {
         result = prime * result + ((bonus == null) ? 0 : bonus.hashCode());
         return result;
     }
+
     @Override
     public final boolean equals(final Object obj) {
         if (this == obj) {

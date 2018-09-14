@@ -1,3 +1,6 @@
+/*
+ * 
+ */
 package src.model;
 
 import java.util.Optional;
@@ -7,46 +10,64 @@ import src.observerpattern.ObservableExpiringMatchTimer;
 import src.observerpattern.ObservableTimer;
 import src.observerpattern.TimerObserver;
 
-public class MatchTimer extends Timer implements ObservableTimer,ObservableExpiringMatchTimer{
+/**
+ * The Class MatchTimer.
+ *
+ * @author Jacopo Corina.
+ * This class represent the MatchTimer in fact extends the Timer class and manage the time of the match.
+ */
+public class MatchTimer extends Timer implements ObservableTimer, ObservableExpiringMatchTimer {
     private Optional<TimerObserver> observer = Optional.empty();
     private Optional<ExpiringMatchTimerObserver> expiringObserver = Optional.empty();
-    public MatchTimer(long a,long b) {
-        super(a,b);
+    /**
+     * this is the constructor of MatchTimer class.
+     *
+     * @param interval is the interval of timer
+     * @param duration is the duration of timer
+     */
+    public MatchTimer(final long interval, final long duration) {
+        super(interval, duration);
     }
-    public MatchTimer(long a,long b,TimerObserver obs,ExpiringMatchTimerObserver obs2) {
-        super(a,b);
+    /**
+     * Instantiates a new match timer.
+     *
+     * @param interval the interval
+     * @param duration the duration
+     * @param obs the obs
+     * @param obs2 the obs 2
+     */
+    public MatchTimer(final long interval, final long duration, final TimerObserver obs, final ExpiringMatchTimerObserver obs2) {
+        super(interval, duration);
         addTimerObserver(obs);
         addExpiringTimerObserver(obs2);
     }
     @Override
-    protected void onTick() {
+    protected final void onTick() {
         notifyTimerObservers();
     }
-
     @Override
-    protected void onFinish() {
+    protected final void onFinish() {
         notifyExpiringTimerObserver();
     }
     @Override
-    public void addTimerObserver(TimerObserver observer) {
-        if(!this.observer.isPresent()) {
+    public final void addTimerObserver(final TimerObserver observer) {
+        if (!this.observer.isPresent()) {
             this.observer = Optional.of(observer);
         }
     }
-
     @Override
-    public void notifyTimerObservers() {
+    public final void notifyTimerObservers() {
         observer.ifPresent(x -> x.executeOnTimerUpdate(getRemainingTime()));
     }
     @Override
-    public void addExpiringTimerObserver(ExpiringMatchTimerObserver observer) {
-        if(!this.expiringObserver.isPresent()) {
+    public final void addExpiringTimerObserver(final ExpiringMatchTimerObserver observer) {
+        if (!this.expiringObserver.isPresent()) {
             this.expiringObserver = Optional.of(observer);
         }
 
     }
     @Override
-    public void notifyExpiringTimerObserver() {
+    public final void notifyExpiringTimerObserver() {
         expiringObserver.ifPresent(x -> x.executeOnTimerExpiration()); 
     }
 

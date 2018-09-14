@@ -17,8 +17,11 @@ public class MessageBoxGameMode extends JPanel {
     private JRadioButton radio2;
     private ButtonGroup group;
 
+    /**
+     * this is the constructor method of MessageBoxGameMode class.
+     */
     public MessageBoxGameMode() {
-        radio1 = new JRadioButton("Player vs Player",true);
+        radio1 = new JRadioButton("Player vs Player", true);
         radio2 = new JRadioButton("Player vs COM");
         group = new ButtonGroup();
         group.add(radio1);
@@ -26,15 +29,20 @@ public class MessageBoxGameMode extends JPanel {
         this.add(radio1);
         this.add(radio2);
     }
+
     @Override
-    public Dimension getPreferredSize() {
+    public final Dimension getPreferredSize() {
         return new Dimension(GameConstant.JOPTIONPANE_WIDTH, GameConstant.JOPTIONPANE_HEIGHT);
     }
-    public int getSelected() {
-        if(radio1.isSelected()) {
+
+    /**
+     * 
+     * @return 0 if radio1 is selected, 1 otherwise
+     */
+    public final int getSelected() {
+        if (radio1.isSelected()) {
             return 0;
-        }
-        else {
+        } else {
             return 1;
         }
     }
