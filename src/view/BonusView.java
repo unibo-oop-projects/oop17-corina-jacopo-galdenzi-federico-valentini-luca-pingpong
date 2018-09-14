@@ -5,37 +5,61 @@ import java.awt.geom.Ellipse2D;
 
 import src.model.BonusType;
 import src.model.GameConstant;
+
+/**
+ * 
+ * @author Federico Galdenzi
+ *
+ */
 public class BonusView {
     private Ellipse2D bonus;
     private BonusType type;
-    
-    public BonusView(Point p) {
+
+    /**
+     * 
+     * @param p
+     *            the position of the graphic bonus
+     */
+    public BonusView(final Point p) {
         this.bonus = new Ellipse2D.Double();
         this.drawBonus(p.x, p.y, GameConstant.BONUS_DIAMETER);
     }
-    
-    public BonusView(Point p, BonusType bt) {
+
+    /**
+     * 
+     * @param p
+     *            the position of the graphic bonus
+     * @param bt
+     *            the type of the bonus
+     */
+    public BonusView(final Point p, final BonusType bt) {
         this.bonus = new Ellipse2D.Double();
         this.type = bt;
         this.drawBonus(p.x, p.y, GameConstant.BONUS_DIAMETER);
     }
 
-    private void drawBonus(int bonusX, int bonusY, int radius) {
+    private void drawBonus(final int bonusX, final int bonusY, final int radius) {
         this.bonus.setFrame(bonusX, bonusY, radius, radius);
     }
 
-    public Ellipse2D getInstance() {
+    /**
+     * 
+     * @return the bonus graphic instance
+     */
+    public final Ellipse2D getInstance() {
         return this.bonus;
     }
+
     @Override
-    public int hashCode() {
+    public final int hashCode() {
         final int prime = 31;
         int result = 1;
         result = prime * result + ((bonus == null) ? 0 : bonus.hashCode());
         return result;
     }
+
     @Override
-    public boolean equals(Object obj) {
+    public final boolean equals(final Object obj) {
         if (this == obj) {
             return true;
         }
@@ -53,16 +77,11 @@ public class BonusView {
         } else if (!bonus.equals(other.bonus)) {
             return false;
         }
-        /* else {
-           return (((int)this.bonus.getX() == (int)other.getInstance().getX())
-                  && ((int)this.bonus.getY() == (int)other.getInstance().getY()));      
-        }*/
-
         return true;
     }
 
     /**
-     * @return the type
+     * @return the type of the bonus
      */
     public BonusType getType() {
         return this.type;

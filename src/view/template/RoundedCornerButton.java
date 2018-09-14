@@ -1,8 +1,18 @@
 package src.view.template;
-import java.awt.*;
+
+import java.awt.Color;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.Shape;
 import java.awt.geom.RoundRectangle2D;
-import java.util.*;
-import javax.swing.*;
+import java.util.Optional;
+
+import javax.swing.Action;
+import javax.swing.Icon;
+import javax.swing.JButton;
+
 
 public class RoundedCornerButton extends JButton {
     /**
@@ -21,17 +31,17 @@ public class RoundedCornerButton extends JButton {
     protected RoundedCornerButton() {
         super();
     }
-    protected RoundedCornerButton(Icon icon) {
+    protected RoundedCornerButton(final Icon icon) {
         super(icon);
     }
-    public RoundedCornerButton(String text) {
+    public RoundedCornerButton(final String text) {
         super(text);
     }
-    protected RoundedCornerButton(Action a) {
+    protected RoundedCornerButton(final Action a) {
         super(a);
         //setAction(a);
     }
-    protected RoundedCornerButton(String text, Icon icon) {
+    protected RoundedCornerButton(final String text, final Icon icon) {
         super(text, icon);
         //setModel(new DefaultButtonModel());
         //init(text, icon);
@@ -39,14 +49,19 @@ public class RoundedCornerButton extends JButton {
         //setBackground(new Color(250, 250, 250));
         //initShape();
     }
-    @Override public void updateUI() {
+    @Override
+    public final void updateUI() {
         super.updateUI();
         setContentAreaFilled(false);
         setFocusPainted(false);
         setBackground(new Color(250, 250, 250));
         initShape();
     }
-    protected void initShape() {
+
+    /**
+     * Bounds creation.
+     */
+    protected final void initShape() {
         if (!getBounds().equals(base)) {
             base = getBounds();
             shape = new RoundRectangle2D.Double(0, 0, getWidth() - 1, getHeight() - 1, ARC_WIDTH, ARC_HEIGHT);
@@ -56,14 +71,15 @@ public class RoundedCornerButton extends JButton {
                     ARC_WIDTH, ARC_HEIGHT);
         }
     }
-    private void paintFocusAndRollover(Graphics2D g2, Color color) {
+    private void paintFocusAndRollover(final Graphics2D g2, final Color color) {
         g2.setPaint(new GradientPaint(0, 0, color, getWidth() - 1, getHeight() - 1, color.brighter(), true));
         g2.fill(shape);
         g2.setPaint(getBackground());
         g2.fill(border);
     }
 
-    @Override protected void paintComponent(Graphics g) {
+    @Override
+    protected final void paintComponent(final Graphics g) {
         initShape();
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -81,7 +97,8 @@ public class RoundedCornerButton extends JButton {
         g2.dispose();
         super.paintComponent(g);
     }
-    @Override protected void paintBorder(Graphics g) {
+    @Override
+    protected final void paintBorder(final Graphics g) {
         initShape();
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -89,7 +106,8 @@ public class RoundedCornerButton extends JButton {
         g2.draw(shape);
         g2.dispose();
     }
-    @Override public boolean contains(int x, int y) {
+    @Override
+    public final boolean contains(final int x, final int y) {
         initShape();
         //return shape != null && shape.contains(x, y);
         //return Optional.ofNullable(shape).filter(s -> s.contains(x, y)).isPresent();

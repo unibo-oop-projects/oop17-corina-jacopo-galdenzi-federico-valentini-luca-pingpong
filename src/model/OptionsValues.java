@@ -1,7 +1,6 @@
 package src.model;
 
 import java.awt.Color;
-
 /**
  * This class contains informations about the game personalization.
  *

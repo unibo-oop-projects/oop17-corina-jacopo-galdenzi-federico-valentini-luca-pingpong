@@ -2,8 +2,9 @@ package src.model;
 
 import java.awt.Toolkit;
 
-/**.
- * This class contains constants about the game
+/**
+ * . This class contains constants about the game
+ * 
  * @author Jacopo Corina, Luca Valentini, Federico Galdenzi.
  *
  */
@@ -11,32 +12,45 @@ public final class GameConstant {
     /**
      * private instantiates a new game constant.
      */
-    private GameConstant() { }
+    private GameConstant() {
+    }
+
     /** The Constant WIDTH. */
     private static final int WIDTH = 1366;
     /** The Constant HEIGHT. */
     private static final int HEIGHT = 768;
+
+    /**
+     * Game Loop Sleep Time.
+     */
+    public static final int GAME_LOOP_SLEEP_TIME = 20;
+
     /** The Constant CONSTANT_OF_PROPORTION_X. */
-    public static final double CONSTANT_OF_PROPORTION_X = (Toolkit.getDefaultToolkit().getScreenSize().getWidth() / WIDTH);
+    public static final double CONSTANT_OF_PROPORTION_X = (Toolkit.getDefaultToolkit().getScreenSize().getWidth()
+            / WIDTH);
 
     /** The Constant CONSTANT_OF_PROPORTION_Y. */
-    public static final double CONSTANT_OF_PROPORTION_Y = (Toolkit.getDefaultToolkit().getScreenSize().getHeight() / HEIGHT);
+    public static final double CONSTANT_OF_PROPORTION_Y = (Toolkit.getDefaultToolkit().getScreenSize().getHeight()
+            / HEIGHT);
 
     /** The Constant RACKET_ONE_POSITION_X. */
-    public static final int RACKET_ONE_POSITION_X = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 2) / 100);
+    public static final int RACKET_ONE_POSITION_X = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 2)
+            / 100);
 
     /** The Constant RACKET_TWO_POSITION_X. */
-    public static final int RACKET_TWO_POSITION_X = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 98) / 100);
+    public static final int RACKET_TWO_POSITION_X = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 98)
+            / 100);
 
     /** The Constant RACKET_POSITION_Y. */
-    public static final int RACKET_POSITION_Y = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 30) / 100);
+    public static final int RACKET_POSITION_Y = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 30)
+            / 100);
 
     /** The Constant RACKET_WIDTH. */
     public static final int RACKET_WIDTH = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 100));
 
     /** The Constant RACKET_HEIGHT. */
-    public static final int RACKET_HEIGHT = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 10) / 100);
-
+    public static final int RACKET_HEIGHT = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 10)
+            / 100);
 
     /** The Constant VALUE_NOT_SET. */
     public static final int VALUE_NOT_SET = -1;
@@ -54,10 +68,10 @@ public final class GameConstant {
     public static final int BLINKING_BONUS_TIMER_DURATION = 2;
 
     /** The Constant SIZE_BONUS_TIMER_INTERVAL. */
-    public static final double SIZE_BONUS_TIMER_INTERVAL = 0.2; 
+    public static final double SIZE_BONUS_TIMER_INTERVAL = 0.2;
 
     /** The Constant SIZE_BONUS_TIMER_DURATION. */
-    public static final int SIZE_BONUS_TIMER_DURATION = 10; 
+    public static final int SIZE_BONUS_TIMER_DURATION = 10;
 
     /** The Constant MAX_TIME_BONUS_GENERATION. */
     public static final int MAX_TIME_BONUS_GENERATION = 15;
@@ -114,9 +128,10 @@ public final class GameConstant {
     public static final int WAITING_TIME_IA_HARD = GameConstant.WAITING_TIME_PLAYER / 2;
 
     /** The Constant JOPTIONPANE_WIDTH. */
-    public static final int JOPTIONPANE_WIDTH = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 20) / 100);
+    public static final int JOPTIONPANE_WIDTH = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 20)
+            / 100);
 
     /** The Constant JOPTIONPANE_HEIGHT. */
-    public static final int JOPTIONPANE_HEIGHT = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 5) / 100);
+    public static final int JOPTIONPANE_HEIGHT = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 5)
+            / 100);
 }
-
