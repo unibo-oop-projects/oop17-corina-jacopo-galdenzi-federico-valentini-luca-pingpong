@@ -11,49 +11,49 @@ import javax.swing.JPanel;
 public interface View {
     /**
      * 
-     * @return
+     * @return the main pane of the frame
      */
     JPanel getMainPane();
 
     /**
      * 
-     * @return
+     * @return the menu bar in the frame
      */
     JMenuBar getMenuBar();
 
     /**
      * 
-     * @return
+     * @return the start view
      */
     StartView getStartView();
 
     /**
      * 
-     * @return
+     * @return the game view
      */
     GameView getGameView();
 
     /**
      * 
-     * @return
+     * @return the match zone
      */
     MatchZone getMatchZone();
 
     /**
      * 
-     * @return
+     * @return the statistics view
      */
     StatisticsView getStatisticsView();
 
     /**
      * 
-     * @return
+     * @return the pause view
      */
     PauseView getPauseView();
 
     /**
      * 
-     * @return
+     * @return the options view
      */
     OptionsView getOptionsView();
 }

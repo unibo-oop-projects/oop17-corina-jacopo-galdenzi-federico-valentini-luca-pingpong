@@ -2,7 +2,11 @@ package src.view;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
+/**
+ * 
+ * @author Jacopo Corina
+ *
+ */
 public class ScoreZone extends JPanel {
     private static final long serialVersionUID = 3320235583194051295L;
     private JLabel time = new JLabel("");

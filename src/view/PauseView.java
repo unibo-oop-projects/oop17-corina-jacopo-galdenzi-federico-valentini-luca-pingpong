@@ -37,11 +37,17 @@ public class PauseView extends JPanel {
             quitButton.setFont(x);
         });
     }
-
+    /**
+     * 
+     * @param l an action listener invoked on match resume
+     */
     public final void addResumeButtonListener(final ActionListener l) {
         this.resumeButton.addActionListener(l);
     }
-
+    /**
+     * 
+     * @param l an action listener invoked on match quit
+     */
     public final void addQuitButtonListener(final ActionListener l) {
         this.quitButton.addActionListener(l);
     }

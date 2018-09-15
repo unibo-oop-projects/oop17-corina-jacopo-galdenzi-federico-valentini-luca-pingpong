@@ -6,7 +6,11 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.util.List;
 import java.util.stream.Collectors;
-import javax.swing.*;
+
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.ScrollPaneConstants;
 import javax.swing.table.DefaultTableModel;
 
 import src.model.Score;
@@ -24,12 +28,14 @@ public class StatisticsView extends JPanel {
     private JScrollPane scrollPane;
 
     /**
-     * this is the constructo method of StatisticsView class.
+     * this is the constructor method of StatisticsView class.
      */
     public StatisticsView() {
         this.setLayout(new GridLayout(1, 1));
     }
-
+    /**
+     * Fills a table with the match score history.
+     */
     public void fillTableModel() {
         List<Score> l = ResourcesManagement.getScoreHistory();
         if (l != null) {
@@ -41,6 +47,9 @@ public class StatisticsView extends JPanel {
             });
         }
     }
+    /**
+     * 
+     */
     public void setColumnsName() {
         model = new MyModel();
         model.addColumn(model.getColumnName(0));
@@ -48,7 +57,9 @@ public class StatisticsView extends JPanel {
         model.addColumn(model.getColumnName(2));
         model.addColumn(model.getColumnName(3));
     }
-
+    /**
+     * Creates table graphics with the model previously filled.
+     */
     public void applyFilling() {
         table = new JTable(model);
         final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
@@ -58,7 +69,9 @@ public class StatisticsView extends JPanel {
         scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
         this.add(scrollPane);
     }
-
+    /**
+     * Delete table graphics.
+     */
     public void removeTable() {
         this.remove(scrollPane);
     }

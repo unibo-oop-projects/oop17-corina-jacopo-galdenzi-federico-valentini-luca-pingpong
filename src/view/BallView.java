@@ -13,8 +13,7 @@ public class BallView {
 
     /**
      * 
-     * @param matchZone
-     *            the match zone graphics.
+     * @param matchZone the match zone graphics.
      */
     public BallView(final MatchZone matchZone) {
         this.ball = new Ellipse2D.Double();
@@ -23,12 +22,12 @@ public class BallView {
 
     /**
      * 
-     * @param ballX
-     *            ball x position
-     * @param ballY
-     *            ball y position
-     * @param diameter
-     *            the ball diameter
+     * @param ballX ball x position
+     * 
+     * @param ballY ball y position
+     * 
+     * @param diameter the ball diameter
+     * 
      */
     public final void drawBall(final int ballX, final int ballY, final int diameter) {
         this.ball.setFrame(ballX, ballY, diameter, diameter);

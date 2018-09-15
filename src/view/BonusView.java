@@ -17,8 +17,7 @@ public class BonusView {
 
     /**
      * 
-     * @param p
-     *            the position of the graphic bonus
+     * @param p the position of the graphic bonus
      */
     public BonusView(final Point p) {
         this.bonus = new Ellipse2D.Double();
@@ -27,10 +26,9 @@ public class BonusView {
 
     /**
      * 
-     * @param p
-     *            the position of the graphic bonus
-     * @param bt
-     *            the type of the bonus
+     * @param p the position of the graphic bonus
+     * @param bt the type of the bonus
+     * 
      */
     public BonusView(final Point p, final BonusType bt) {
         this.bonus = new Ellipse2D.Double();

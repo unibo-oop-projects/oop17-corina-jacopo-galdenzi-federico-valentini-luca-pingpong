@@ -41,13 +41,12 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
 
     /**
      * 
-     * @param score
-     *            the label indicating the actual match score
-     * @param time
-     *            the label indicating the remaining match time
-     * @param bonusDescription
-     *            the label indicating a bonus description (when happens a collision
-     *            with a bonus)
+     * @param score the label indicating the actual match score
+     * 
+     * @param time the label indicating the remaining match time
+     * 
+     * @param bonusDescription the label indicating a bonus description (when happens a collision with a bonus)
+     * 
      */
     public MatchZone(final JLabel score, final JLabel time, final JLabel bonusDescription) {
         this.score = score;
@@ -88,16 +87,15 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
             }
             g2.fill(e.getInstance());
         });
-        setBackground(opt.getBackgroundColor());
         g2.setColor(opt.getRacket1Color());
         g2.fill(racket1);
         g2.setColor(opt.getRacket2Color());
         g2.fill(racket2);
-
         g2.setColor(opt.getBallColor());
         if (isBallVisible) {
             g2.fill(this.ball.getInstance());
         }
+        setBackground(opt.getBackgroundColor());
 
         if (opt.getMaxScore() == GameConstant.VALUE_NOT_SET) {
             time.setVisible(true);
@@ -118,8 +116,8 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
     /**
      * add a player listener that allows to move the player.
      * 
-     * @param l
-     *            is a keyListener
+     * @param l is a keyListener
+     * 
      */
     public final void addMovePlayerListener(final KeyListener l) {
         this.addKeyListener(l);
@@ -128,10 +126,10 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
     /**
      * set location of the rectangle around the screen.
      * 
-     * @param p
-     *            is a point where the racket will be
-     * @param pl
-     *            indicates which racket will move
+     * @param p is a point where the racket will be
+     * 
+     * @param pl indicates which racket will move
+     * 
      */
     public final void movePlayer(final Point p, final int pl) {
         if (pl == 1) {
@@ -151,42 +149,62 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
     public final Rectangle getRacket1() {
         return racket1;
     }
-
+    /**
+     * 
+     * @param n remaining match time
+     */
     public final void showRemainingTime(final int n) {
         SwingUtilities.invokeLater(() -> {
             time.setText(String.valueOf(n));
         });
     }
-
+    /**
+     * 
+     * @param p1 score 1
+     * @param p2 score 2
+     */
     public final void setScore(final int p1, final int p2) {
         score.setText(String.valueOf(p1) + " - " + String.valueOf(p2));
     }
-
+    /**
+     * Refreshes ball position.
+     */
     public final void moveBall() {
         refresh();
         Toolkit.getDefaultToolkit().sync();
 
     }
 
-    public final void refresh() {
+    private void refresh() {
         repaint();
         Toolkit.getDefaultToolkit().sync();
 
     }
-
+    /**
+     * 
+     */
     public final void initializeMatchGraphics() {
         start = true;
         refresh();
     }
-
+    /**
+     * 
+     * @return the ball graphics
+     */
     public final BallView getBall() {
         return this.ball;
     }
-
+    /**
+     * 
+     * @param opt option values to apply
+     */
     public final void setOptionsValues(final OptionsValues opt) {
         this.opt = opt;
     }
-
+    /**
+     * 
+     * @return 0 if the first button is selected,1 for the second, otherwise a negative value
+     */
     public final int showGameModeBox() {
         MessageBoxGameMode myPanel = new MessageBoxGameMode();
         int result = JOptionPane.showConfirmDialog(null, myPanel, "Choose game mode", JOptionPane.OK_CANCEL_OPTION);
@@ -196,7 +214,11 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
             return GameConstant.VALUE_NOT_SET;
         }
     }
-
+    /**
+     * 
+     * @param playerNumber player number
+     * @return the name written, if the box is closed or is not filled, the default player name is returned
+     */
     public final String showPlayerNameBox(final int playerNumber) {
         String name = JOptionPane.showInputDialog("Choose Player " + playerNumber + " name:");
         if (name == null || name.equals("")) {
@@ -212,7 +234,10 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
         return name;
 
     }
-
+    /**
+     * 
+     * @return 0 if the first is selected, 1 for the second, a negative value otherwise
+     */
     public final int showDifficultyBox() {
         MessageBoxAIDifficulty myPanel = new MessageBoxAIDifficulty();
         int result = JOptionPane.showConfirmDialog(null, myPanel, "Choose COM skills", JOptionPane.DEFAULT_OPTION);
@@ -222,7 +247,10 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
             return GameConstant.VALUE_NOT_SET;
         }
     }
-
+    /**
+     * 
+     * @param winner the winner number
+     */
     public final void showWinner(final int winner) {
         String s;
         if (winner == 0) {

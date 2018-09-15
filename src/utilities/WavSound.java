@@ -20,73 +20,77 @@ public class WavSound {
     private SoundState state = SoundState.STATE_STOPPED;
 
     /**
-     * Constructs a new WavSound with a specific AudioFormat and sound data
+     * Constructs a new WavSound with a specific AudioFormat and sound data.
      * 
-     * @param data The data of the WAV file as a byte array.
-     * @param format The format of this WAV file.
+     * @param data
+     *            The data of the WAV file as a byte array.
+     * @param format
+     *            The format of this WAV file.
+     * @param length The length of this WAV file
      */
-    public WavSound(byte[] data, AudioFormat format, int length) {
+    public WavSound(final byte[] data, final AudioFormat format, final int length) {
         this.data = data;
         this.format = format;
         this.length = length;
     }
 
     /**
-     * Returns the data associated with this WavSound
+     * Returns the data associated with this WavSound.
      * 
      * @return The data as a byte array
      */
-    public byte[] getData(){
+    public byte[] getData() {
         return data;
     }
 
     /**
-     * Returns the audio format used by this WavSound
+     * Returns the audio format used by this WavSound.
      * 
      * @return The audio format used
      */
-    public AudioFormat getAudioFormat(){
+    public AudioFormat getAudioFormat() {
         return format;
     }
 
     /**
-     * Returns the current state of the sound
+     * Returns the current state of the sound.
      * 
      * @return The current sound state
      */
-    public SoundState getState(){
+    public SoundState getState() {
         return state;
     }
 
     /**
-     * Sets the state of this sound
+     * Sets the state of this sound.
      * 
-     * @param state The SoundState describing the state
+     * @param state
+     *            The SoundState describing the state
      */
-    public void setState(SoundState state){
+    public void setState(final SoundState state) {
         this.state = state;
     }
 
     /**
-     * Returns true if this sound is playing or looping
+     * Returns true if this sound is playing or looping.
      * 
      * @return True if this sound is playing
      */
-    public boolean isPlaying(){
+    public boolean isPlaying() {
         return (state == SoundState.STATE_PLAYING || state == SoundState.STATE_LOOPING);
     }
 
     /**
-     * Stops the current sound
+     * Stops the current sound.
      */
-    public void stop(){
+    public void stop() {
         state = SoundState.STATE_STOPPED;
     }
 
     /**
-     * Play's the current sound
+     * Play's the current sound.
      */
-    public void play(){
+    public void play() {
         if (loop) {
             state = SoundState.STATE_LOOPING;
         } else {
@@ -95,31 +99,36 @@ public class WavSound {
     }
 
     /**
-     * Destroy's this sound so that it can't be played
+     * Destroy's this sound so that it can't be played.
      */
-    public void destroy(){
+    public void destroy() {
         state = SoundState.STATE_DESTROYED;
     }
 
     /**
-     * Checks if this sound is looping
+     * Checks if this sound is looping.
      * 
      * @return True if looping else false
      */
-    public boolean isLooping(){
+    public boolean isLooping() {
         return loop;
     }
 
     /**
-     * Set's the looping value of this sound
+     * Set's the looping value of this sound.
      * 
      * @param value
+     *            loop state
      */
-    public void setLooping(boolean value){
+    public void setLooping(final boolean value) {
         loop = value;
     }
 
-    public int getLength(){
+    /**
+     * 
+     * @return sound length
+     */
+    public final int getLength() {
         return length;
     }
 

@@ -8,22 +8,22 @@ package src.utilities;
 public enum SoundState {
 
     /**
-     * The current sound is playing
+     * The current sound is playing.
      */
     STATE_PLAYING,
 
     /**
-     * The current sound is stopped
+     * The current sound is stopped.
      */
     STATE_STOPPED,
 
     /**
-     * The current sound is looping
+     * The current sound is looping.
      */
     STATE_LOOPING,
 
     /**
-     * The current sound s destroyed
+     * The current sound s destroyed.
      */
     STATE_DESTROYED
 

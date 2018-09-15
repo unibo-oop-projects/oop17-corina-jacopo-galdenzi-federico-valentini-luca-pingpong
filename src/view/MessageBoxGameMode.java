@@ -7,7 +7,12 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 
 import src.model.GameConstant;
-
+/**
+ * 
+ * @author Jacopo Corina
+ * This class defines a message box on which the user can choose the game mode
+ *
+ */
 public class MessageBoxGameMode extends JPanel {
     /**
      * 

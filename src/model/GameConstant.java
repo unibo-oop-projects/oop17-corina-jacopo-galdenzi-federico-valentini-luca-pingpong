@@ -134,4 +134,23 @@ public final class GameConstant {
     /** The Constant JOPTIONPANE_HEIGHT. */
     public static final int JOPTIONPANE_HEIGHT = (int) ((Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 5)
             / 100);
+    /**
+     * The default match time.
+     */
+    public static final int DEFAULT_MATCH_TIME = 60;
+
+    /**
+     * The minimum match time.
+     */
+    public static final int MINIMUM_MATCH_TIME = 30;
+
+    /**
+     * The maximum match time.
+     */
+    public static final int MAXIMUM_MATCH_TIME = 300;
+
+    /**
+     * The stepsize match time.
+     */
+    public static final int STEPSIZE_MATCH_TIME = 10;
 }

@@ -105,7 +105,7 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
             ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundStream());
             goToPanel(theView.getStartView().getName(), theView.getOptionsView().getName());
         });
-        theView.getOptionsView().addColorChangeListener(e -> {
+        theView.getOptionsView().addColorConfirmListener(e -> {
             optManager.applyColorOptions();
         });
         theView.getOptionsView().addSoundStateChangeListener(e -> {
@@ -255,8 +255,10 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
 
     private class OptionsManager {
         public void applyColorOptions() {
-            COLORSTRINGS s = theView.getOptionsView().changingColor();
+            COLORSTRINGS s = theView.getOptionsView().changingElement();
+            System.out.println("Element combobox selected: " + s.toString());
             Color c = theView.getOptionsView().getChoosenColor();
+            System.out.println("Color selected: " + c.toString());
             if (COLORSTRINGS.BallColor.equals(s)) {
                 options.setBallColor(c);
             } else if (COLORSTRINGS.Player1Color.equals(s)) {
