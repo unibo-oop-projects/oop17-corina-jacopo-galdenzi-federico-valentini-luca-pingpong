@@ -9,9 +9,9 @@ public interface ObservableExpiringMatchTimer {
      * 
      * @param observer the observer which will be notified when the match timer expires
      */
-    void addExpiringTimerObserver(ExpiringMatchTimerObserver observer);
+    void setExpiringMatchTimerObserver(ExpiringMatchTimerObserver observer);
     /**
      *  notifies the observer when the match timer expires.
      */
-    void notifyExpiringTimerObserver();
+    void notifyExpiringMatchTimerObserver();
 }

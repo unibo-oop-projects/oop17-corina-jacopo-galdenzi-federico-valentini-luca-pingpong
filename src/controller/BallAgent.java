@@ -124,7 +124,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate, Observab
                 ResourcesManagement.playSound(ResourcesManagement.getPlayerGoalSoundStream());
                 this.bm.deleteAllAppliedBonus();
                 this.graphicObs.showHitBonusDescription(BonusType.NONE);
-                notifyScoreUpdate(ballModel.getNewPointTo());
+                notifyScoreUpdateObserver(ballModel.getNewPointTo());
                 ballModel.resetHasScore();
                 ballModel.getProprierty().changeXDirection();
                 ballModel.getProprierty().restoreOriginalPosition();
@@ -143,17 +143,17 @@ public class BallAgent extends Thread implements ObservableScoreUpdate, Observab
     }
 
     @Override
-    public final void addObserver(final ScoreUpdateObserver s) {
+    public final void setScoreUpdateObserver(final ScoreUpdateObserver s) {
         this.obs = s;
     }
 
     @Override
-    public final void notifyScoreUpdate(final int playerNumber) {
+    public final void notifyScoreUpdateObserver(final int playerNumber) {
         obs.executeOnScoreUpdate(playerNumber);
     }
 
     @Override
-    public final void addGraphicBonusShowObserver(final GraphicBonusShowObserver obs) {
+    public final void setGraphicBonusShowObserver(final GraphicBonusShowObserver obs) {
         this.graphicObs = obs;
     }
 

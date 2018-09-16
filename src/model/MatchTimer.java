@@ -38,37 +38,37 @@ public class MatchTimer extends Timer implements ObservableTimer, ObservableExpi
      */
     public MatchTimer(final long interval, final long duration, final TimerObserver obs, final ExpiringMatchTimerObserver obs2) {
         super(interval, duration);
-        addTimerObserver(obs);
-        addExpiringTimerObserver(obs2);
+        setTimerObserver(obs);
+        setExpiringMatchTimerObserver(obs2);
     }
     @Override
     protected final void onTick() {
-        notifyTimerObservers();
+        notifyTimerObserver();
     }
     @Override
     protected final void onFinish() {
-        notifyExpiringTimerObserver();
+        notifyExpiringMatchTimerObserver();
     }
     @Override
-    public final void addTimerObserver(final TimerObserver observer) {
+    public final void setTimerObserver(final TimerObserver observer) {
         if (!this.observer.isPresent()) {
             this.observer = Optional.of(observer);
         }
     }
     @Override
-    public final void notifyTimerObservers() {
+    public final void notifyTimerObserver() {
         observer.ifPresent(x -> x.executeOnTimerUpdate(getRemainingTime()));
     }
     @Override
-    public final void addExpiringTimerObserver(final ExpiringMatchTimerObserver observer) {
+    public final void setExpiringMatchTimerObserver(final ExpiringMatchTimerObserver observer) {
         if (!this.expiringObserver.isPresent()) {
             this.expiringObserver = Optional.of(observer);
         }
 
     }
     @Override
-    public final void notifyExpiringTimerObserver() {
-        expiringObserver.ifPresent(x -> x.executeOnTimerExpiration()); 
+    public final void notifyExpiringMatchTimerObserver() {
+        expiringObserver.ifPresent(x -> x.executeOnMatchTimerExpiration()); 
     }
 
 }

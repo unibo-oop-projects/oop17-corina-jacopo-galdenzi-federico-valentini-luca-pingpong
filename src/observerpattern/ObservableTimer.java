@@ -9,9 +9,9 @@ public interface ObservableTimer {
      * 
      * @param observer the observer which receives the match timer value change
      */
-    void addTimerObserver(TimerObserver observer);
+    void setTimerObserver(TimerObserver observer);
     /**
      * notifies the observer when a second is elapsed.
      */
-    void notifyTimerObservers();
+    void notifyTimerObserver();
 }

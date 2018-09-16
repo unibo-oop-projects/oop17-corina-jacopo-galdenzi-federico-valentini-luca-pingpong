@@ -198,7 +198,7 @@ public class BonusManager implements ExpiringBonusTimerObserver {
     }
 
     @Override
-    public final void executeOnBonusExpiration(final BonusStrategy bs) {
+    public final void executeOnBonusTimerExpiration(final BonusStrategy bs) {
         this.deleteAppliedBonus(bs);
         this.graphicObs.showHitBonusDescription(BonusType.NONE);
     }

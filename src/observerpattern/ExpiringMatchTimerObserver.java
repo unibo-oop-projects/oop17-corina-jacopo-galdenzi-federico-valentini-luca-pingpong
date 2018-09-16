@@ -8,5 +8,5 @@ public interface ExpiringMatchTimerObserver {
     /**
      * executes actions when a match timer expires.
      */
-    void executeOnTimerExpiration();
+    void executeOnMatchTimerExpiration();
 }

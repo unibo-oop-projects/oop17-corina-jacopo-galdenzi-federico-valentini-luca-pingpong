@@ -23,7 +23,7 @@ public class BonusTimer extends Timer implements ObservableExpiringBonusTimer {
     public BonusTimer(final BonusStrategy bs, final int interval, final int seconds, final ExpiringBonusTimerObserver obs) {
         super(interval, seconds);
         this.bonusStrategy = bs;
-        this.setExpiringBonusObserver(obs);
+        this.setExpiringBonusTimerObserver(obs);
     }
     @Override
     protected final void onTick() {
@@ -33,15 +33,15 @@ public class BonusTimer extends Timer implements ObservableExpiringBonusTimer {
     @Override
     protected final void onFinish() {
         this.bonusStrategy.resetBonus();
-        notifyExpiringBonusObserver();
+        notifyExpiringBonusTimerObserver();
     }
     @Override
-    public final void setExpiringBonusObserver(final ExpiringBonusTimerObserver obs) {
+    public final void setExpiringBonusTimerObserver(final ExpiringBonusTimerObserver obs) {
         this.obs = obs;
     }
     @Override
-    public final void notifyExpiringBonusObserver() {
-        obs.executeOnBonusExpiration(this.bonusStrategy);
+    public final void notifyExpiringBonusTimerObserver() {
+        obs.executeOnBonusTimerExpiration(this.bonusStrategy);
     }
 
 }

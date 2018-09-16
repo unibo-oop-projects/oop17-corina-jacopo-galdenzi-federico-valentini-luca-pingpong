@@ -311,7 +311,7 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
         theView.getMatchZone().showRemainingTime((int) (remainingTime / Utility.MSEC_CONST));
     }
     @Override
-    public final void executeOnTimerExpiration() {
+    public final void executeOnMatchTimerExpiration() {
         gameLoopEnd(theModel.getWinnerTimerMode());
     }
     private void gameLoopEnd(final int winner) {

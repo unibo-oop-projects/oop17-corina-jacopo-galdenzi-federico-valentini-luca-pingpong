@@ -9,9 +9,9 @@ public interface ObservableExpiringBonusTimer {
      * 
      * @param obs the observer which will be notified when a bonus timer expires
      */
-    void setExpiringBonusObserver(ExpiringBonusTimerObserver obs); 
+    void setExpiringBonusTimerObserver(ExpiringBonusTimerObserver obs); 
     /**
      * notifies the setted observer when a bonus timer expires.
      */
-    void notifyExpiringBonusObserver();
+    void notifyExpiringBonusTimerObserver();
 }

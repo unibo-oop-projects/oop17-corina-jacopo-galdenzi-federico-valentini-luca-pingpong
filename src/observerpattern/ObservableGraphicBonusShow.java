@@ -9,5 +9,5 @@ public interface ObservableGraphicBonusShow {
      * 
      * @param obs the observer on which will be applied bonus showing actions
      */
-    void addGraphicBonusShowObserver(GraphicBonusShowObserver obs);
+    void setGraphicBonusShowObserver(GraphicBonusShowObserver obs);
 }

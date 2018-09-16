@@ -11,5 +11,5 @@ public interface ExpiringBonusTimerObserver {
      * 
      * @param bs the bonus strategy to apply when a bonus expires
      */
-    void executeOnBonusExpiration(BonusStrategy bs);
+    void executeOnBonusTimerExpiration(BonusStrategy bs);
 }
