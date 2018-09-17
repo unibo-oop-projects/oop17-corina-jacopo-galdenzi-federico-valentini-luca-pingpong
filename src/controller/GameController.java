@@ -71,12 +71,12 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
                 if (result == 0) {
                     theModel.setPlayer2Name(theView.getMatchZone().showPlayerNameBox(2));
                     this.rAgent = Optional.empty();
-                    this.move = new Move(player1, player2, theView);
+                    this.move = new MoveImpl(player1, player2, theView);
                 } else {
                     result = theView.getMatchZone().showDifficultyBox(); 
                     if (result != GameConstant.VALUE_NOT_SET) {
                         theModel.setPlayer2Name(GameConstant.DEFAULT_P2_NAME);
-                        this.move = new Move(player1, theView);
+                        this.move = new MoveImpl(player1, theView);
                         if (result == 0) {
                             this.rAgent = Optional.of(new RacketAgent(this.ballModel, this.player2, this.theView, GameConstant.WAITING_TIME_IA_NORMAL));
                         } else {
