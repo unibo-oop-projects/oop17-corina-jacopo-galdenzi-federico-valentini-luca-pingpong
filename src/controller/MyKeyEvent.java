@@ -8,12 +8,12 @@ import java.awt.event.KeyEvent;
  *
  */
 public class MyKeyEvent extends KeyAdapter {
-    private GameController ctrl;
+    private GameControllerImpl ctrl;
     /**
      * 
      * @param ctrl is the game controller
      */
-    public MyKeyEvent(final GameController ctrl) {
+    public MyKeyEvent(final GameControllerImpl ctrl) {
         this.ctrl = ctrl;
     }
     @Override

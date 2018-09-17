@@ -15,7 +15,7 @@ import javax.swing.JTable;
 import javax.swing.UIManager;
 import javax.swing.table.TableColumn;
 
-import src.controller.GameController;
+import src.controller.GameControllerImpl;
 import src.model.GameConstant;
 
 /**
@@ -67,7 +67,7 @@ public class ViewManager implements View {
         optionsView = new OptionsView();
         optionsView.setName("OPTIONSVIEW");
         mainPane.add(optionsView, optionsView.getName());
-        new GameController(this);
+        new GameControllerImpl(this);
         mainFrame.setVisible(true);
     }
 

@@ -35,11 +35,11 @@ public class SizeBonus extends BonusStrategy {
     }
 
     private void setGiantBall() {
-        this.getBall().getProprierty().setDiameter((int) (DWARF_DIAMETER * GameConstant.CONSTANT_OF_PROPORTION_X));
+        this.getBall().getProprierty().setDiameter((int) (GIANT_DIAMETER * GameConstant.CONSTANT_OF_PROPORTION_X));
     }
 
     private void setDwarfBall() {
-        this.getBall().getProprierty().setDiameter((int) (GIANT_DIAMETER * GameConstant.CONSTANT_OF_PROPORTION_X));
+        this.getBall().getProprierty().setDiameter((int) (DWARF_DIAMETER * GameConstant.CONSTANT_OF_PROPORTION_X));
     }
 
 
