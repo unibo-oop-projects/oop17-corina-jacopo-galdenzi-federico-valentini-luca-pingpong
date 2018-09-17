@@ -25,7 +25,7 @@ public class BallImpl implements Ball {
         newPointTo = -1;
     }
     /**
-     * Another constructur used by JTestUnit package.
+     * Another constructor used by JTestUnit package.
      * @param sizeWindow bb
      * @param diameter bb
      * @param xSpeed bb

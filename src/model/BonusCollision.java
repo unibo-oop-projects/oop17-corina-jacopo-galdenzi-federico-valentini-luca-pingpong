@@ -8,32 +8,38 @@ import java.util.List;
 import java.util.Optional;
 
 import src.utilities.Utility;
+
 /**
  * 
- * @author Federico Galdenzi
- * This class provide methods explained in Collision interface.
+ * @author Federico Galdenzi This class provide methods explained in Collision
+ *         interface.
  */
 public class BonusCollision implements Collision {
     private Ball ball;
     private BonusManager bonusManager;
     private Optional<Bonus> hitBonus;
+
     /**
      * This is the constructor of the BonusCollision class.
-     * @param ball the Ball object
-     * @param bm the BonusManager object
+     * 
+     * @param ball
+     *            the Ball object
+     * @param bm
+     *            the BonusManager object
      */
     public BonusCollision(final Ball ball, final BonusManager bm) {
         this.ball = ball;
         this.bonusManager = bm;
         this.hitBonus = Optional.empty();
     }
+
     @Override
     public final boolean hasCollision() {
-        Rectangle ballBound = new Rectangle(this.ball.getProprierty().getX(), this.ball.getProprierty().getY(), this.ball.getProprierty().getDiameter(), this.ball.getProprierty().getDiameter());
+        Rectangle ballBound = new Rectangle(this.ball.getProprierty().getX(), this.ball.getProprierty().getY(),
+                this.ball.getProprierty().getDiameter(), this.ball.getProprierty().getDiameter());
         List<Bonus> copyList = new ArrayList<>(this.bonusManager.getGeneratedBonusList());
         this.hitBonus = copyList.stream()
-                .filter(bonus -> getBounds(bonus.getPosition(), bonus.getDiameter()).intersects(ballBound))
-                .findFirst();
+                .filter(bonus -> getBounds(bonus.getPosition(), bonus.getDiameter()).intersects(ballBound)).findFirst();
         if (hitBonus.isPresent()) {
             this.applyBonusStrategy(hitBonus.get().getType());
             this.bonusManager.deleteGeneratedBonus(hitBonus.get().getPosition());
@@ -43,50 +49,51 @@ public class BonusCollision implements Collision {
         this.hitBonus = Optional.empty();
         return false;
     }
+
     private void applyBonusStrategy(final BonusType bt) {
         boolean appliable = false;
         BonusStrategy bs = null;
-        int bonusSeconds = 0;
-        int interval = 0;
+        System.out.println(bt.toString());
         if (bt == BonusType.SPEED) {
-            bs = new SpeedBonus();
-            interval = GameConstant.SPEED_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST;
-            bonusSeconds = GameConstant.SPEED_BONUS_TIMER_DURATION * Utility.MSEC_CONST;
+            bs = new SpeedBonus(GameConstant.SPEED_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST,
+                    GameConstant.SPEED_BONUS_TIMER_DURATION * Utility.MSEC_CONST);
         } else if (bt == BonusType.BLINK) {
-            bs = new BlinkingBonus();
-            interval = (int) Math.round(GameConstant.BLINKING_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST);
-            bonusSeconds = GameConstant.BLINKING_BONUS_TIMER_DURATION * Utility.MSEC_CONST;
+            bs = new BlinkingBonus((int) Math.round(GameConstant.BLINKING_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST),
+                    GameConstant.BLINKING_BONUS_TIMER_DURATION * Utility.MSEC_CONST);
         } else if (bt == BonusType.SIZE) {
-            bs = new SizeBonus();
-            interval = (int) Math.round(GameConstant.SIZE_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST);
-            bonusSeconds = GameConstant.SIZE_BONUS_TIMER_DURATION * Utility.MSEC_CONST;
+            bs = new SizeBonus((int) Math.round(GameConstant.SIZE_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST),
+                    GameConstant.SIZE_BONUS_TIMER_DURATION * Utility.MSEC_CONST);
         }
         if (bs != null) {
 
             if (bs.getClass().isAssignableFrom(SpeedBonus.class)) {
-                if ((this.bonusManager.getAppliedBonus().stream().filter(x -> x.getClass().isAssignableFrom(SpeedBonus.class)).count() < 2)) {
+                if ((this.bonusManager.getAppliedBonus().stream()
+                        .filter(x -> x.getClass().isAssignableFrom(SpeedBonus.class)).count() < 2)) {
                     appliable = true;
                 } else {
                     System.out.println("Speed bonus limit number reached");
                 }
             } else if (bs.getClass().isAssignableFrom(BlinkingBonus.class)) {
-                if (this.bonusManager.getAppliedBonus().stream().noneMatch(x -> x.getClass().isAssignableFrom(BlinkingBonus.class))) {
+                if (this.bonusManager.getAppliedBonus().stream()
+                        .noneMatch(x -> x.getClass().isAssignableFrom(BlinkingBonus.class))) {
                     appliable = true;
                 } else {
                     System.out.println("blinking bonus already applied");
                 }
             } else if (bs.getClass().isAssignableFrom(SizeBonus.class)) {
-                if (this.bonusManager.getAppliedBonus().stream().noneMatch(x -> x.getClass().isAssignableFrom(SizeBonus.class))) {
+                if (this.bonusManager.getAppliedBonus().stream()
+                        .noneMatch(x -> x.getClass().isAssignableFrom(SizeBonus.class))) {
                     appliable = true;
                 } else {
                     System.out.println("sizebonus already applied");
                 }
             }
             if (appliable) {
-                bs.applyBonus(this.ball, interval, bonusSeconds, bonusManager);
+                System.out.println("BONUS APPLICATO.");
+                bs.applyBonus(this.ball, bonusManager);
                 this.bonusManager.addAppliedBonus(bs);
             }
-      }
+        }
     }
 
     private Ellipse2D getBounds(final Point p, final int diameter) {
@@ -102,9 +109,12 @@ public class BonusCollision implements Collision {
     public final boolean canBallMove() {
         return true;
     }
+
     /**
      * This method return the Bonus type of the bonus took.
-     * @return Optional<BonusType> empty if there isn't collision, the BonusType if there is the collision.
+     * 
+     * @return Optional<BonusType> empty if there isn't collision, the BonusType if
+     *         there is the collision.
      */
     public Optional<BonusType> getHitBonusType() {
         if (this.hitBonus.isPresent()) {

@@ -8,14 +8,22 @@ import src.observerpattern.ExpiringBonusTimerObserver;
  * at every interval.
  */
 public class BlinkingBonus extends BonusStrategy {
+    /**
+     * 
+     * @param interval
+     * @param duration
+     */
+    public BlinkingBonus(int interval, int duration) {
+        super(interval, duration);
+    }
     @Override
     protected final void resetBonus() {
         this.getBall().getProprierty().makeBallVisible();
     }
 
     @Override
-    protected final void applyBonus(final Ball ball, final int interval, final int duration, final ExpiringBonusTimerObserver observer) {
-        super.applyBonus(ball, interval, duration, observer);
+    protected final void applyBonus(final Ball ball, final ExpiringBonusTimerObserver observer) {
+        super.applyBonus(ball, observer);
         this.startTimer();
     }
 

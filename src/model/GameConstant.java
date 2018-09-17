@@ -68,7 +68,7 @@ public final class GameConstant {
     public static final int BLINKING_BONUS_TIMER_DURATION = 2;
 
     /** The Constant SIZE_BONUS_TIMER_INTERVAL. */
-    public static final double SIZE_BONUS_TIMER_INTERVAL = 0.2;
+    public static final double SIZE_BONUS_TIMER_INTERVAL = 0.02;
 
     /** The Constant SIZE_BONUS_TIMER_DURATION. */
     public static final int SIZE_BONUS_TIMER_DURATION = 10;

@@ -1,9 +1,11 @@
 package src.controller;
+
 /**
  * 
  * @author Luca Valentini
  *
  */
+
 public interface GameController {
    /**
     * 
@@ -30,4 +32,5 @@ public interface GameController {
     * @param b true or false;
     */
    void setDownPlayer2(boolean b);
+
 }
