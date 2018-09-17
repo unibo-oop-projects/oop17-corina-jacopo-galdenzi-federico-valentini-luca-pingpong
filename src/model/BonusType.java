@@ -30,6 +30,6 @@ public enum BonusType {
      */
     public static BonusType getRandomBonusType() {
         Random r = new Random();
-        return BonusType.values()[(r.nextInt(BonusType.values().length))];
+        return BonusType.values()[(r.nextInt(BonusType.values().length - 1))];
     }
 }

@@ -9,10 +9,13 @@ import src.observerpattern.ExpiringBonusTimerObserver;
  * it has no behaviour to handle.
  */
 public class SpeedBonus extends BonusStrategy {
-
+    
+    public SpeedBonus(final int interval, final int duration) {
+        super(interval,duration);
+    }
     @Override
-    protected final void applyBonus(final Ball ball, final int interval, final int duration, final ExpiringBonusTimerObserver observer) {
-        super.applyBonus(ball, interval, duration, observer);
+    protected final void applyBonus(final Ball ball, final ExpiringBonusTimerObserver observer) {
+        super.applyBonus(ball, observer);
         this.startTimer();
         this.getBall().getProprierty().addToSpeed(GameConstant.BONUS_SPEED_X, 0);
     }

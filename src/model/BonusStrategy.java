@@ -1,17 +1,26 @@
 package src.model;
 
 import src.observerpattern.ExpiringBonusTimerObserver;
+import src.observerpattern.ObservableExpiringBonusTimer;
 /**
  * 
  * @author Federico Galdenzi
- * This class represent the.
  */
-public abstract class BonusStrategy {
-    private BonusTimer timerBonus;
+public abstract class BonusStrategy extends Timer implements ObservableExpiringBonusTimer {
+    //private BonusTimer timerBonus;
     private Ball ball;
     private int duration;
     private int interval;
     private ExpiringBonusTimerObserver observer;
+    /**
+     * This is the constructor
+     * @param interval the interval of the timer
+     * @param duration the duration of the timer
+     */
+    protected BonusStrategy(int interval, int duration) {
+        super(interval,duration);
+    }
+    
     /**
      * This method instantiates the field of the BonusStrategy class with the values passed as parameters.
      * @param ball the instance of the ball.
@@ -19,36 +28,33 @@ public abstract class BonusStrategy {
      * @param duration the duration of the Timer
      * @param observer the observer.
      */
-    protected void applyBonus(final Ball ball, final int interval, final int duration, final ExpiringBonusTimerObserver observer) {
+    protected void applyBonus(final Ball ball, final ExpiringBonusTimerObserver observer) {
         this.ball = ball;
-        this.duration = duration;
-        this.interval = interval;
         this.observer = observer;
     }
     /**
      * This method allows you to start the Timer of the bonus when it will be applied.
      */
     protected void startTimer() {
-        timerBonus = new BonusTimer(this, this.interval, this.duration, this.observer);
-        this.timerBonus.start();
+        this.start();
     }
     /**
      * This method allows you to pause the Timer of the bonus.
      */
     protected void pauseTimerBonus() {
-        this.timerBonus.pause();
+        this.pause();
     }
     /**
      * This method allows you to resume the Timer of the bonus.
      */
     protected void resumeTimerBonus() {
-        this.timerBonus.resume();
+        this.resume();
     }
     /**
      * This method allow you to expire the timer of the bonus.
      */
     protected void cancelTimerBonus() {
-        this.timerBonus.cancel();
+        this.cancel();
     }
     /**
      * Gets the ball.
@@ -56,6 +62,24 @@ public abstract class BonusStrategy {
      */
     protected Ball getBall() {
         return this.ball;
+    }
+    @Override
+    protected final void onTick() {
+        this.handleBehaviour();
+    }
+
+    @Override
+    protected final void onFinish() {
+        this.resetBonus();
+        notifyExpiringBonusTimerObserver();
+    }
+    @Override
+    public final void setExpiringBonusTimerObserver(final ExpiringBonusTimerObserver obs) {
+        this.observer = obs;
+    }
+    @Override
+    public final void notifyExpiringBonusTimerObserver() {
+        observer.executeOnBonusTimerExpiration(this);
     }
     /**
      * This method it have to be override with the right code to reset the bonus.
