@@ -13,7 +13,8 @@ import src.model.Ball;
 import src.model.BallImpl;
 import src.model.Boundary;
 import src.model.GameConstant;
-import src.model.GameModel;
+import src.model.GameStatus;
+import src.model.GameStatusImpl;
 import src.model.MatchTimer;
 import src.model.OptionsValues;
 import src.model.Racket;
@@ -23,7 +24,7 @@ import src.observerpattern.ScoreUpdateObserver;
 import src.observerpattern.TimerObserver;
 import src.resources.ResourcesManagement;
 import src.utilities.Utility;
-import src.view.View;
+import src.view.ViewManager;
 import src.view.OptionsView.COLORSTRINGS;
 /**
  * This class represents the game controller.
@@ -31,11 +32,11 @@ import src.view.OptionsView.COLORSTRINGS;
  * 
  */
 public class GameController implements TimerObserver, ExpiringMatchTimerObserver, ScoreUpdateObserver {
-    private View theView;
-    private GameModel theModel;
+    private ViewManager theView;
+    private GameStatus theModel;
     private Ball ballModel;
-    private BallAgent ball;
-    private Move move;
+    private BallAgentImpl ball;
+    private RacketsMovement move;
     private MyKeyEvent event;
     private Racket player1;
     private Racket player2;
@@ -44,18 +45,21 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
     private int result;
     private Boundary boundary;
     private PauseManager pm;
-    private Optional<RacketAgent> rAgent;
+    private Optional<IARacketAgentImpl> rAgent;
+    private Thread ballThread;
+    private Thread racketsThread;
+    private Thread comRacketAgent;
     /**
      * it is the constructor method of GameController.
      * @param theView 
      */
-    public GameController(final View theView) {
+    public GameController(final ViewManager theView) {
         this.theView = theView;
         this.options = new OptionsValues();
-        this.optManager = new OptionsManager();
-        this.theModel = new GameModel(this, this, options.getTimerSeconds(), options.getMaxScore());
+        this.optManager = new OptionsManagerImpl();
+        this.theModel = new GameStatusImpl(this, this, options.getTimerSeconds(), options.getMaxScore());
         theView.getMatchZone().setOptionsValues(options);
-        pm = new PauseManager();
+        pm = new PauseManagerImpl();
         this.event = new MyKeyEvent(this);
         this.theView.getMatchZone().addMovePlayerListener(event);
         theView.getStartView().addPlayButtonListener(e -> {
@@ -64,23 +68,23 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
             this.player1 = new RacketImpl(GameConstant.RACKET_ONE_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT, this.boundary);
             this.player2 = new RacketImpl(GameConstant.RACKET_TWO_POSITION_X, GameConstant.RACKET_POSITION_Y, GameConstant.RACKET_WIDTH, GameConstant.RACKET_HEIGHT, this.boundary);
             this.ballModel = new BallImpl(new Dimension(this.theView.getMatchZone().getWidth(), this.theView.getMatchZone().getHeight()), GameConstant.BALL_DIAMETER);
-            ball = new BallAgent(ballModel, theView.getMatchZone().getBall(), player1, player2, this, theView.getMatchZone());
+            ball = new BallAgentImpl(ballModel, theView.getMatchZone().getBall(), player1, player2, this, theView.getMatchZone());
             result = theView.getMatchZone().showGameModeBox();
             if (result != GameConstant.VALUE_NOT_SET) {
                 theModel.setPlayer1Name(theView.getMatchZone().showPlayerNameBox(1));
                 if (result == 0) {
                     theModel.setPlayer2Name(theView.getMatchZone().showPlayerNameBox(2));
                     this.rAgent = Optional.empty();
-                    this.move = new Move(player1, player2, theView);
+                    this.move = new RacketsMovementImpl(player1, player2, theView);
                 } else {
                     result = theView.getMatchZone().showDifficultyBox(); 
                     if (result != GameConstant.VALUE_NOT_SET) {
                         theModel.setPlayer2Name(GameConstant.DEFAULT_P2_NAME);
-                        this.move = new Move(player1, theView);
+                        this.move = new RacketsMovementImpl(player1, theView);
                         if (result == 0) {
-                            this.rAgent = Optional.of(new RacketAgent(this.ballModel, this.player2, this.theView, GameConstant.WAITING_TIME_IA_NORMAL));
+                            this.rAgent = Optional.of(new IARacketAgentImpl(this.ballModel, this.player2, this.theView, GameConstant.WAITING_TIME_IA_NORMAL));
                         } else {
-                            this.rAgent = Optional.of(new RacketAgent(this.ballModel, this.player2, this.theView, GameConstant.WAITING_TIME_IA_HARD));
+                            this.rAgent = Optional.of(new IARacketAgentImpl(this.ballModel, this.player2, this.theView, GameConstant.WAITING_TIME_IA_HARD));
                         }
                     }
                 }
@@ -88,10 +92,15 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
                 goToPanel(theView.getStartView().getName(), theView.getGameView().getName());
                 theView.getMatchZone().initializeMatchGraphics();
                 theView.getMatchZone().setScore(theModel.getScore1(), theModel.getScore2());
-                theModel.startMatch(); /*timer*/
-                ball.start();
-                this.move.start();
-                this.rAgent.ifPresent(x -> x.start());
+                theModel.startMatch(); /*timer and score*/
+                this.ballThread = new Thread(ball);
+                this.ballThread.start();
+                this.racketsThread = new Thread(move);
+                this.racketsThread.start();
+                this.rAgent.ifPresent(x -> {
+                    this.comRacketAgent = new Thread(x);
+                    this.comRacketAgent.start();
+                });
             }
         });
         theView.getStartView().addStatisticsButtonListener(e -> {
@@ -136,14 +145,20 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
 
 
     }
-
-    private void goToPanel(final String oldPanel, final String newPanel) {
+    /**
+     * @param oldPanel old panel name to save.
+     * @param newPanel next panel to show
+     */
+    public void goToPanel(final String oldPanel, final String newPanel) {
         CardLayout cl = (CardLayout) (theView.getMainPane().getLayout());
         theModel.savePreviousPanelName(oldPanel);
         checkBarAndUpdateIt(newPanel);
         cl.show(theView.getMainPane(), newPanel);
     }
-    private void goToPanel(final String newPanel) {
+    /**
+     * @param newPanel next panel to show
+     */
+    public void goToPanel(final String newPanel) {
         CardLayout cl = (CardLayout) (theView.getMainPane().getLayout());
         checkBarAndUpdateIt(newPanel);
         cl.show(theView.getMainPane(), newPanel);
@@ -212,8 +227,11 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
      * @author Jacopo Corina
      *
      */
-    private final class PauseManager {
-        private PauseManager() {
+    public final class PauseManagerImpl implements PauseManager {
+        /**
+         * 
+         */
+        public PauseManagerImpl() {
             theView.getPauseView().addQuitButtonListener(e -> {
                 ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundStream());
                 quit();
@@ -223,35 +241,58 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
                 resume();
             });
         }
-        private void quit() {
+        /**
+         * Quit the match.
+         */
+        @Override
+        public void quit() {
             theModel.resetMatchTimer(); 
             ball.stopThread();
             move.stopThread();
             rAgent.ifPresent(x -> x.stopThread());
             goToPanel(theView.getStartView().getName());
         }
-        private void pause() {
+        /**
+         * Pause the match.
+         */
+        @Override
+        public void pause() {
             theModel.pauseMatchTimer(); 
             ball.pauseThread();
             move.pauseThread();
             rAgent.ifPresent(x -> x.pauseThread());
             goToPanel(theView.getPauseView().getName());
         }
-        private void resume() {
+        /**
+         * Resume the match.
+         */
+        @Override
+        public void resume() {
             theModel.resumeMatchTimer(); 
             ball.resumeThread();
             move.resumeThread();
             rAgent.ifPresent(x -> x.resumeThread());
             goToPanel(theView.getGameView().getName());
         }
+        /**
+         * Invoke the pause menu.
+         */
         public void invokePauseMenu() {
             if (!ball.hasStopped()) {
                 pause();
             }
         }
     }
-
-    private class OptionsManager {
+    /**
+     * 
+     * @author Jacopo Corina
+     *
+     */
+    public class OptionsManagerImpl implements OptionsManager {
+        /**
+         * Applies the color options to the graphics.
+         */
+        @Override
         public void applyColorOptions() {
             COLORSTRINGS s = theView.getOptionsView().changingElement();
             Color c = theView.getOptionsView().getChoosenColor();
@@ -266,10 +307,19 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
             }
             theView.getMatchZone().setOptionsValues(options);
         }
+        /**
+         * Applies the sound options to the game.
+         */
+        @Override
         public void applySoundOptions() {
             options.setSoundEnabled(theView.getOptionsView().isSoundEnabled());
             ResourcesManagement.switchSound();
         }
+        /**@param score The maximum score
+         * @param time The maximum time
+         * Applies the match options to the game.
+         */
+        @Override
         public void applyMatchOptions(final int score, final int time) {
             options.setMaxScore(score);
             options.setTimerSeconds(time);

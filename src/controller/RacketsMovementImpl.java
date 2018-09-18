@@ -6,16 +6,16 @@ import java.util.Optional;
 import src.model.GameConstant;
 import src.model.Racket;
 import src.utilities.Direction;
-import src.view.View;
+import src.view.ViewManager;
 /**
  * 
  * @author Luca Valentini
  *
  */
-public class Move extends Thread implements ThreadManagement {
+public class RacketsMovementImpl implements RacketsMovement {
     private Racket player1;
     private Optional<Racket> player2;
-    private View theView;
+    private ViewManager theView;
     private boolean upPlayer1;
     private boolean downPlayer1;
     private boolean upPlayer2;
@@ -27,7 +27,7 @@ public class Move extends Thread implements ThreadManagement {
      * @param player1 is the left racket controlled by human player
      * @param theView represents the view of the game
      */
-    public Move(final Racket player1, final View theView) {
+    public RacketsMovementImpl(final Racket player1, final ViewManager theView) {
         this.player1 = player1;
         this.theView = theView;
         this.upPlayer1 = false;
@@ -44,7 +44,7 @@ public class Move extends Thread implements ThreadManagement {
      * @param player2 is the right racket controlled by human player
      * @param theView represents the view of the game
      */
-    public Move(final Racket player1, final Racket player2, final View theView) {
+    public RacketsMovementImpl(final Racket player1, final Racket player2, final ViewManager theView) {
         this.player1 = player1;
         this.theView = theView;
         this.upPlayer1 = false;
@@ -54,38 +54,24 @@ public class Move extends Thread implements ThreadManagement {
         this.player2 = Optional.of(player2);
         this.stopped = false;
     }
-    /**
-     * this is a set method to upPlayer1.
-     * @param upPlayer1 the upPlayer1 to set
-     */
-    public void setUpPlayer1(final boolean upPlayer1) {
+    @Override
+    public final void setUpPlayer1(final boolean upPlayer1) {
         this.upPlayer1 = upPlayer1;
     }
-    /**
-     * this is a set method to downPlayer1.
-     * @param downPlayer1 the downPlayer1 to set
-     */
-    public void setDownPlayer1(final boolean downPlayer1) {
+    @Override
+    public final void setDownPlayer1(final boolean downPlayer1) {
         this.downPlayer1 = downPlayer1;
     }
-    /**
-     * this is a set method to downPlayer2.
-     * @param downPlayer2 the downPlayer2 to set
-     */
-    public void setDownPlayer2(final boolean downPlayer2) {
+    @Override
+    public final void setDownPlayer2(final boolean downPlayer2) {
         this.downPlayer2 = downPlayer2;
     }
-    /**
-     * this is a set method to upPlayer2.
-     * @param upPlayer2 the upPlayer2 to set
-     */
-    public void setUpPlayer2(final boolean upPlayer2) {
+    @Override
+    public final void setUpPlayer2(final boolean upPlayer2) {
         this.upPlayer2 = upPlayer2;
     }
-    /**
-     * 
-     */
-    public void run() {
+    @Override
+    public final void run() {
         while (!stopped) {
             try {
                 if (this.downPlayer1) {
@@ -108,7 +94,7 @@ public class Move extends Thread implements ThreadManagement {
                     p = player2.get().move(Direction.UP);
                     theView.getMatchZone().movePlayer(p, 2);
                 }
-                sleep(GameConstant.WAITING_TIME_PLAYER);
+                Thread.sleep(GameConstant.WAITING_TIME_PLAYER);
                 synchronized (this) {
                     if (suspended) {
                        wait();

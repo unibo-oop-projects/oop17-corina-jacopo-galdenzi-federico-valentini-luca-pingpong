@@ -11,7 +11,7 @@ import src.utilities.Utility;
  * @author Jacopo Corina
  * The Class GameModel provide several methods that let you to manage MatchTimer and MatchScore
  */
-public class GameModel {
+public class GameStatusImpl implements GameStatus {
     private MementoPanelChange memento;
     private src.model.Timer timer;
     private int timerValue;
@@ -26,7 +26,7 @@ public class GameModel {
      * @param timerValue the timer value
      * @param maxScore the max score
      */
-    public GameModel(final TimerObserver obs, final ExpiringMatchTimerObserver obs2, final int timerValue, final int maxScore) {
+    public GameStatusImpl(final TimerObserver obs, final ExpiringMatchTimerObserver obs2, final int timerValue, final int maxScore) {
         this.memento = new MementoPanelChange();
         setTimerObserver(obs);
         setExpiringTimerObserver(obs2);
