@@ -152,7 +152,6 @@ public class SoundPlayer extends Thread {
             // Do nothing
             e.printStackTrace();
         }
-        // System.out.println("suono terminato");
     }
 
 }

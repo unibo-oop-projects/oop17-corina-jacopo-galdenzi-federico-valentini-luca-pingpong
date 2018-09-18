@@ -16,11 +16,11 @@ import src.model.BallImpl;
 import src.model.BonusManager;
 import src.model.BorderCollision;
 import src.model.Boundary;
-import src.model.Collision;
+import src.model.CollisionStrategy;
 import src.model.GameConstant;
 import src.model.Racket;
 import src.model.RacketImpl;
-import src.model.ShapeCollision;
+import src.model.RacketCollision;
 import src.utilities.Direction;
 
 /**
@@ -122,7 +122,7 @@ public class TestJUnit {
         }
         Racket racket = new RacketImpl(ball.getProprierty().getX() - 100, screenY / 2, racketWidth, racketHeight,
                 boundary);
-        Collision collision = new ShapeCollision(ball, new BonusManager(0, boundary, null), racket, null);
+        CollisionStrategy collision = new RacketCollision(ball, new BonusManager(0, boundary, null), racket, null);
         while (!racket.getBoundRacket().intersects(ball.getShape())) {
             assertFalse(collision.hasCollision());
             ball.move();
@@ -143,7 +143,7 @@ public class TestJUnit {
         }
         Racket racket = new RacketImpl(ball.getProprierty().getX() + 100, screenY / 2, racketWidth, racketHeight,
                 boundary);
-        Collision collision = new ShapeCollision(ball, new BonusManager(0, boundary, null), null, racket);
+        CollisionStrategy collision = new RacketCollision(ball, new BonusManager(0, boundary, null), null, racket);
         while (!racket.getBoundRacket().intersects(ball.getShape())) {
             assertFalse(collision.hasCollision());
             ball.move();
@@ -161,7 +161,7 @@ public class TestJUnit {
         if (ball.getProprierty().getYDirection() == Direction.DOWN) {
             ball.getProprierty().changeYDirection();
         }
-        Collision collision = new BorderCollision(ball);
+        CollisionStrategy collision = new BorderCollision(ball);
         while (!ball.getShape()
                 .intersects(new Rectangle(0, 0, ball.getProprierty().getBoundaryWindow().getXBoundLaneRight(), 1))) {
             ball.move();
@@ -179,7 +179,7 @@ public class TestJUnit {
         if (ball.getProprierty().getYDirection() == Direction.UP) {
             ball.getProprierty().changeYDirection();
         }
-        Collision collision = new BorderCollision(ball);
+        CollisionStrategy collision = new BorderCollision(ball);
         while (!ball.getShape()
                 .intersects(new Rectangle(0, ball.getProprierty().getBoundaryWindow().getYBoundLaneDown(),
                         ball.getProprierty().getBoundaryWindow().getXBoundLaneRight(), 1))) {

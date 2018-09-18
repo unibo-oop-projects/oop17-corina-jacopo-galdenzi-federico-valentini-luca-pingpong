@@ -14,7 +14,7 @@ import src.utilities.Utility;
  * @author Federico Galdenzi This class provide methods explained in Collision
  *         interface.
  */
-public class BonusCollision implements Collision {
+public class BonusCollision implements CollisionStrategy {
     private Ball ball;
     private BonusManager bonusManager;
     private Optional<Bonus> hitBonus;
@@ -52,16 +52,18 @@ public class BonusCollision implements Collision {
 
     private void applyBonusStrategy(final BonusType bt) {
         boolean appliable = false;
-        BonusStrategy bs = null;
-        System.out.println(bt.toString());
+        BonusTimer bs = null;
         if (bt == BonusType.SPEED) {
-            bs = new SpeedBonus(GameConstant.SPEED_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST,
+            bs = new SpeedBonus(this.ball, this.bonusManager,
+                    GameConstant.SPEED_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST,
                     GameConstant.SPEED_BONUS_TIMER_DURATION * Utility.MSEC_CONST);
         } else if (bt == BonusType.BLINK) {
-            bs = new BlinkingBonus((int) Math.round(GameConstant.BLINKING_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST),
+            bs = new BlinkingBonus(this.ball, this.bonusManager,
+                    (int) Math.round(GameConstant.BLINKING_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST),
                     GameConstant.BLINKING_BONUS_TIMER_DURATION * Utility.MSEC_CONST);
         } else if (bt == BonusType.SIZE) {
-            bs = new SizeBonus((int) Math.round(GameConstant.SIZE_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST),
+            bs = new SizeBonus(this.ball, this.bonusManager,
+                    (int) Math.round(GameConstant.SIZE_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST),
                     GameConstant.SIZE_BONUS_TIMER_DURATION * Utility.MSEC_CONST);
         }
         if (bs != null) {
@@ -89,8 +91,7 @@ public class BonusCollision implements Collision {
                 }
             }
             if (appliable) {
-                System.out.println("BONUS APPLICATO.");
-                bs.applyBonus(this.ball, bonusManager);
+                bs.applyStrategy();
                 this.bonusManager.addAppliedBonus(bs);
             }
         }

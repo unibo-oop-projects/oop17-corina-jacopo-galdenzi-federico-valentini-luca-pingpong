@@ -6,8 +6,10 @@ import src.model.Ball;
 import src.model.Racket;
 import src.utilities.Direction;
 import src.view.View;
+
 /**
  * this class represents the racket agent.
+ * 
  * @author Luca Valentini
  */
 public class RacketAgent extends Thread implements ThreadManagement {
@@ -18,12 +20,17 @@ public class RacketAgent extends Thread implements ThreadManagement {
     private int waitingTime;
     private boolean stopped;
     private boolean suspended;
+
     /**
-     * it is the constructor method. 
-     * @param ballModel 
-     * @param player2 is the racket controlled by the cpu
-     * @param v represents the view of the game
-     * @param waitingTime is used to fall asleep the racket
+     * it is the constructor method.
+     * 
+     * @param ballModel the ballModel.
+     * @param player2
+     *            is the racket controlled by the cpu
+     * @param v
+     *            represents the view of the game
+     * @param waitingTime
+     *            is used to fall asleep the racket
      */
     public RacketAgent(final Ball ballModel, final Racket player2, final View v, final int waitingTime) {
         this.b = ballModel;
@@ -39,8 +46,10 @@ public class RacketAgent extends Thread implements ThreadManagement {
         Point p = null;
         while (!stopped) {
             try {
-                if (b.getProprierty().getYDirection() == Direction.DOWN && Direction.DOWN == this.lastDirection && b.getProprierty().getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {
-                } else if (b.getProprierty().getYDirection() == Direction.UP && Direction.UP == this.lastDirection && b.getProprierty().getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {
+                if (b.getProprierty().getYDirection() == Direction.DOWN && Direction.DOWN == this.lastDirection
+                        && b.getProprierty().getY() - ((player2.getYDown() + player2.getYUp()) / 2) < 0) {
+                } else if (b.getProprierty().getYDirection() == Direction.UP && Direction.UP == this.lastDirection
+                        && b.getProprierty().getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {
                 } else if (b.getProprierty().getY() - ((player2.getYDown() + player2.getYUp()) / 2) > 0) {
                     p = player2.move(Direction.DOWN);
                     this.lastDirection = Direction.DOWN;
@@ -54,27 +63,30 @@ public class RacketAgent extends Thread implements ThreadManagement {
                 sleep(waitingTime);
                 synchronized (this) {
                     if (suspended) {
-                       wait();
+                        wait();
                     }
-                 }
+                }
             } catch (java.lang.NullPointerException e) {
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
         }
     }
+
     @Override
     public final synchronized void resumeThread() {
         suspended = false;
         notify();
     }
+
     @Override
     public final void pauseThread() {
         suspended = true;
     }
+
     @Override
     public final synchronized void stopThread() {
-       this.stopped = true;
-       notify();
+        this.stopped = true;
+        notify();
     }
 }

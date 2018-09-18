@@ -13,25 +13,20 @@ import src.view.template.RoundedCornerButton;
 
 /**
  * 
- * @author Jacopo Corina
- *
+ * @author Jacopo Corina This class represent the Panel of the StartView class.
  */
 public class StartView extends JPanel {
-
-    /**
-     * 
-     */
     private static final long serialVersionUID = -8919731045178911543L;
     private JButton playButton;
     private JButton statisticsButton;
-   // private JButton creditsButton;
+    // private JButton creditsButton;
     private JButton optionsButton;
-
+    private static final int CONSTANT_SPACE_AMONG_BUTTONS = 50;
     /**
      * this is the constructor method of StartView class.
      */
     public StartView() {
-        int spaceAmongButtons = 50;
+        int spaceAmongButtons = StartView.CONSTANT_SPACE_AMONG_BUTTONS;
         Optional<Font> appFont = Optional.ofNullable(Utility.fontLoader(ResourcesManagement.getCustomFontStream()));
         this.setLayout(new GridLayout(3, 1, 0, spaceAmongButtons));
         playButton = new RoundedCornerButton("Start the match");
@@ -50,22 +45,29 @@ public class StartView extends JPanel {
         });
     }
     /**
+     * this method add to the playButton object the lister you pass as parameter.
      * 
-     * @param l an action listener invoked on play click
+     * @param l
+     *            an action listener invoked on play click
      */
     public void addPlayButtonListener(final ActionListener l) {
         playButton.addActionListener(l);
     }
     /**
+     * this method add to the statisticsButton object the lister you pass as
+     * parameter.
      * 
-     * @param l an action listener invoked on statistics click
+     * @param l
+     *            an action listener invoked on statistics click
      */
     public void addStatisticsButtonListener(final ActionListener l) {
         statisticsButton.addActionListener(l);
     }
     /**
+     * this method add to the optionsButton object the lister you pass as parameter.
      * 
-     * @param l an action listener invoked on options click
+     * @param l
+     *            an action listener invoked on options click
      */
     public void addOptionsButtonListener(final ActionListener l) {
         optionsButton.addActionListener(l);

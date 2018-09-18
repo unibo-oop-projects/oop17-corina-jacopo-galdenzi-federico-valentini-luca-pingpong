@@ -8,7 +8,7 @@ import java.util.Optional;
  * The Collision interface provide methods that check if there is a Collision, 
  * get the collisionPosition and know if the ball can move after the HasCollision called.
  */
-public interface Collision {
+public interface CollisionStrategy {
     /**
      * This method check if there is a collision, when it will be override you have to implements the behavior you want to check.
      * @return a boolean true if there is a collision, false in there isn't.

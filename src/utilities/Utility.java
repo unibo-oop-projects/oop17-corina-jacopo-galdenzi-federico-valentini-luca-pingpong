@@ -12,6 +12,7 @@ import java.util.Random;
  *
  */
 public final class Utility {
+    private static final int SIZE_OF_FONT = 50;
     private Utility() {
 
     }
@@ -28,7 +29,7 @@ public final class Utility {
         Font font = null;
         try {
             font = Font.createFont(Font.TRUETYPE_FONT, inputStream);
-            font = font.deriveFont(Font.PLAIN, 50);
+            font = font.deriveFont(Font.PLAIN, Utility.SIZE_OF_FONT);
 
         } catch (IOException | FontFormatException e) {
             //JOptionPane.showMessageDialog(null,e.getMessage());

@@ -15,7 +15,7 @@ import java.util.ArrayList;
  * @author Federico Galdenzi
  *
  */
-public class ShapeCollision implements Collision {
+public class RacketCollision implements CollisionStrategy {
     private List<Racket> rackets;
     private Ball ball;
     private BonusManager bonusManager;
@@ -28,7 +28,7 @@ public class ShapeCollision implements Collision {
      * @param racketOne the racketOne
      * @param racketTwo the racketTwo
      */
-    public ShapeCollision(final Ball ballModel, final BonusManager bm, final Racket racketOne, final Racket racketTwo) {
+    public RacketCollision(final Ball ballModel, final BonusManager bm, final Racket racketOne, final Racket racketTwo) {
         this.ball = ballModel;
         this.bonusManager = bm;
         this.rackets = new ArrayList<>();
@@ -101,7 +101,6 @@ public class ShapeCollision implements Collision {
                                     + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
                     break;
                 default:
-                    System.out.println("ERRORE DEFAULT CASE SWITCH");
                     break;
                 }
             }

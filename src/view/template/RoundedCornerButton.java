@@ -1,5 +1,4 @@
 package src.view.template;
-
 import java.awt.Color;
 import java.awt.GradientPaint;
 import java.awt.Graphics;
@@ -8,52 +7,37 @@ import java.awt.RenderingHints;
 import java.awt.Shape;
 import java.awt.geom.RoundRectangle2D;
 import java.util.Optional;
-
-import javax.swing.Action;
-import javax.swing.Icon;
 import javax.swing.JButton;
-
+/**
+ * 
+ * @author Internet
+ * this class is a customized JButton
+ */
 public class RoundedCornerButton extends JButton {
-    /**
-     * 
-     */
     private static final long serialVersionUID = 4970857045165243579L;
     private static final double ARC_WIDTH  = 16d;
     private static final double ARC_HEIGHT = 16d;
-    protected static final int FOCUS_STROKE = 2;
-    protected final Color fc = new Color(100, 150, 255, 200);
-    protected final Color ac = new Color(230, 230, 230);
-    protected final Color rc = Color.BLUE;
-    protected Shape shape;
-    protected Shape border;
-    protected Shape base;
-    protected RoundedCornerButton() {
-        super();
-    }
-    protected RoundedCornerButton(final Icon icon) {
-        super(icon);
-    }
+    private static final int FOCUS_STROKE = 2;
+    private final Color fc = new Color(100, 150, 255, 200);
+    private final Color ac = new Color(230, 230, 230);
+    private final Color bc = new Color(250, 250, 250);
+    private final Color rc = Color.BLUE;
+    private Shape shape;
+    private Shape border;
+    private Shape base;
+    /**
+     * 
+     * @param text this is the text of the button.
+     */
     public RoundedCornerButton(final String text) {
         super(text);
-    }
-    protected RoundedCornerButton(final Action a) {
-        super(a);
-        //setAction(a);
-    }
-    protected RoundedCornerButton(final String text, final Icon icon) {
-        super(text, icon);
-        //setModel(new DefaultButtonModel());
-        //init(text, icon);
-        //setContentAreaFilled(false);
-        //setBackground(new Color(250, 250, 250));
-        //initShape();
     }
     @Override
     public final void updateUI() {
         super.updateUI();
         setContentAreaFilled(false);
         setFocusPainted(false);
-        setBackground(new Color(250, 250, 250));
+        setBackground(bc);
         initShape();
     }
 

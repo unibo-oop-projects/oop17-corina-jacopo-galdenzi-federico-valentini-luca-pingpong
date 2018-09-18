@@ -8,25 +8,30 @@ import src.observerpattern.ExpiringBonusTimerObserver;
  * when the bonus is applied to the ball it will increment of a constant the X speed.
  * it has no behaviour to handle.
  */
-public class SpeedBonus extends BonusStrategy {
-    
-    public SpeedBonus(final int interval, final int duration) {
-        super(interval,duration);
+public class SpeedBonus extends BonusTimer {
+    /**
+     * This is the constructor of the bonus timer which you have to pass the parameters.
+     * @param ball the ball object
+     * @param observer the ExpiringBonusTimerObserver object, in this case the BonusManager
+     * @param interval the interval of the timer
+     * @param duration the duration of the timer
+     */
+    public SpeedBonus(final Ball ball, final ExpiringBonusTimerObserver observer, final int interval, final int duration) {
+        super(ball, observer, interval, duration);
     }
     @Override
-    protected final void applyBonus(final Ball ball, final ExpiringBonusTimerObserver observer) {
-        super.applyBonus(ball, observer);
-        this.startTimer();
+    public final void applyStrategy() {
+        this.start();
         this.getBall().getProprierty().addToSpeed(GameConstant.BONUS_SPEED_X, 0);
     }
 
     @Override
-    protected final void resetBonus() {
+    public final void resetStrategy() {
         this.getBall().getProprierty().addToSpeed(-GameConstant.BONUS_SPEED_X, 0);
     }
 
     @Override
-    protected final void handleBehaviour() {
+    public final void handleStrategy() {
         return;
     }
 

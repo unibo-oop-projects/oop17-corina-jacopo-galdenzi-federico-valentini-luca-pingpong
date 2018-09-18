@@ -11,7 +11,7 @@ import src.utilities.Direction;
  * The player who take the bonus has the right to have the Giant ball when the ball pass into his lane
  * when the ball pass into the enemy's lane then it becomes a dwarf ball.
  */
-public class SizeBonus extends BonusStrategy {
+public class SizeBonus extends BonusTimer {
     private Rectangle leftLane;
     private int bonusTo = -1;
     private static final int DWARF_DIAMETER = 15;
@@ -21,27 +21,30 @@ public class SizeBonus extends BonusStrategy {
      * @param interval the interval of the timer
      * @param duration the duration of the timer
      */
-    public SizeBonus(int interval, int duration) {
-        super(interval, duration);
+    /**
+     * This is the constructor of the bonus timer which you have to pass the parameters.
+     * @param ball the ball object
+     * @param observer the ExpiringBonusTimerObserver object, in this case the BonusManager
+     * @param interval the interval of the timer
+     * @param duration the duration of the timer
+     */
+    public SizeBonus(final Ball ball, final ExpiringBonusTimerObserver observer, final int interval, final int duration) {
+        super(ball, observer, interval, duration);
     }
     @Override
-    protected final void resetBonus() {
+    public final void resetStrategy() {
         this.getBall().getProprierty().setDiameter(GameConstant.BALL_DIAMETER);
     }
 
     @Override
-    protected final void applyBonus(final Ball ball, final ExpiringBonusTimerObserver observer) {
-        super.applyBonus(ball, observer);
+    public final void applyStrategy() {
         leftLane = new Rectangle(0, 0, this.getBall().getProprierty().getBoundaryWindow().getXBoundLaneRight() / 2, this.getBall().getProprierty().getBoundaryWindow().getYBoundLaneDown());
         if (this.getBall().getProprierty().getXDirection() == Direction.RIGHT) {
             bonusTo = 1;
-            System.out.println("BONUS PRESO DA RACKET1 : SINISTRA");
         } else {
             bonusTo = 2;
-            System.out.println("BONUS PRESO DA RACKET2 : DESTRA");
         }
-        this.startTimer();
-        
+        this.start();
     }
 
     private void setGiantBall() {
@@ -54,9 +57,8 @@ public class SizeBonus extends BonusStrategy {
 
 
     @Override
-    protected final void handleBehaviour() {
+    public final void handleStrategy() {
         if (this.bonusTo == 1) {
-            System.out.println();
             if (leftLane.contains(this.getBall().getShape())) {
                 this.setGiantBall();
             } else {

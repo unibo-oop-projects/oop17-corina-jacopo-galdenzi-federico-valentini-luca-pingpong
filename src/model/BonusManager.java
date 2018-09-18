@@ -20,7 +20,7 @@ import src.utilities.Utility;
  */
 public class BonusManager implements ExpiringBonusTimerObserver {
     private final List<Bonus> generatedBonusList;
-    private final List<BonusStrategy> appliedBonusList;
+    private final List<BonusTimer> appliedBonusList;
     private List<BonusGenerationTimer> bonusGenerationTimers;
     private GraphicBonusShowObserver graphicObs;
     private final int numberOfBonus;
@@ -84,16 +84,6 @@ public class BonusManager implements ExpiringBonusTimerObserver {
         } else {
             Bonus b;
             b = new BonusImpl(new Point(x, y), BonusType.getRandomBonusType(), GameConstant.BONUS_DIAMETER);
-            /*
-            int random = Utility.getRandomNumberInRange(RANDOM_MIN_LIMIT, RANDOM_MAX_LIMIT);
-            if (random >= RANDOM_MIN_LIMIT && random <= 3) {
-                b = new BonusImpl(new Point(x, y), BonusType.SPEED, GameConstant.BONUS_DIAMETER);
-            } else if (random >= 4 && random <= 7) {
-                b = new BonusImpl(new Point(x, y), BonusType.BLINK, GameConstant.BONUS_DIAMETER);
-            } else if (random >= 8 && random <= RANDOM_MAX_LIMIT) { 
-                b = new BonusImpl(new Point(x, y), BonusType.SIZE, GameConstant.BONUS_DIAMETER);
-            }
-            */
             generatedBonusList.add(b);
             return true;
         }
@@ -115,7 +105,6 @@ public class BonusManager implements ExpiringBonusTimerObserver {
         e1 = new Rectangle(a.x, a.y, GameConstant.BONUS_DIAMETER, GameConstant.BONUS_DIAMETER);
         e2 = new Rectangle(b.x, b.y, GameConstant.BONUS_DIAMETER, GameConstant.BONUS_DIAMETER);
         return e1.intersects(e2);
-        //  return ((int) Math.abs(a.distance(b)) >= 0 && (int) Math.abs(a.distance(b)) <= 6);
     }
     /**
      * this method delete the bonus from the playing field.
@@ -136,14 +125,14 @@ public class BonusManager implements ExpiringBonusTimerObserver {
      * this method add to the applied bonus list a bonus passed as parameter.
      * @param bs the bonusStrategy object that want to add.
      */
-    public final void addAppliedBonus(final BonusStrategy bs) {
+    public final void addAppliedBonus(final BonusTimer bs) {
         this.appliedBonusList.add(bs);
     }
     /**
      * this method delete from the applied bonus list a bonus passed as parameter.
      * @param bs the bonusStrategy object that want to delete.
      */
-    public final void deleteAppliedBonus(final BonusStrategy bs) {
+    public final void deleteAppliedBonus(final BonusTimer bs) {
         this.appliedBonusList.remove(bs);
     }
     /**
@@ -152,10 +141,10 @@ public class BonusManager implements ExpiringBonusTimerObserver {
     public final void deleteAllAppliedBonus() {
         /* instantiates a new list of bonusStrategy from the appliedBonusList,
          * it iterates the new list and then it remove the element from the appliedBonusList.*/
-        List<BonusStrategy> copyList = new ArrayList<>(this.appliedBonusList);
+        List<BonusTimer> copyList = new ArrayList<>(this.appliedBonusList);
         copyList.forEach(x -> {
-            x.cancelTimerBonus();
-            x.resetBonus();
+            x.cancel();
+            x.resetStrategy();
             this.deleteAppliedBonus(x);
         });
     }
@@ -163,19 +152,19 @@ public class BonusManager implements ExpiringBonusTimerObserver {
      * this method pause all the timers of the bonus in the appliedBonusList.
      */
     public final void pauseAppliedBonus() {
-        this.appliedBonusList.forEach(bonus -> bonus.pauseTimerBonus());
+        this.appliedBonusList.forEach(bonus -> bonus.pause());
     }
     /**
      * this method resume all the timers of the bonus in the appliedBonusList.
      */
     public final void resumeAppliedBonus() {
-        this.appliedBonusList.forEach(bonus -> bonus.resumeTimerBonus());
+        this.appliedBonusList.forEach(bonus -> bonus.resume());
     }
     /**
      * this method return an unmodifableList of the appliedBonusList.
      * @return a List unmodifiable of appliedBonusList.
      */
-    public final List<BonusStrategy> getAppliedBonus() {
+    public final List<BonusTimer> getAppliedBonus() {
         return Collections.unmodifiableList(this.appliedBonusList);
     }
     /**
@@ -198,7 +187,7 @@ public class BonusManager implements ExpiringBonusTimerObserver {
     }
 
     @Override
-    public final void executeOnBonusTimerExpiration(final BonusStrategy bs) {
+    public final void executeOnBonusTimerExpiration(final BonusTimer bs) {
         this.deleteAppliedBonus(bs);
         this.graphicObs.showHitBonusDescription(BonusType.NONE);
     }

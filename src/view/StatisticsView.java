@@ -19,20 +19,21 @@ import src.resources.ResourcesManagement;
 /**
  * 
  * @author Jacopo Corina
- *
+ * This class represent the StatisticView panel.
  */
 public class StatisticsView extends JPanel {
     private static final long serialVersionUID = 3981656308122611782L;
     private JTable table;
     private DefaultTableModel model;
     private JScrollPane scrollPane;
-
+    private static final int CONSTANT_HEIGHT_DEFAULT = 800;
     /**
      * this is the constructor method of StatisticsView class.
      */
     public StatisticsView() {
         this.setLayout(new GridLayout(1, 1));
     }
+
     /**
      * Fills a table with the match score history.
      */
@@ -47,8 +48,9 @@ public class StatisticsView extends JPanel {
             });
         }
     }
+
     /**
-     * 
+     * this method set the columnsName.
      */
     public void setColumnsName() {
         model = new MyModel();
@@ -57,6 +59,7 @@ public class StatisticsView extends JPanel {
         model.addColumn(model.getColumnName(2));
         model.addColumn(model.getColumnName(3));
     }
+
     /**
      * Creates table graphics with the model previously filled.
      */
@@ -64,11 +67,12 @@ public class StatisticsView extends JPanel {
         table = new JTable(model);
         final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
         final int sh = (int) screen.getHeight();
-        table.setRowHeight(table.getRowHeight() * sh / 800);
+        table.setRowHeight(table.getRowHeight() * sh / StatisticsView.CONSTANT_HEIGHT_DEFAULT);
         scrollPane = new JScrollPane(table);
         scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
         this.add(scrollPane);
     }
+
     /**
      * Delete table graphics.
      */

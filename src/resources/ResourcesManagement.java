@@ -41,7 +41,6 @@ public final class ResourcesManagement {
     private static InputStream buildResourceStream(final String str) {
 
         InputStream s = ResourcesManagement.class.getClassLoader().getResourceAsStream("resources" + FILE_SEPARATOR + str);
-      //  System.out.println(ResourcesManagement.class.getResource(FILE_SEPARATOR+"resources"+FILE_SEPARATOR+str).getPath());
         return s;
     }
     /**

@@ -9,14 +9,14 @@ import src.model.GameConstant;
 /**
  * 
  * @author Federico Galdenzi
- *
+ * This class represent the bonus in the MatchZone.
  */
 public class BonusView {
     private Ellipse2D bonus;
     private BonusType type;
 
     /**
-     * 
+     * This is the constructor of the BonusView class.
      * @param p the position of the graphic bonus
      */
     public BonusView(final Point p) {
@@ -25,7 +25,7 @@ public class BonusView {
     }
 
     /**
-     * 
+     * This is the constructor of the BonusView class.
      * @param p the position of the graphic bonus
      * @param bt the type of the bonus
      * 
@@ -35,7 +35,6 @@ public class BonusView {
         this.type = bt;
         this.drawBonus(p.x, p.y, GameConstant.BONUS_DIAMETER);
     }
-
     private void drawBonus(final int bonusX, final int bonusY, final int radius) {
         this.bonus.setFrame(bonusX, bonusY, radius, radius);
     }

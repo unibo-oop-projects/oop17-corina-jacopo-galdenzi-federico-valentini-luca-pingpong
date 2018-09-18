@@ -9,10 +9,10 @@ import src.model.BonusCollision;
 import src.model.BonusManager;
 import src.model.BonusType;
 import src.model.BorderCollision;
-import src.model.Collision;
+import src.model.CollisionStrategy;
 import src.model.GameConstant;
 import src.model.Racket;
-import src.model.ShapeCollision;
+import src.model.RacketCollision;
 import src.observerpattern.GraphicBonusShowObserver;
 import src.observerpattern.ObservableGraphicBonusShow;
 import src.observerpattern.ObservableScoreUpdate;
@@ -29,7 +29,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate, Observab
     private Ball ballModel;
     private BallView ballView;
     private ScoreUpdateObserver obs;
-    private List<Collision> collisionList;
+    private List<CollisionStrategy> collisionList;
 
     private BonusManager bm;
     private GraphicBonusShowObserver graphicObs;
@@ -57,7 +57,7 @@ public class BallAgent extends Thread implements ObservableScoreUpdate, Observab
 
         collisionList = new ArrayList<>();
         collisionList.add(new BorderCollision(ballModel));
-        collisionList.add(new ShapeCollision(ballModel, bm, racketOne, racketTwo));
+        collisionList.add(new RacketCollision(ballModel, bm, racketOne, racketTwo));
         collisionList.add(new BonusCollision(ballModel, bm));
 
     }

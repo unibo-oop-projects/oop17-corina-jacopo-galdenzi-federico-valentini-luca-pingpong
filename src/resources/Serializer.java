@@ -46,7 +46,6 @@ public class Serializer {
             mainOutputStream = new ObjectOutputStream(ResourcesManagement.getScoreHistoryOutputStream());
             mainOutputStream.writeObject(list);
             mainOutputStream.close();
-            System.out.println("Object has been serialized");
         } catch (IOException e) {
             e.printStackTrace();
         }

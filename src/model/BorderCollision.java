@@ -11,7 +11,7 @@ import src.utilities.Direction;
  * This class implements the Collision interface.
  * it provides method that handle if the ball it will collide with the border (UP and DOWN) of the playing field.
  */
-public class BorderCollision implements Collision {
+public class BorderCollision implements CollisionStrategy {
     private Ball ball;
     private Optional<Point> collisionPoint;
     private boolean canMove;

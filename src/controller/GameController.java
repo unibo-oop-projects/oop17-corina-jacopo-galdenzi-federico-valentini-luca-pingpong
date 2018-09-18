@@ -163,7 +163,6 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
                 if (newPanel.equals(theView.getStatisticsView().getName())) {
                     theView.getStatisticsView().removeTable();
                 }
-                //System.out.println("il precedente e' :"+s);
                 ResourcesManagement.playSound(ResourcesManagement.getMenuButtonSoundStream());
                 this.goToPanel(s);
             });
@@ -243,7 +242,6 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
             ball.resumeThread();
             move.resumeThread();
             rAgent.ifPresent(x -> x.resumeThread());
-            System.out.println("ripreso");
             goToPanel(theView.getGameView().getName());
         }
         public void invokePauseMenu() {
@@ -256,9 +254,7 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
     private class OptionsManager {
         public void applyColorOptions() {
             COLORSTRINGS s = theView.getOptionsView().changingElement();
-            System.out.println("Element combobox selected: " + s.toString());
             Color c = theView.getOptionsView().getChoosenColor();
-            System.out.println("Color selected: " + c.toString());
             if (COLORSTRINGS.BallColor.equals(s)) {
                 options.setBallColor(c);
             } else if (COLORSTRINGS.Player1Color.equals(s)) {
