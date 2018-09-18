@@ -6,7 +6,7 @@ import src.observerpattern.TimerObserver;
  * @author Jacopo Corina
  *
  */
-public interface GameModel {
+public interface GameStatus {
     /**
      * Sets the timer value.
      *

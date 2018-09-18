@@ -5,17 +5,17 @@ import java.awt.Point;
 import src.model.Ball;
 import src.model.Racket;
 import src.utilities.Direction;
-import src.view.View;
+import src.view.ViewManager;
 
 /**
  * this class represents the racket agent.
  * 
  * @author Luca Valentini
  */
-public class RacketAgent extends Thread implements ThreadManagement {
+public class IARacketAgentImpl implements IARacketAgent, ThreadManagement {
     private Ball b;
     private Racket player2;
-    private View theView;
+    private ViewManager theView;
     private Direction lastDirection;
     private int waitingTime;
     private boolean stopped;
@@ -29,7 +29,7 @@ public class RacketAgent extends Thread implements ThreadManagement {
      * @param v represents the view of the game
      * @param waitingTime is used to fall asleep the racket
      */
-    public RacketAgent(final Ball ballModel, final Racket player2, final View v, final int waitingTime) {
+    public IARacketAgentImpl(final Ball ballModel, final Racket player2, final ViewManager v, final int waitingTime) {
         this.b = ballModel;
         this.player2 = player2;
         this.theView = v;
@@ -58,7 +58,7 @@ public class RacketAgent extends Thread implements ThreadManagement {
                     theView.getMatchZone().movePlayer(p, 2);
                 }
                 p = null;
-                sleep(waitingTime);
+                Thread.sleep(waitingTime);
                 synchronized (this) {
                     if (suspended) {
                         wait();

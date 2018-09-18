@@ -4,7 +4,7 @@ package src.controller;
  * @author Luca Valentini
  *
  */
-public interface Move extends ThreadManagement, Runnable {
+public interface RacketsMovement extends ThreadManagement, Runnable {
     /**
      * this is a set method to upPlayer1.
      * @param upPlayer1 the upPlayer1 to set
@@ -25,8 +25,5 @@ public interface Move extends ThreadManagement, Runnable {
      * @param upPlayer2 the upPlayer2 to set
      */
     void setUpPlayer2(boolean upPlayer2);
-    /**
-     * 
-     */
-    void start();
+ 
 }

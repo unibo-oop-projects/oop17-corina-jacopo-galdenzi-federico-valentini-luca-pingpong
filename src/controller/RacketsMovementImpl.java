@@ -6,16 +6,16 @@ import java.util.Optional;
 import src.model.GameConstant;
 import src.model.Racket;
 import src.utilities.Direction;
-import src.view.View;
+import src.view.ViewManager;
 /**
  * 
  * @author Luca Valentini
  *
  */
-public class MoveImpl extends Thread implements Move {
+public class RacketsMovementImpl implements RacketsMovement {
     private Racket player1;
     private Optional<Racket> player2;
-    private View theView;
+    private ViewManager theView;
     private boolean upPlayer1;
     private boolean downPlayer1;
     private boolean upPlayer2;
@@ -27,7 +27,7 @@ public class MoveImpl extends Thread implements Move {
      * @param player1 is the left racket controlled by human player
      * @param theView represents the view of the game
      */
-    public MoveImpl(final Racket player1, final View theView) {
+    public RacketsMovementImpl(final Racket player1, final ViewManager theView) {
         this.player1 = player1;
         this.theView = theView;
         this.upPlayer1 = false;
@@ -44,7 +44,7 @@ public class MoveImpl extends Thread implements Move {
      * @param player2 is the right racket controlled by human player
      * @param theView represents the view of the game
      */
-    public MoveImpl(final Racket player1, final Racket player2, final View theView) {
+    public RacketsMovementImpl(final Racket player1, final Racket player2, final ViewManager theView) {
         this.player1 = player1;
         this.theView = theView;
         this.upPlayer1 = false;
@@ -71,10 +71,6 @@ public class MoveImpl extends Thread implements Move {
         this.upPlayer2 = upPlayer2;
     }
     @Override
-    public final void start() {
-        super.start();
-    }
-    @Override
     public final void run() {
         while (!stopped) {
             try {
@@ -98,7 +94,7 @@ public class MoveImpl extends Thread implements Move {
                     p = player2.get().move(Direction.UP);
                     theView.getMatchZone().movePlayer(p, 2);
                 }
-                sleep(GameConstant.WAITING_TIME_PLAYER);
+                Thread.sleep(GameConstant.WAITING_TIME_PLAYER);
                 synchronized (this) {
                     if (suspended) {
                        wait();

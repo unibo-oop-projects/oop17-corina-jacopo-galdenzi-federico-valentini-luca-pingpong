@@ -18,9 +18,9 @@ public class OptionsValues {
      * Instantiates a new options values.
      */
     public OptionsValues() {
-        backgroundColor = Color.WHITE;
-        racket1Color = Color.BLACK;
-        racket2Color = Color.BLACK;
+        backgroundColor = Color.BLACK;
+        racket1Color = Color.WHITE;
+        racket2Color = Color.WHITE;
         ballColor = Color.RED;
         soundEnabled = false;
         maxScore = GameConstant.VALUE_NOT_SET;
