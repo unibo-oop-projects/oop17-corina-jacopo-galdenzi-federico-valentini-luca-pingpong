@@ -3,8 +3,8 @@ package src.view;
 import java.awt.Point;
 import java.awt.geom.Ellipse2D;
 
-import src.model.BonusType;
 import src.model.GameConstant;
+import src.utilities.BonusType;
 
 /**
  * 

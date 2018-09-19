@@ -21,8 +21,8 @@ public class ScoreImpl implements Score {
     public ScoreImpl(final ScoreImpl s) {
         this.player1Name = new String(s.getPlayer1Name());
         this.player2Name = new String(s.getPlayer2Name());
-        this.score1 = s.getScore1();
-        this.score2 = s.getScore2();
+        this.score1 = s.getScorePlayer1();
+        this.score2 = s.getScorePlayer2();
         this.max = s.getMaximumScore();
     }
 
@@ -74,11 +74,11 @@ public class ScoreImpl implements Score {
         max = n;
     }
     @Override
-    public final int getScore1() {
+    public final int getScorePlayer1() {
         return score1;
     }
     @Override
-    public final int getScore2() {
+    public final int getScorePlayer2() {
         return score2;
     }
     @Override
@@ -130,7 +130,7 @@ public class ScoreImpl implements Score {
 
     @Override
     public final String toString() {
-        return this.getPlayer1Name() + ":" + this.getScore1() + " - " + this.getPlayer2Name() + ":" + this.getScore2();
+        return this.getPlayer1Name() + ":" + this.getScorePlayer1() + " - " + this.getPlayer2Name() + ":" + this.getScorePlayer2();
     }
 
     @Override

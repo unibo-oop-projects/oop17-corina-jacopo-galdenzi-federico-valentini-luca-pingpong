@@ -41,7 +41,7 @@ public class StatisticsView extends JPanel {
         List<Score> l = ResourcesManagement.getScoreHistory();
         if (l != null) {
             List<Object[]> l2 = l.stream()
-                    .map(e -> new Object[] { e.getPlayer1Name(), e.getScore1(), e.getPlayer2Name(), e.getScore2() })
+                    .map(e -> new Object[] { e.getPlayer1Name(), e.getScorePlayer1(), e.getPlayer2Name(), e.getScorePlayer2() })
                     .collect(Collectors.toList());
             l2.iterator().forEachRemaining(e -> {
                 model.addRow(e);

@@ -15,10 +15,10 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 import src.model.Bonus;
-import src.model.BonusType;
 import src.model.GameConstant;
 import src.model.OptionsValues;
 import src.observerpattern.GraphicBonusShowObserver;
+import src.utilities.BonusType;
 
 /**
  * 

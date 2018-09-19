@@ -1,29 +1,21 @@
 package src.model;
+import src.memento.MementoUser;
 import src.observerpattern.ExpiringMatchTimerObserver;
 import src.observerpattern.TimerObserver;
+
 /**
  * 
  * @author Jacopo Corina
  *
  */
-public interface GameStatus {
+public interface GameStatus extends MementoUser {
     /**
      * Sets the timer value.
      *
      * @param timerValue the new timer value
      */
     void setTimerValue(int timerValue);
-    /**
-     * Sets the timer observer.
-     *
-     * @param obs the new timer observer
-     */
-    void setTimerObserver(TimerObserver obs);
-    /**
-     * 
-     * @param obs observer
-     */
-    void setExpiringTimerObserver(ExpiringMatchTimerObserver obs);
+
     /**
      * Sets the maximum score.
      *
@@ -112,6 +104,15 @@ public interface GameStatus {
      * @return the score
      */
    Score getScore();
+   /**
+    * @param obs a timer observer
+    */
+   void passObserverToTimer(TimerObserver obs);
+   /**
+    * 
+    * @param obs an expiring match timer observer
+    */
+   void passObserverToExpiringTimer(ExpiringMatchTimerObserver obs);
 }
 
 

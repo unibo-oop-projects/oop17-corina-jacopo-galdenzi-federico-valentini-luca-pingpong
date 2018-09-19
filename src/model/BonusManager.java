@@ -9,6 +9,7 @@ import java.util.Random;
 
 import src.observerpattern.ExpiringBonusTimerObserver;
 import src.observerpattern.GraphicBonusShowObserver;
+import src.utilities.BonusType;
 import src.utilities.Utility;
 /**
  * 

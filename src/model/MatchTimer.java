@@ -33,8 +33,8 @@ public class MatchTimer extends Timer implements ObservableTimer, ObservableExpi
      *
      * @param interval the interval
      * @param duration the duration
-     * @param obs the obs
-     * @param obs2 the obs 2
+     * @param obs the timer observer
+     * @param obs2 the expiring timer observer
      */
     public MatchTimer(final long interval, final long duration, final TimerObserver obs, final ExpiringMatchTimerObserver obs2) {
         super(interval, duration);

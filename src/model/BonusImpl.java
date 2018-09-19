@@ -2,6 +2,8 @@ package src.model;
 
 import java.awt.Point;
 
+import src.utilities.BonusType;
+
 /**
  * 
  * @author Federico Galdenzi

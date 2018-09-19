@@ -3,7 +3,7 @@ package src.observerpattern;
 import java.awt.Point;
 
 import src.model.Bonus;
-import src.model.BonusType;
+import src.utilities.BonusType;
 /**
  * 
  * @author Jacopo Corina

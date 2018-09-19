@@ -91,7 +91,6 @@ public class BallImpl implements Ball {
     }
     @Override
     public final int getNewPointTo() {
-        // TODO Auto-generated method stub
         return this.newPointTo;
     }
 

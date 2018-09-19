@@ -57,7 +57,9 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
         this.theView = theView;
         this.options = new OptionsValues();
         this.optManager = new OptionsManagerImpl();
-        this.theModel = new GameStatusImpl(this, this, options.getTimerSeconds(), options.getMaxScore());
+        this.theModel = new GameStatusImpl(options.getTimerSeconds(), options.getMaxScore());
+        theModel.passObserverToTimer(GameController.this);
+        theModel.passObserverToExpiringTimer(GameController.this);
         theView.getMatchZone().setOptionsValues(options);
         pm = new PauseManagerImpl();
         this.event = new MyKeyEvent(this);
@@ -325,11 +327,11 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
             options.setTimerSeconds(time);
             theModel.setMaximumScore(score);
             if (score == GameConstant.VALUE_NOT_SET) {
-                theModel.setTimerObserver(GameController.this);
-                theModel.setExpiringTimerObserver(GameController.this);
+                theModel.passObserverToTimer(GameController.this);
+                theModel.passObserverToExpiringTimer(GameController.this);
             } else {
-                theModel.setTimerObserver(null);
-                theModel.setExpiringTimerObserver(null);
+                theModel.passObserverToTimer(null);
+                theModel.passObserverToExpiringTimer(null);
             }
             theModel.setTimerValue(time);
             theView.getMatchZone().setOptionsValues(options);

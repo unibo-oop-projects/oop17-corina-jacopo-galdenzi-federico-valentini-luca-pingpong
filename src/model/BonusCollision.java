@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import src.utilities.BonusType;
 import src.utilities.Utility;
 
 /**

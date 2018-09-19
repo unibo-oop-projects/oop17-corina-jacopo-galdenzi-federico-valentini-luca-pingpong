@@ -7,7 +7,6 @@ import java.util.List;
 import src.model.Ball;
 import src.model.BonusCollision;
 import src.model.BonusManager;
-import src.model.BonusType;
 import src.model.BorderCollision;
 import src.model.CollisionStrategy;
 import src.model.GameConstant;
@@ -18,6 +17,7 @@ import src.observerpattern.ObservableGraphicBonusShow;
 import src.observerpattern.ObservableScoreUpdate;
 import src.observerpattern.ScoreUpdateObserver;
 import src.resources.ResourcesManagement;
+import src.utilities.BonusType;
 import src.view.BallView;
 /**
  * 

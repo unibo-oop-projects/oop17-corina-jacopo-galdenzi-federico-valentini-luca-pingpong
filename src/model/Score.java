@@ -43,14 +43,14 @@ public interface Score extends Serializable {
      *
      * @return the player1's score.
      */
-    int getScore1();
+    int getScorePlayer1();
 
      /**
      * Gets the player2's score.
      *
      * @return the player2's score
      */
-    int getScore2();
+    int getScorePlayer2();
 
     /**
      * Sets the player1 name.
