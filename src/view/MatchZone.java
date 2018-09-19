@@ -155,7 +155,7 @@ public class MatchZone extends JPanel implements GraphicBonusShowObserver {
      */
     public final void showRemainingTime(final int n) {
         SwingUtilities.invokeLater(() -> {
-            time.setText(String.valueOf(n));
+            time.setText("Remaining time: " + String.valueOf(n));
         });
     }
     /**
