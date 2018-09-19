@@ -8,7 +8,7 @@ import src.utilities.Direction;
 import src.view.ViewManager;
 
 /**
- * this class represents the racket agent.
+ * this class represent the racket agent and allows to move racket in the game field.
  * 
  * @author Luca Valentini
  */
@@ -25,12 +25,9 @@ public class IARacketAgentImpl implements IARacketAgent, ThreadManagement {
      * it is the constructor method.
      * 
      * @param ballModel the ballModel.
-     * @param player2
-     *            is the racket controlled by the cpu
-     * @param v
-     *            represents the view of the game
-     * @param waitingTime
-     *            is used to fall asleep the racket
+     * @param player2 is the racket controlled by the cpu
+     * @param v represents the view of the game
+     * @param waitingTime is used to fall asleep the racket
      */
     public IARacketAgentImpl(final Ball ballModel, final Racket player2, final ViewManager v, final int waitingTime) {
         this.b = ballModel;
