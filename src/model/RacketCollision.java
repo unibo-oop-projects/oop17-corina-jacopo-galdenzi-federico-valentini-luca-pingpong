@@ -18,46 +18,56 @@ import java.util.ArrayList;
 public class RacketCollision implements CollisionStrategy {
     private List<Racket> rackets;
     private Ball ball;
-    private BonusManager bonusManager;
-    private boolean canMove;
     private Optional<Point> collisionPoint;
+
     /**
      * this is the constructor of ShapeCollision.
-     * @param ballModel the ball
-     * @param bm the BonusManager
-     * @param racketOne the racketOne
-     * @param racketTwo the racketTwo
+     * 
+     * @param ballModel
+     *            the ball
+     * @param racketOne
+     *            the racketOne
+     * @param racketTwo
+     *            the racketTwo
      */
-    public RacketCollision(final Ball ballModel, final BonusManager bm, final Racket racketOne, final Racket racketTwo) {
+    public RacketCollision(final Ball ballModel, final Racket racketOne, final Racket racketTwo) {
         this.ball = ballModel;
-        this.bonusManager = bm;
         this.rackets = new ArrayList<>();
         this.rackets.add(racketOne);
         this.rackets.add(racketTwo);
     }
 
     private boolean check() {
+
         if (this.ball.getProprierty().getXDirection() == Direction.LEFT) {
             if (this.rackets.get(0).getBoundRacket().intersects(this.ball.getShape())) {
+                this.ball.getProprierty().setX(this.rackets.get(0).getXDown());
+
                 return true;
             }
         } else {
             if (this.rackets.get(1).getBoundRacket().intersects(this.ball.getShape())) {
+                this.ball.getProprierty().setX(this.rackets.get(1).getXUp() - this.ball.getProprierty().getDiameter());
+
                 return true;
             }
         }
         return false;
     }
 
-    private void bounce() {
+    /**
+     * the method used to do the bounce effect of the ball who collide with the
+     * racket.
+     * 
+     * @param numberOfSpeedBonus
+     *            the number of speedBonus applied to the ball.
+     */
+    public final void bounce(final int numberOfSpeedBonus) {
         int player;
         int firstSection;
         int constant;
-        int numberOfSpeedBonus = (int) this.bonusManager.getAppliedBonus().stream()
-                .filter(x -> x.getClass().isAssignableFrom(SpeedBonus.class)).count();
         Random rnd = new Random();
         List<Rectangle> listSec = new ArrayList<>();
-
         player = (this.ball.getProprierty().getXDirection() == Direction.LEFT) ? 0 : 1;
         firstSection = this.rackets.get(player).getYUp();
         constant = this.rackets.get(player).getHeight() / GameConstant.NUMBER_OF_SECTION_BAR;
@@ -67,11 +77,11 @@ public class RacketCollision implements CollisionStrategy {
                     this.rackets.get(player).getWidth(), constant));
             firstSection = (int) (firstSection + constant);
         }
-
         for (int i = 0; i < GameConstant.NUMBER_OF_SECTION_BAR; i++) {
             if (listSec.get(i).intersects(this.ball.getShape())) {
                 switch (i) {
                 case 0:
+                    System.out.println("caso alto");
                     if (this.ball.getProprierty().getYDirection() != Direction.UP) {
                         this.ball.getProprierty().changeYDirection();
                     }
@@ -84,11 +94,13 @@ public class RacketCollision implements CollisionStrategy {
                                     + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
                     break;
                 case 1:
+                    System.out.println("caso centro");
                     this.ball.getProprierty().setSpeedY(0);
                     this.ball.getProprierty().setSpeedX(
                             GameConstant.BALL_MAX_SPEED_X + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
                     break;
                 case 2:
+                    System.out.println("caso basso");
                     if (this.ball.getProprierty().getYDirection() != Direction.DOWN) {
                         this.ball.getProprierty().changeYDirection();
                     }
@@ -100,8 +112,8 @@ public class RacketCollision implements CollisionStrategy {
                                     + GameConstant.BALL_MEDIUM_SPEED_X
                                     + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
                     break;
-                default:
-                    break;
+                 default:
+                     break;
                 }
             }
         }
@@ -111,15 +123,13 @@ public class RacketCollision implements CollisionStrategy {
     @Override
     public final boolean hasCollision() {
         if (check()) {
-            this.bounce();
             collisionPoint = Optional.of(new Point(this.ball.getProprierty().getX(), this.ball.getProprierty().getY()));
-            this.canMove = true;
             return true;
         }
         collisionPoint = Optional.empty();
-        this.canMove = true;
         return false;
     }
+
     @Override
     public final Optional<Point> getCollisionPoint() {
         return this.collisionPoint;
@@ -127,6 +137,6 @@ public class RacketCollision implements CollisionStrategy {
 
     @Override
     public final boolean canBallMove() {
-        return this.canMove;
+        return true;
     }
 }

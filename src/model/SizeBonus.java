@@ -38,7 +38,7 @@ public class SizeBonus extends BonusTimer {
 
     @Override
     public final void applyStrategy() {
-        leftLane = new Rectangle(0, 0, this.getBall().getProprierty().getBoundaryWindow().getXBoundLaneRight() / 2, this.getBall().getProprierty().getBoundaryWindow().getYBoundLaneDown());
+        leftLane = new Rectangle(0, 0 - this.getBall().getProprierty().getDiameter(), this.getBall().getProprierty().getBoundaryWindow().getXBoundLaneRight() / 2, this.getBall().getProprierty().getBoundaryWindow().getYBoundLaneDown() + this.getBall().getProprierty().getDiameter());
         if (this.getBall().getProprierty().getXDirection() == Direction.RIGHT) {
             bonusTo = 1;
         } else {

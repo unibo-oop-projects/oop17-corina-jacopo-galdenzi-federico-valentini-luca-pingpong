@@ -3,12 +3,10 @@ package src.model;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.geom.Ellipse2D;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import src.utilities.BonusType;
-import src.utilities.Utility;
 
 /**
  * 
@@ -17,7 +15,8 @@ import src.utilities.Utility;
  */
 public class BonusCollision implements CollisionStrategy {
     private Ball ball;
-    private BonusManager bonusManager;
+    //private BonusManager bonusManager;
+    private List<Bonus> bonusGeneratedList;
     private Optional<Bonus> hitBonus;
 
     /**
@@ -25,12 +24,12 @@ public class BonusCollision implements CollisionStrategy {
      * 
      * @param ball
      *            the Ball object
-     * @param bm
-     *            the BonusManager object
+     * @param bonusGeneratedList
+     *            the list of the bonus generated.
      */
-    public BonusCollision(final Ball ball, final BonusManager bm) {
+    public BonusCollision(final Ball ball, final List<Bonus> bonusGeneratedList) {
         this.ball = ball;
-        this.bonusManager = bm;
+        this.bonusGeneratedList = bonusGeneratedList;
         this.hitBonus = Optional.empty();
     }
 
@@ -38,64 +37,24 @@ public class BonusCollision implements CollisionStrategy {
     public final boolean hasCollision() {
         Rectangle ballBound = new Rectangle(this.ball.getProprierty().getX(), this.ball.getProprierty().getY(),
                 this.ball.getProprierty().getDiameter(), this.ball.getProprierty().getDiameter());
-        List<Bonus> copyList = new ArrayList<>(this.bonusManager.getGeneratedBonusList());
-        this.hitBonus = copyList.stream()
+        //List<Bonus> copyList = new ArrayList<>(this.bonusManager.getGeneratedBonusList());
+        this.hitBonus = bonusGeneratedList.stream()
                 .filter(bonus -> getBounds(bonus.getPosition(), bonus.getDiameter()).intersects(ballBound)).findFirst();
         if (hitBonus.isPresent()) {
+            /**
+             * Se il bonus è presente, mi basta gestire l'applicazione del bonus all'interno del bonus manager
+             * questo metodo viene utilizzato all'interno di ballAgentImpl
+             * trasporta il metodo applyBonusStrategy in bonusManager
+             */
+            /**
             this.applyBonusStrategy(hitBonus.get().getType());
             this.bonusManager.deleteGeneratedBonus(hitBonus.get().getPosition());
             Optional.of(hitBonus.get().getPosition());
+            */
             return true;
         }
         this.hitBonus = Optional.empty();
         return false;
-    }
-
-    private void applyBonusStrategy(final BonusType bt) {
-        boolean appliable = false;
-        BonusTimer bs = null;
-        if (bt == BonusType.SPEED) {
-            bs = new SpeedBonus(this.ball, this.bonusManager,
-                    GameConstant.SPEED_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST,
-                    GameConstant.SPEED_BONUS_TIMER_DURATION * Utility.MSEC_CONST);
-        } else if (bt == BonusType.BLINK) {
-            bs = new BlinkingBonus(this.ball, this.bonusManager,
-                    (int) Math.round(GameConstant.BLINKING_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST),
-                    GameConstant.BLINKING_BONUS_TIMER_DURATION * Utility.MSEC_CONST);
-        } else if (bt == BonusType.SIZE) {
-            bs = new SizeBonus(this.ball, this.bonusManager,
-                    (int) Math.round(GameConstant.SIZE_BONUS_TIMER_INTERVAL * Utility.MSEC_CONST),
-                    GameConstant.SIZE_BONUS_TIMER_DURATION * Utility.MSEC_CONST);
-        }
-        if (bs != null) {
-
-            if (bs.getClass().isAssignableFrom(SpeedBonus.class)) {
-                if ((this.bonusManager.getAppliedBonus().stream()
-                        .filter(x -> x.getClass().isAssignableFrom(SpeedBonus.class)).count() < 2)) {
-                    appliable = true;
-                } /*else {
-                    System.out.println("Speed bonus limit number reached");
-                }*/
-            } else if (bs.getClass().isAssignableFrom(BlinkingBonus.class)) {
-                if (this.bonusManager.getAppliedBonus().stream()
-                        .noneMatch(x -> x.getClass().isAssignableFrom(BlinkingBonus.class))) {
-                    appliable = true;
-                } /*else {
-                    System.out.println("blinking bonus already applied");
-                }*/
-            } else if (bs.getClass().isAssignableFrom(SizeBonus.class)) {
-                if (this.bonusManager.getAppliedBonus().stream()
-                        .noneMatch(x -> x.getClass().isAssignableFrom(SizeBonus.class))) {
-                    appliable = true;
-                } /*else {
-                    System.out.println("sizebonus already applied");
-                }*/
-            }
-            if (appliable) {
-                bs.applyStrategy();
-                this.bonusManager.addAppliedBonus(bs);
-            }
-        }
     }
 
     private Ellipse2D getBounds(final Point p, final int diameter) {
@@ -120,8 +79,15 @@ public class BonusCollision implements CollisionStrategy {
      */
     public Optional<BonusType> getHitBonusType() {
         if (this.hitBonus.isPresent()) {
-            return Optional.of(hitBonus.get().getType());
+            return Optional.of(this.hitBonus.get().getType());
         }
         return Optional.empty();
+    }
+    /**
+     * This method return the hitBonus field of the class.
+     * @return the Bonus hitted.
+     */
+    public Optional<Bonus> getHitBonus() {
+        return this.hitBonus;
     }
 }

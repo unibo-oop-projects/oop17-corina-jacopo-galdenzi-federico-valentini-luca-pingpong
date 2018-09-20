@@ -13,7 +13,6 @@ import org.junit.Test;
 
 import src.model.Ball;
 import src.model.BallImpl;
-import src.model.BonusManager;
 import src.model.BorderCollision;
 import src.model.Boundary;
 import src.model.CollisionStrategy;
@@ -122,12 +121,13 @@ public class TestJUnit {
         }
         Racket racket = new RacketImpl(ball.getProprierty().getX() - 100, screenY / 2, racketWidth, racketHeight,
                 boundary);
-        CollisionStrategy collision = new RacketCollision(ball, new BonusManager(0, boundary, null), racket, null);
+        CollisionStrategy collision = new RacketCollision(ball, racket, null);
         while (!racket.getBoundRacket().intersects(ball.getShape())) {
             assertFalse(collision.hasCollision());
             ball.move();
         }
         assertTrue(collision.hasCollision());
+        ((RacketCollision) collision).bounce(0);
         assertTrue(ball.getProprierty().getXDirection() == Direction.RIGHT);
 
     }
@@ -143,12 +143,13 @@ public class TestJUnit {
         }
         Racket racket = new RacketImpl(ball.getProprierty().getX() + 100, screenY / 2, racketWidth, racketHeight,
                 boundary);
-        CollisionStrategy collision = new RacketCollision(ball, new BonusManager(0, boundary, null), null, racket);
+        CollisionStrategy collision = new RacketCollision(ball, null, racket);
         while (!racket.getBoundRacket().intersects(ball.getShape())) {
             assertFalse(collision.hasCollision());
             ball.move();
         }
         assertTrue(collision.hasCollision());
+        ((RacketCollision) collision).bounce(0);
         assertTrue(ball.getProprierty().getXDirection() == Direction.LEFT);
     }
     /**
