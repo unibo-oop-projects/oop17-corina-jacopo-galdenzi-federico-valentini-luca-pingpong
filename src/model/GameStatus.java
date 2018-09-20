@@ -35,18 +35,6 @@ public interface GameStatus extends MementoUser {
      */
     void setPlayer2Name(String s);
     /**
-     * Save previous panel name.
-     *
-     * @param panelName the panel name
-     */
-    void savePreviousPanelName(String panelName);
-    /**
-     * Gets the previous panel name.
-     *
-     * @return the previous panel name
-     */
-    String getPreviousPanelName();
-    /**
      * Adds the score player1.
      */
     void addScorePlayer1();
