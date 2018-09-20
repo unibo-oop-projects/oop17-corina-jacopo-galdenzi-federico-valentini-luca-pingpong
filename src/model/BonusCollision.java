@@ -73,23 +73,23 @@ public class BonusCollision implements CollisionStrategy {
                 if ((this.bonusManager.getAppliedBonus().stream()
                         .filter(x -> x.getClass().isAssignableFrom(SpeedBonus.class)).count() < 2)) {
                     appliable = true;
-                } else {
+                } /*else {
                     System.out.println("Speed bonus limit number reached");
-                }
+                }*/
             } else if (bs.getClass().isAssignableFrom(BlinkingBonus.class)) {
                 if (this.bonusManager.getAppliedBonus().stream()
                         .noneMatch(x -> x.getClass().isAssignableFrom(BlinkingBonus.class))) {
                     appliable = true;
-                } else {
+                } /*else {
                     System.out.println("blinking bonus already applied");
-                }
+                }*/
             } else if (bs.getClass().isAssignableFrom(SizeBonus.class)) {
                 if (this.bonusManager.getAppliedBonus().stream()
                         .noneMatch(x -> x.getClass().isAssignableFrom(SizeBonus.class))) {
                     appliable = true;
-                } else {
+                } /*else {
                     System.out.println("sizebonus already applied");
-                }
+                }*/
             }
             if (appliable) {
                 bs.applyStrategy();
