@@ -81,7 +81,7 @@ public class RacketCollision implements CollisionStrategy {
             if (listSec.get(i).intersects(this.ball.getShape())) {
                 switch (i) {
                 case 0:
-                    System.out.println("caso alto");
+                    //System.out.println("caso alto");
                     if (this.ball.getProprierty().getYDirection() != Direction.UP) {
                         this.ball.getProprierty().changeYDirection();
                     }
@@ -94,13 +94,13 @@ public class RacketCollision implements CollisionStrategy {
                                     + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
                     break;
                 case 1:
-                    System.out.println("caso centro");
+                    //System.out.println("caso centro");
                     this.ball.getProprierty().setSpeedY(0);
                     this.ball.getProprierty().setSpeedX(
                             GameConstant.BALL_MAX_SPEED_X + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
                     break;
                 case 2:
-                    System.out.println("caso basso");
+                   // System.out.println("caso basso");
                     if (this.ball.getProprierty().getYDirection() != Direction.DOWN) {
                         this.ball.getProprierty().changeYDirection();
                     }

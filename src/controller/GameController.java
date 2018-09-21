@@ -51,7 +51,7 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
     private Thread comRacketAgent;
     /**
      * it is the constructor method of GameController.
-     * @param theView 
+     * @param theView the view manager
      */
     public GameController(final ViewManager theView) {
         this.theView = theView;
@@ -197,28 +197,28 @@ public class GameController implements TimerObserver, ExpiringMatchTimerObserver
     }
     /**
      * set upPlayer1 true or false.
-     * @param b 
+     * @param b  true or false value
      */
     public final void setUpPlayer1(final boolean b) {
         this.move.setUpPlayer1(b);
     }
     /**
      * set downPlayer1 true or false.
-     * @param b 
+     * @param b true or false value
      */
     public final void setDownPlayer1(final boolean b) {
         this.move.setDownPlayer1(b);
     }
     /**
      * set upPlayer2 true or false.
-     * @param b 
+     * @param b true or false value
      */
     public final void setUpPlayer2(final boolean b) {
         this.move.setUpPlayer2(b);
     }
     /**
      * set downPlayer2 true or false.
-     * @param b 
+     * @param b true or false value
      */
     public final void setDownPlayer2(final boolean b) {
         this.move.setDownPlayer2(b);

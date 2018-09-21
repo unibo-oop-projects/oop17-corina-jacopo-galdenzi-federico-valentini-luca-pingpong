@@ -1,0 +1,9 @@
+src.controller
+src.memento
+src.model
+src.observerpattern
+src.resources
+src.testjunit
+src.utilities
+src.view
+src.view.template

@@ -26,10 +26,10 @@ public class BallImpl implements Ball {
     }
     /**
      * Another constructor used by JTestUnit package.
-     * @param sizeWindow bb
-     * @param diameter bb
-     * @param xSpeed bb
-     * @param ySpeed bb
+     * @param sizeWindow the size of the match window
+     * @param diameter the ball diameter
+     * @param xSpeed the ball horizontal speed
+     * @param ySpeed the ball vertical speed
      */
     public BallImpl(final Dimension sizeWindow, final int diameter, final int xSpeed, final int ySpeed) {
         this.state = new BallProprierty(sizeWindow, diameter);

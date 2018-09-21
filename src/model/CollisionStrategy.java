@@ -16,7 +16,7 @@ public interface CollisionStrategy {
     boolean hasCollision();
     /**
      * This method return an optional that encapsulated a Point object who represent the Collision Point.
-     * @return an Optional<Point> if there is a collision return the Point if there isn't return Optional.empty()
+     * @return  if there is a collision return the Point if there isn't return Optional.empty()
      */
     Optional<Point> getCollisionPoint();
     /**

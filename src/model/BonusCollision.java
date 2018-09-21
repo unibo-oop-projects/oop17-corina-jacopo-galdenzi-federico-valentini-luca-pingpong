@@ -74,7 +74,7 @@ public class BonusCollision implements CollisionStrategy {
     /**
      * This method return the Bonus type of the bonus took.
      * 
-     * @return Optional<BonusType> empty if there isn't collision, the BonusType if
+     * @return  empty if there isn't collision, the BonusType if
      *         there is the collision.
      */
     public Optional<BonusType> getHitBonusType() {
