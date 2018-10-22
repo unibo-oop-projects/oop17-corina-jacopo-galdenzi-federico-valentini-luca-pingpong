@@ -25,7 +25,6 @@ import src.model.GameConstant;
  */
 public class ViewManagerImpl implements ViewManager {
 
-    @SuppressWarnings("unused")
     private static final long serialVersionUID = 2936225451510853838L;
     private static final double WIDTH_PERC = 1;
     private static final double HEIGHT_PERC = 0.9;

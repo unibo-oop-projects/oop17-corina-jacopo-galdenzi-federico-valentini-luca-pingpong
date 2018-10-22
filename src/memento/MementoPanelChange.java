@@ -54,7 +54,6 @@ public class MementoPanelChange {
             this.state = state;
         }
 
-        @SuppressWarnings("unused")
         public String getState() {
             return state;
         }
@@ -63,7 +62,6 @@ public class MementoPanelChange {
             return new Memento(state);
         }
 
-        @SuppressWarnings("unused")
         public void getStateFromMemento(final Memento memento) {
             state = memento.getState();
         }
@@ -76,7 +74,6 @@ public class MementoPanelChange {
             mementoList.add(0, state);
         }
 
-        @SuppressWarnings("unused")
         public Memento get(final int index) {
             return mementoList.get(index);
         }
