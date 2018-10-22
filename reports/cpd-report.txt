@@ -1,0 +1,86 @@
+Found a 11 line (85 tokens) duplication in the following files: 
+Starting at line 85 of /home/danysk/git/oop17-corina-jacopo-galdenzi-federico-valentini-luca-pingpong/src/model/RacketCollision.java
+Starting at line 104 of /home/danysk/git/oop17-corina-jacopo-galdenzi-federico-valentini-luca-pingpong/src/model/RacketCollision.java
+
+                    if (this.ball.getProprierty().getYDirection() != Direction.UP) {
+                        this.ball.getProprierty().changeYDirection();
+                    }
+                    this.ball.getProprierty()
+                            .setSpeedY(rnd.nextInt((GameConstant.MAX_ANGLE_BALL - GameConstant.MEDIUM_ANGLE_BALL) + 1)
+                                    + GameConstant.MEDIUM_ANGLE_BALL);
+                    this.ball.getProprierty().setSpeedX(
+                            rnd.nextInt((GameConstant.BALL_MAX_SPEED_X - GameConstant.BALL_MEDIUM_SPEED_X) + 1)
+                                    + GameConstant.BALL_MEDIUM_SPEED_X
+                                    + (numberOfSpeedBonus * GameConstant.BONUS_SPEED_X));
+                    break;
+=====================================================================
+Found a 25 line (80 tokens) duplication in the following files: 
+Starting at line 27 of /home/danysk/git/oop17-corina-jacopo-galdenzi-federico-valentini-luca-pingpong/src/view/MessageBoxAIDifficulty.java
+Starting at line 30 of /home/danysk/git/oop17-corina-jacopo-galdenzi-federico-valentini-luca-pingpong/src/view/MessageBoxGameMode.java
+
+        radio2 = new JRadioButton("COM hard");
+        group = new ButtonGroup();
+        group.add(radio1);
+        group.add(radio2);
+        this.add(radio1);
+        this.add(radio2);
+    }
+
+    @Override
+    public final Dimension getPreferredSize() {
+        return new Dimension(GameConstant.JOPTIONPANE_WIDTH, GameConstant.JOPTIONPANE_HEIGHT);
+    }
+
+    /**
+     * 
+     * @return 0 if radio1 is selected, 1 otherwise
+     */
+    public final int getSelected() {
+        if (radio1.isSelected()) {
+            return 0;
+        } else {
+            return 1;
+        }
+    }
+}
+=====================================================================
+Found a 8 line (67 tokens) duplication in the following files: 
+Starting at line 124 of /home/danysk/git/oop17-corina-jacopo-galdenzi-federico-valentini-luca-pingpong/src/testjunit/TestJUnit.java
+Starting at line 146 of /home/danysk/git/oop17-corina-jacopo-galdenzi-federico-valentini-luca-pingpong/src/testjunit/TestJUnit.java
+
+        CollisionStrategy collision = new RacketCollision(ball, racket, null);
+        while (!racket.getBoundRacket().intersects(ball.getShape())) {
+            assertFalse(collision.hasCollision());
+            ball.move();
+        }
+        assertTrue(collision.hasCollision());
+        ((RacketCollision) collision).bounce(0);
+        assertTrue(ball.getProprierty().getXDirection() == Direction.RIGHT);
+=====================================================================
+Found a 23 line (65 tokens) duplication in the following files: 
+Starting at line 68 of /home/danysk/git/oop17-corina-jacopo-galdenzi-federico-valentini-luca-pingpong/src/controller/IARacketAgentImpl.java
+Starting at line 103 of /home/danysk/git/oop17-corina-jacopo-galdenzi-federico-valentini-luca-pingpong/src/controller/RacketsMovementImpl.java
+
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    @Override
+    public final synchronized void resumeThread() {
+        suspended = false;
+        notify();
+    }
+
+    @Override
+    public final void pauseThread() {
+        suspended = true;
+    }
+
+    @Override
+    public final synchronized void stopThread() {
+        this.stopped = true;
+        notify();
+    }
+}
